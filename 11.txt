@@ -1,0 +1,696 @@
+===== Page 1 =====
+
+1
+
+## Classification using Reference Templates Method
+
+For a test example, a distance measure is computed with the reference template (statistics) of each class
+
+The class of the reference template with least distance is assigned to the test pattern
+
+When mean vector and covariance matrix is used as reference template for each class, Mahalanobis distance is used
+
+When Mahalanobis distance is used, it gives the notion that distance measure is computed between a test example and the distribution (density) of a class
+
+Distribution (density) of class: All the training examples are drawn from that distribution
+Density here is normal (Gaussian) density
+
+In other way, we are interested to estimate probability of class, \(P(C_i | \mathbf{x})\)
+
+Given the test example \(\mathbf{x}\) , what is the probability that it belongs to \(i^{\text{th}}\) class \((C_i)\)
+
+Solution: Bayes classifier
+
+Data of each class is represented using a probability distribution
+
+===== Page 2 =====
+
+10- 02- 2026
+
+## Bayes Classifier
+
+Let \(C_1, C_2, \ldots , C_i, \ldots , C_M\) be the \(M\) classes
+Each class has \(N_i\) number of training examples
+
+Given: a test example \(\mathbf{x}\)
+
+To Compute:
+
+Probability of class, \(P(C_i | \mathbf{x})\)
+
+Bayes decision rule:
+
+\[P(C_i | \mathbf{x}) = \frac{P(\mathbf{x} | C_i)P(C_i)}{P(\mathbf{x})}\]
+
+## Bayes Rule
+
+In the simple form, product rule of probability can be expressed in terms of probability distributions
+
+Two forms of joint probability distribution;
+
+\[P(X,Y) = P(X|Y)P(Y) \rightarrow (1)\]
+\[P(X,Y) = P(Y|X)P(X) \rightarrow (2)\]
+
+Hence, \(P(Y | X)P(X) = P(X | Y)P(Y)\)
+
+Bayes rule:
+
+\[P(Y|X) = \frac{P(X|Y)P(Y)}{P(X)}\]
+
+\[P(Y|X) = \frac{P(X|Y)P(Y)}{\sum P(X,Y)}\]
+
+Bayes rule states that conditional probability of \(Y\) given \(X\) is expressed as \(P(X | Y)\) multiplied by \(P(Y)\) divided by \(P(X, Y)\) marginalized over the variable \(Y\)
+
+===== Page 3 =====
+
+5
+
+## Bayes Classifier
+
+Let \(C_1, C_2, \ldots , C_i, \ldots , C_M\) be the \(M\) classes
+
+Each class has \(N_i\) number of training examples
+
+Given: a test example \(\mathbf{x}\)
+
+To Compute:
+
+Probability of class, \(P(C_i | \mathbf{x})\)
+
+Bayes decision rule:
+
+[Diagram: Image placeholder - coordinates 364, 225, 654, 296]
+
+Prior: Prior information of a class
+
+Example: Human data - Each person is represented using height and weight
+
+Assume that data is collected from primary school
+
+Adult: Teachers and staff
+
+Child: Students
+
+What is the prior information about persons in primary school?
+
+Probability of Child is more than Adult
+
+If the human data is collected irrespective of any location
+
+Prior probabilities of Adult and Child are same
+
+## Bayes Classifier
+
+Let \(C_1, C_2, \ldots , C_i, \ldots , C_M\) be the \(M\) classes
+
+Each class has \(N_i\) number of training examples
+
+Given: a test example \(\mathbf{x}\)
+
+To Compute:
+
+Probability of class, \(P(C_i | \mathbf{x})\)
+
+Bayes decision rule:
+
+[Diagram: Image placeholder - coordinates 364, 659, 654, 735]
+
+Prior: Prior information of a class \(P(C_i) = \frac{N_i}{N}\)
+
+where, \(N\) is total number of training examples
+
+Likelihood of a class: Given the training data of a class \((C_i)\) , what
+
+is the likelihood that \(\mathbf{x}\) is coming that class
+
+It follows the distribution of the data of a class
+
+Total probability: Evidence/probability that \(\mathbf{x}\) exists
+
+\[P(\mathbf{x}) = \sum_{i = 1}^{M}P(\mathbf{x}|C_i)P(C_i)\]
+
+Out of all the samples, what is the probability of the sample we are looking at (i.e., \(\mathbf{x}\) )
+
+Class label for \(\mathbf{x} = \arg \max_{i}P(C_i | \mathbf{x})\)
+
+\(i = 1, 2, \ldots , M\)
+
+===== Page 4 =====
+
+10- 02- 2026
+
+## Probability Theory and Bayes Rule
+
+- \(P(A)\) : Probability of an event \(A\)
+
+- The sample space is partitioned into \(C_1, C_2, \ldots, C_p, \ldots, C_M\) where each partitions are disjoint
+
+- Example:
+
+- Data space is sample space
+- Each class is my partitions
+
+- Let \(\mathbf{x}\) be an event defined in sample space
+
+- Example: A finite data points (training data) are the event \(\mathbf{x}\)
+
+- \(P(\mathbf{x})\) : Total probability i.e. joint probability of \(\mathbf{x}\) and \(C_i, P(\mathbf{x}, C_i)\) for all \(i\)
+
+\[P(\mathbf{x}) = \sum_{i = 1}^{M} p(\mathbf{x}, C_i)\]
+
+[Diagram: Image placeholder - coordinates 629, 260, 879, 438]
+
+## Probability Theory and Bayes Rule
+
+- Conditional probability:
+
+\[p(\mathbf{x} | C_i) = \frac{p(\mathbf{x}, C_i)}{P(C_i)} \quad (1)\]
+
+- Rewriting (1)
+
+\[p(\mathbf{x}, C_i) = p(\mathbf{x} | C_i) P(C_i)\]
+
+- \(P(\mathbf{x})\) : Total probability i.e. joint probability of \(\mathbf{x}\) and \(C_i, P(\mathbf{x}, C_i)\) for all \(i\)
+
+\[P(\mathbf{x}) = \sum_{i = 1}^{M} p(\mathbf{x}, C_i) = \sum_{i = 1}^{M} p(\mathbf{x} | C_i) P(C_i)\]
+
+- \(P(\mathbf{x})\) is marginal probability - probability of \(\mathbf{x}\) is obtained by marginalising over all the events \(C_i\) , where \(i = 1, 2, \ldots, M\)
+
+===== Page 5 =====
+
+10- 02- 2026
+
+## Probability Theory and Bayes Rule
+
+Conditional probability:
+
+\[p(\mathbf{x}|C_i) = \frac{p(\mathbf{x},C_i)}{P(C_i)} \quad (1)\]
+\[P(C_i|\mathbf{x}) = \frac{p(\mathbf{x},C_i)}{P(\mathbf{x})} \quad (2)\]
+
+Rewriting (1) and (2)
+
+\[p(\mathbf{x},C_i) = p(\mathbf{x}|C_i)P(C_i) \quad (3)\]
+\[p(\mathbf{x},C_i) = P(C_i|\mathbf{x})P(\mathbf{x}) \quad (4)\]
+
+From (3) and (4): \(P(C_i | \mathbf{x})P(\mathbf{x}) = p(\mathbf{x} | C_i)P(C_i)\)
+
+Bayes decision rule: \(P(C_i | \mathbf{x}) = \frac{p(\mathbf{x} | C_i)P(C_i)}{P(\mathbf{x})}\)
+
+[Diagram: Image placeholder - coordinates 630, 259, 879, 441]
+
+## Bayes Classifier
+
+Let \(C_1, C_2, \ldots , C_n, \ldots , C_M\) be the \(M\) classes
+
+Each class has \(N_i\) number of training examples
+
+Given: a test example \(\mathbf{x}\)
+
+To Compute:
+
+Probability of class, \(P(C_i | \mathbf{x})\)
+
+Bayes decision rule:
+
+[Diagram: Image placeholder - coordinates 364, 658, 656, 735]
+
+Likelihood of a class (Class conditional density) follows the distribution of the data of a class
+
+Computation of likelihood of a class (class conditional density) depends on the
+
+distribution of the data (i.e. data follows some distribution) and the parameters of that distribution
+
+Bayes decision rule can be given as \(P(\mathbf{0}_i | \mathbf{x}) = \frac{p(\mathbf{x} | \mathbf{0}_i)P(C_i)}{P(\mathbf{x})}\)
+
+\(\mathbf{0}_i\) is the parameters of the distribution of class \(C_i\) estimated from training data of that class
+
+===== Page 6 =====
+
+11
+
+# Parameter Estimation from Training Data: Maximum Likelihood (ML) Method
+
+Given: Training data for a class \(C_i\) having \(N_i\) samples
+
+\[\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots ,\mathbf{x}_n,\dots ,\mathbf{x}_{N_i}\} ,\mathbf{x}_n\in \mathbb{R}^d\]
+
+Data of a class \(C_i\) is sampled from a distribution, which is defined by true parameter vector: \(\theta_{i} = [\theta_{i1},\theta_{i2},\dots ,\theta_{ik}]^{\mathrm{T}}\) of that distribution
+
+Data of a class \(C_i\) is now represented by parameter vector, \(\theta_{i}\)
+
+Unknown: \(\theta_{i}\)
+
+Likelihood of training data (Total data likelihood) for a given \(\theta_{i}\) :
+
+\[p(\mathcal{D}_i|\theta_i) = \prod_{n = 1}^{N_i}p(\mathbf{x}_n|\theta_i)\]
+
+Log likelihood: \(\mathcal{L}(\theta_i) = \ln p(\mathcal{D}_i|\theta_i) = \sum_{n = 1}^{N_i}\ln p(\mathbf{x}_n|\theta_i)\)
+
+Advantage of applying monotonous increasing function, \(ln(.)\)
+
+Likelihood of an example is very small value. Product of small values lead to 0.
+It converts product of likelihoods into sum of likelihoods
+Simplifies computation for certain forms of distribution
+
+===== Page 7 =====
+
+1
+
+## Parameter Estimation from Training Data: Maximum Likelihood (ML) Method
+
+Given: Training data for a class \(C_i\) having \(N_i\) samples
+
+\[\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_n,\dots,\mathbf{x}_{N_i}\} ,\mathbf{x}_n\in \mathbb{R}^d\]
+
+Data of a class \(C_i\) is sampled from a distribution, which is defined by true parameter vector: \(\theta_{i} = [\theta_{i1},\theta_{i2},\dots,\theta_{iK}]^{\mathrm{T}}\) of that distribution
+
+Data of a class \(C_i\) is now represented by parameter vector, \(\theta_{i}\)
+
+Unknown: \(\theta_{i}\)
+
+Likelihood of training data (Total data likelihood) for a given \(\theta_{i}\) :
+
+\[p(\mathcal{D}_i|\theta_i) = \prod_{n = 1}^{N_i}p(\mathbf{x}_n|\theta_i)\]
+
+Log likelihood: \(\mathcal{L}(\theta_i) = \ln p(\mathcal{D}_i|\theta_i) = \sum_{n = 1}^{N_i}\ln p(\mathbf{x}_n|\theta_i)\]
+
+Choose the parameters for which the total data likelihood (log likelihood) is maximum:
+
+\[\hat{\theta}_{i} = \arg \max_{\theta_{i}}\mathcal{L}(\theta_{i})\]
+
+## Parameter Estimation from Training Data: Maximum Likelihood (ML) Method
+
+Given: Training data for a class \(C_i\) having \(N_i\) samples
+
+\[\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_n,\dots,\mathbf{x}_{N_i}\} ,\mathbf{x}_n\in \mathbb{R}^d\]
+
+Data of a class \(C_i\) is sampled from a distribution, which is defined by true parameter vector: \(\theta_{i} = [\theta_{i1},\theta_{i2},\dots,\theta_{iK}]^{\mathrm{T}}\) of that distribution
+
+Data of a class \(C_i\) is now represented by parameter vector, \(\theta_{i}\)
+
+Unknown: \(\theta_{i}\)
+
+Likelihood of training data (Total data likelihood) for a given \(\theta_{i}\) :
+
+\[p(\mathcal{D}_i|\theta_i) = \prod_{n = 1}^{N_i}p(\mathbf{x}_n|\theta_i)\]
+
+Log likelihood: \(\mathcal{L}(\theta_i) = \ln p(\mathcal{D}_i|\theta_i) = \sum_{n = 1}^{N_i}\ln p(\mathbf{x}_n|\theta_i)\)
+
+Setting the derivatives of \(\mathcal{L}(\theta_i)\) w.r.t. \(\theta_{i}\) to zero and solve to get optimal parameter vector \(\hat{\theta}_{i}\) :
+
+===== Page 8 =====
+
+1. Given: Training data for a class \(C_i\) having \(N_i\) samples
+   \(\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_n,\dots,\mathbf{x}_{N_i}\}\) , \(\mathbf{x}_n\in \mathbb{R}^d\)
+
+1. Compute prior probability of class \(C_i\) using training data, \(P(C_i) = \frac{N_i}{N}\)
+
+2. Training data \(\mathcal{D}_i\) is following a density function having the true parameters:
+   \(\mathbf{0}_i = [\theta_{i1},\theta_{i2},\dots,\theta_{iK}]^T\) which are unknown
+
+3. Compute the total data likelihood from the training data of class \(C_i\) :
+   \(p(\mathcal{D}_i|\mathbf{0}_i) = \prod_{n = 1}^{N_i}p(\mathbf{x}_n|\mathbf{0}_i)\)
+   Total data log likelihood: \(\mathcal{L}(\mathbf{0}_i) = \ln p(\mathcal{D}_i|\mathbf{0}_i) = \sum_{n = 1}^{N_i}\ln p(\mathbf{x}_n|\mathbf{0}_i)\)
+
+4. Estimate the optimal parameters \(\hat{\mathbf{0}}_i\) that maximizes the total data likelihood of training data of class \(C_i\) , \(p(\mathcal{D}_i|\mathbf{0}_i) - \text{Maximum likelihood method}\)
+   Data of a class \(C_i\) is now represented by parameter vector, \(\hat{\mathbf{0}}_i\)
+
+5. Repeat the process (Steps 1-4) for the training data of other classes
+
+## Bayes Classifier: Testing (Evaluation) Phase
+
+Let \(M\) be the number of classes
+
+Given:
+
+Estimated parameters of each of the classes, \(\hat{\mathbf{0}}_i\) , \(i = 1,2,\ldots ,M\)
+
+Prior probability of each of the classes \(P(C_i)\) , \(i = 1,2,\ldots ,M\)
+
+Test example: \(\mathbf{x}\)
+
+Compute likelihood of a class \(C_i\) (class conditional density), \(p(\mathbf{x}|\hat{\mathbf{0}}_i)\) , \(i = 1,2,\ldots ,M\)
+
+Compute the posterior probability of a class \(C_p\) \(P(\hat{\mathbf{0}}_i|\mathbf{x})\)
+
+\[P(\hat{\mathbf{0}}_i|\mathbf{x}) = \frac{p(\mathbf{x}|\hat{\mathbf{0}}_i)P(C_i)}{\sum_{i = 1}^{M}p(\mathbf{x}|\hat{\mathbf{0}}_i)P(C_i)}\qquad i = 1,2,\ldots ,M\]
+
+Class label for \(\mathbf{x} = \arg \max_{i}P(\hat{\mathbf{0}}_{i}|\mathbf{x})\) \(i = 1,2,\ldots ,M\)
+
+===== Page 9 =====
+
+17
+
+## Bayes Classifier with Unimodal Gaussian Density
+
+Training data of a class can come from any probability distribution (density)
+For the simplicity, Training data of a class is considered to be forming a single cluster, and
+Assume that training data of a class is coming from a normal (Gaussian) distribution
+
+===== Page 10 =====
+
+(This page appears to contain a large number of line numbers or a placeholder list, likely an artifact from the original PDF generation. The content from the surrounding pages is preserved.)
+
+===== Page 11 =====
+
+1
+
+## Bayes Classifier with Unimodal Gaussian Density
+
+Gaussian distribution is a unimodal distribution
+
+Single mode or single peak at the center of the data
+If the dimension of the data is \(l\) then it is called as univariate unimodal Gaussian distribution
+If the dimension of the data is more than \(l\) then it is called as multivariate unimodal Gaussian distribution
+
+\[p(\mathbf{x}) = \mathcal{N}(\mathbf{x}|\mathbf{\mu},\Sigma)\qquad \mathbf{x}\in \mathbb{R}^{d}\qquad \mathbf{x} = [x_{1}x_{2}\ldots x_{d}]^{\top}\]
+\[p(\mathbf{x}) = \frac{1}{(2\pi)^{d / 2}|\Sigma|^{d / 2}}\exp \left(-\frac{1}{2} (\mathbf{x} - \mathbf{\mu})^{\top}\Sigma^{-1}(\mathbf{x} - \mathbf{\mu})\right)\]
+
+Squared Mahalanobis distance
+
+\(\mu\) is the mean vector \(\mu = [\mu_1 \mu_2 \dots \mu_d]^{\top}\)
+\(\Sigma\) is the covariance matrix \(\Sigma = \left[ \begin{array}{cccc}\sigma_1^2 & \sigma_{12} & \dots & \sigma_{1d} \\ \vdots & \vdots & \ddots & \vdots \\ \sigma_{d1} & \sigma_{d2} & \dots & \sigma_d^2 \end{array} \right]\)
+
+## Bayes Classifier with Unimodal Gaussian Density
+
+Gaussian distribution is a unimodal distribution
+
+Single mode or single peak at the center of the data
+If the dimension of the data is \(l\) then it is called as univariate unimodal Gaussian distribution
+If the dimension of the data is larger than \(l\) then it is called as multivariate unimodal Gaussian distribution
+Bivariate when the dimension of data is 2
+
+===== Page 12 =====
+
+## Maximum Likelihood (ML) Method for Parameter Estimation of Multivariate Gaussian Distribution
+
+Given: Training data for a class \(C_{i}\) having \(N_{i}\) samples
+
+\[\mathcal{D}_{i} = \{\mathbf{x}_{1},\mathbf{x}_{2},\dots,\mathbf{x}_{n},\dots,\mathbf{x}_{N_{i}}\} ,\mathbf{x}_{n}\in \mathbb{R}^{d}\]
+
+Data of a class \(C_{i}\) is coming from Gaussian distribution
+
+Training data of a class \(C_{i}\) is represented by true parameters: \([\mu_{i},\Sigma_{i}]^{T}\) of Gaussian distribution
+
+Unknown: \(\mu_{i}\) and \(\Sigma_{i}\)
+
+Likelihood of training data (Total data likelihood) for a given \(\mu_{i}\) and \(\Sigma_{i}\) :
+
+\[p(\mathcal{D}|\mu_{i},\Sigma_{i}) = \prod_{n = 1}^{N_{i}}p(\mathbf{x}_{n}|\mu_{i},\Sigma_{i})\]
+
+Log likelihood: \(\mathcal{L}(\mu_{i},\Sigma_{i}) = \ln p(\mathcal{D}_{i}|\mu_{i},\Sigma_{i}) = \sum_{n = 1}^{N_{i}}\ln p(\mathbf{x}_{n}|\mu_{i},\Sigma_{i})\)
+
+Choose the parameters for which the total data likelihood (log likelihood) is maximum:
+
+\[\hat{\mu}_{i},\hat{\Sigma}_{i} = \underset {\mu_{i},\Sigma_{i}}{\arg \max}\mathcal{L}(\mu_{i},\Sigma_{i})\]
+
+## Maximum Likelihood (ML) Method for Parameter Estimation of Multivariate Gaussian Distribution
+
+Parameters of Gaussian distribution of class \(C_{i}\) : \(\mu_{i}\) and \(\Sigma_{i}\)
+
+Likelihood for a single example, \(\mathbf{x}_{n}\) :
+
+\[p(\mathbf{x}_{n}|\mu_{i},\Sigma_{i}) = \frac{1}{(2\pi)^{d / 2}|\Sigma_{i}|^{1 / 2}}\exp \left(-\frac{1}{2} (\mathbf{x}_{n} - \mu_{i})^{T}\Sigma_{i}^{-1}(\mathbf{x}_{n} - \mu_{i})\right)\]
+
+Log likelihood for total training data of class \(C_{p}\) \(\mathcal{D}_{i} = \{\mathbf{x}_{1},\mathbf{x}_{2},\dots,\mathbf{x}_{N_{i}}\}\)
+
+\[\mathcal{L}(\mathbf{\mu}_{i},\Sigma_{i}) = \ln p(\mathcal{D}_{i}|\mathbf{\mu}_{i},\Sigma_{i}) = \ln \prod_{n = 1}^{N_{i}}p(\mathbf{x}_{n}|\mathbf{\mu}_{i},\Sigma_{i}) = \sum_{n = 1}^{N_{i}}\ln p(\mathbf{x}_{n}|\mathbf{\mu}_{i},\Sigma_{i})\]
+
+\[= \sum_{n = 1}^{N_{i}} - \frac{1}{2}\ln |\Sigma_{i}| - \frac{d}{2}\ln 2\pi -\frac{1}{2} (\mathbf{x}_{n} - \mu_{i})^{T}\Sigma_{i}^{-1}(\mathbf{x}_{n} - \mu_{i})\]
+
+Setting the derivatives of \(\mathcal{L}(\mu_{i},\Sigma_{i})\) w.r.t. \(\mu_{i}\) and \(\Sigma_{i}\) to zero, we get:
+
+\[\frac{d\mathcal{L}(\mu_{i},\Sigma_{i})}{d\mu_{i}} = 0\]
+
+\[\frac{d\mathcal{L}(\mu_{i},\Sigma_{i})}{d\mu_{i}} = \left[ \begin{array}{c}\frac{\partial\mathcal{L}(\mu_{i},\Sigma_{i})}{\partial\mu_{i}}\\ \frac{\partial\mathcal{L}(\mu_{i},\Sigma_{i})}{\partial\mu_{i}} = \left[ \begin{array}{c}0\\ 0\\ \vdots \\ \frac{\partial\mathcal{L}(\mu_{i},\Sigma_{i})}{\partial\mu_{i}} \end{array} \right] = \left[ \begin{array}{c}0\\ 0\\ \vdots \\ 0 \end{array} \right] = 0\]
+
+===== Page 13 =====
+
+## Maximum Likelihood (ML) Method for Parameter Estimation of Multivariate Gaussian Distribution
+
+Parameters of Gaussian distribution of class \(C_{j}\) \(\mu_{i}\) and \(\Sigma_{i}\)
+
+Likelihood for a single example, \(\mathbf{x}_n\) ..
+
+\[p(\mathbf{x}_n|\pmb {\mu}_i,\pmb {\Sigma}_i) = \frac{1}{(2\pi)^{d / 2}|\pmb{\Sigma}_i|^{1 / 2}}\exp \left(-\frac{1}{2} (\mathbf{x}_n - \pmb {\mu}_i)^\top \pmb{\Sigma}_i^{-1}(\mathbf{x}_n - \pmb {\mu}_i)\right)\]
+
+Log likelihood for total training data of class \(C_{j}\) \(\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_N\}\)
+
+\[\mathcal{L}(\pmb {\mu}_i,\pmb {\Sigma}_i) = \ln p(\mathcal{D}_i\mid \pmb {\mu}_i,\pmb {\Sigma}_i) = \ln \prod_{n = 1}^{N_i}p(\pmb {\mathbf{x}}_n\mid \pmb {\mu}_i,\pmb {\Sigma}_i) = \sum_{n = 1}^{N_i}\ln p(\pmb {\mathbf{x}}_n\mid \pmb {\mu}_i,\pmb {\Sigma}_i)\]
+
+\[= \sum_{n = 1}^{N} - \frac{1}{2}\ln |\pmb {\Sigma}_i| - \frac{d}{2}\ln 2\pi -\frac{1}{2} (\mathbf{x}_n - \pmb {\mu}_i)^\top \pmb {\Sigma}_i^{-1}(\mathbf{x}_n - \pmb {\mu}_i)\]
+
+Setting the derivatives of \(\mathcal{L}(\pmb {\mu}_i,\pmb {\Sigma}_i)\) w.r.t. \(\mu_{i}\) and \(\Sigma_{i}\) to zero, we get:
+
+\[\frac{d\mathcal{L}(\pmb{\mu}_i,\pmb{\Sigma}_i)}{d\pmb{\mu}_i} = \mathbf{0}\qquad \frac{d\mathcal{L}(\pmb{\mu}_i,\pmb{\Sigma}_i)}{d\pmb{\Sigma}_i} = \mathbf{0}\]
+
+[Equation placeholder - coordinates 541, 354, 890, 446]
+
+# Maximum Likelihood (ML) Method for Parameter Estimation of Multivariate Gaussian Distribution
+
+Parameters of Gaussian distribution of class \(C_{j}\) \(\mu_{i}\) and \(\Sigma_{i}\)
+
+Likelihood for a single example, \(\mathbf{x}_n\) ..
+
+\[p(\mathbf{x}_n|\pmb {\mu}_i,\pmb {\Sigma}_i) = \frac{1}{(2\pi)^{d / 2}|\pmb{\Sigma}_i|^{1 / 2}}\exp \left(-\frac{1}{2} (\mathbf{x}_n - \pmb {\mu}_i)^\top \pmb{\Sigma}_i^{-1}(\mathbf{x}_n - \pmb {\mu}_i)\right)\]
+
+Log likelihood for total training data of class \(C_{j}\) \(\mathcal{D}_i = \{\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_N\}\) ..
+
+\[\mathcal{L}(\pmb {\mu}_i,\pmb {\Sigma}_i) = \ln p(\mathcal{D}_i\mid \pmb {\mu}_i,\pmb {\Sigma}_i) = \ln \prod_{n = 1}^{N_i}p(\pmb {\mathbf{x}}_n\mid \pmb {\mu}_i,\pmb {\Sigma}_i) = \sum_{n = 1}^{N_i}\ln p(\pmb {\mathbf{x}}_n\mid \pmb {\mu}_i,\pmb {\Sigma}_i)\]
+\[\qquad = \sum_{n = 1}^{N_i} - \frac{1}{2}\ln |\pmb {\Sigma}_i| - \frac{d}{2}\ln 2\pi -\frac{1}{2} (\mathbf{x}_n - \pmb {\mu}_i)^\top \pmb {\Sigma}_i^{-1}(\mathbf{x}_n - \pmb {\mu}_i)\]
+
+Setting the derivatives of \(\mathcal{L}(\pmb {\mu}_i,\pmb {\Sigma}_i)\) w.r.t. \(\mu_{i}\) and \(\Sigma_{i}\) to zero, we get:
+
+\[\hat{\pmb{\mu}}_i = \frac{1}{N_i}\sum_{n = 1}^{N_i}\mathbf{x}_n\qquad \left[\hat{\pmb{\Sigma}}_i = \frac{1}{N_i}\sum_{n = 1}^{N_i}(\mathbf{x}_n - \hat{\pmb{\mu}}_i)(\mathbf{x}_n - \hat{\pmb{\mu}}_i)^\top \right]\]
+
+Sample mean vector
+
+Sample covariance matrix
+
+===== Page 14 =====
+
+11
+
+# Illustration of ML Method: Training Set: Adult-Child
+
+| Height | Weight | Class |
+| :--- | :--- | :--- |
+| 90 | 21.50 | 9 |
+| 52 | 23.67 | 0 |
+| 100 | 32.45 | 0 |
+| 116 | 38.21 | 0 |
+| 98 | 28.43 | 0 |
+| 108 | 36.32 | 0 |
+| 104 | 27.38 | 0 |
+| 112 | 39.28 | 0 |
+| 121 | 35.80 | 9 |
+| 223 | 56 | . |
+| 152 | 46.81 | 1 |
+| 178 | 78.91 | 1 |
+| 163 | 67.45 | 1 |
+| 173 | 82.91 | 1 |
+| 154 | 52.61 | 1 |
+| 168 | 66.21 | 1 |
+| 183 | 90 | 1 |
+| 172 | 82 | 1 |
+| 156 | 45.31 | 1 |
+| 161 | 59 | 1 |
+
+Number of training examples \((N) = 20\)
+
+Dimension of a training example \(= 2\)
+
+Class label attribute is \(3^{rd}\) dimension
+
+Class:
+
+Child (0) Adult (1)
+
+[Diagram: Image placeholder - coordinates 364, 269, 722, 447]
+
+# Illustration of ML Method: Child class
+
+| Height | Weight |
+| :--- | :--- |
+| 90 | 21.5 |
+| 95 | 23.67 |
+| 100 | 32.45 |
+| 116 | 38.21 |
+| 98 | 28.43 |
+| 108 | 36.32 |
+| 104 | 27.38 |
+| 112 | 39.28 |
+| 121 | 35.89 |
+| 223 | 56 |
+
+Number of training examples \((N) = 10\)
+
+Dimension of a training example \(= 2\)
+
+Sample mean: [103.6 30.66]
+
+Sample covariance matrix:
+
+[Matrix placeholder - coordinates 377, 692, 555, 726]
+
+===== Page 15 =====
+
+10- 02- 2026
+
+# Illustration of ML Method: Child class
+
+| Height | Weight |
+| :--- | :--- |
+| 90 | 21.5 |
+| 95 | 23.67 |
+| 100 | 32.45 |
+| 116 | 38.21 |
+| 98 | 28.43 |
+| 108 | 36.32 |
+| 104 | 27.38 |
+| 112 | 39.28 |
+| 121 | 35.89 |
+| 223 | 56 |
+
+Covariance matrix value is fixed at:
+
+109.3778 61.3500
+61.3500 43.5415
+
+Search the values for mean vector \(\mu = [\mu_1, \mu_2]^T\) that maximizes the total data likelihood
+
+Range of values for mean vectors to search:
+1000 equally sampled values from 53.6 to 153.6 for \(\mu_1\)
+1000 equally sampled values from - 20.66 to 80.66 for \(\mu_2\)
+
+Compute the likelihood value for each of the 10,00,000 (1000 x 1000) values of the mean vectors
+
+# Illustration of ML Method: Child class
+
+| Height | Weight |
+| :--- | :--- |
+| 90 | 21.5 |
+| 95 | 23.67 |
+| 100 | 32.45 |
+| 116 | 38.21 |
+| 98 | 28.43 |
+| 108 | 36.32 |
+| 104 | 27.38 |
+| 112 | 39.28 |
+| 121 | 35.89 |
+| 223 | 56 |
+
+A maximum value for the likelihood is obtained for the value [103.65 30.71]
+
+This value is close to sample mean vector: [103.6 30.66]
+
+===== Page 16 =====
+
+1
+
+## Bayes Classifier with Unimodal Gaussian Density: Training Phase
+
+Let \(C_1, C_2, \ldots , C_p, \ldots , C_M\) be the \(M\) classes
+Let \(\mathcal{D}_1, \mathcal{D}_2, \ldots , \mathcal{D}_p, \ldots , \mathcal{D}_M\) be the training data for \(M\) classes
+Let each class having \(N_i\) number of training examples
+Estimate the parameters of distribution of class 1: \(\hat{\theta}_1 = [\hat{\mu}_1, \hat{\Sigma}_1]^T\)
+Estimate the parameters of distribution of class 2: \(\hat{\theta}_2 = [\hat{\mu}_2, \hat{\Sigma}_2]^T\)
+Estimate the parameters of distribution of class \(M\) : \(\hat{\theta}_M = [\hat{\mu}_M, \hat{\Sigma}_M]^T\)
+Number of parameters to be estimated for each class is dependent on dimensionality of the data space \(d\)
+Number of parameters for each class: \(d + (d(d + 1)) / 2\)
+
+## Bayes Classifier with Unimodal Gaussian Density: Training Phase
+
+Let \(C_1, C_2, \ldots , C_p, \ldots , C_M\) be the \(M\) classes
+Let \(\mathcal{D}_1, \mathcal{D}_2, \ldots , \mathcal{D}_p, \ldots , \mathcal{D}_M\) be the training data for \(M\) classes
+Let each class having \(N_i\) number of training examples
+Compute sample mean vector and sample covariance matrix from training data of class 1, \(\hat{\theta}_1 = [\hat{\mu}_1, \hat{\Sigma}_1]^T\)
+Compute sample mean vector and sample covariance matrix from training data of class 2, \(\hat{\theta}_2 = [\hat{\mu}_2, \hat{\Sigma}_2]^T\)
+Compute sample mean vector and sample covariance matrix from training data of class \(M\) : \(\hat{\theta}_M = [\hat{\mu}_M, \hat{\Sigma}_M]^T\)
+
+===== Page 17 =====
+
+1
+
+## Bayes Classifier with Unimodal Gaussian Density: Test Phase (Classification)
+
+For a test example x:
+
+likelihood of \(\mathbf{x}\) generated from each of the classes \(p(\mathbf{x}|\hat{\mu}_i,\hat{\Sigma}_i)\) and class posterior probability \(P(\hat{\mu}_i,\hat{\Sigma}_i|\mathbf{x})\) is computed
+
+[Equation placeholder - coordinates 192, 236, 648, 295]
+
+Where, \(p(\mathbf{x}_n|\hat{\mu}_i,\hat{\Sigma}_i) = \frac{1}{(2\pi)^{d / 2}}\exp \left(-\frac{1}{2} (\mathbf{x}_n - \hat{\mu}_i)^\top \hat{\Sigma}_i^{- 1}(\mathbf{x}_n - \hat{\mu}_i)\right)\)
+
+[Equation placeholder - coordinates 248, 347, 652, 381]
+
+Assign the label of class for which \(P(\hat{\mu}_i,\hat{\Sigma}_i|\mathbf{x})\) is maximum
+
+\[\mathrm{Class~label} = \arg \max_{i}P(\hat{\mu}_{i},\hat{\Sigma}_{i}|\mathbf{x}) \qquad i = 1,2,\dots,M\]
+
+## Bayes Classifier with Unimodal Gaussian Density: Test Phase (Classification)
+
+For a test example x:
+
+likelihood of \(\mathbf{x}\) generated from each of the classes \(p(\mathbf{x}|\hat{\mu}_i,\hat{\Sigma}_i)\) and class posterior probability \(P(\hat{\mu}_i,\hat{\Sigma}_i|\mathbf{x})\) is computed
+
+Assign the label of class for which \(P(\hat{\mu}_i,\hat{\Sigma}_i|\mathbf{x})\) is maximum
+
+===== Page 18 =====
+
+10- 02- 2026
+
+[Diagram: Image placeholder - coordinates 115, 108, 890, 451]
+
+===== Page 19 =====
+
+1
+
+[Diagram: Image placeholder - coordinates 140, 108, 892, 453]
+
+===== Page 20 =====
+
+39
+
+## Summary: Bayes Classifier with Unimodal Gaussian Density
+
+The relation between examples and class can be captured in a statistical model
+Bayes classifier
+Data is represented by any distribution
+If the underlying distribution (density) of data is known, then Bayes classifier is the minimum error classifier [1]
+
+Statistical model:
+
+Example distribution: Unimodal Gaussian density
+Univariate
+
+[Diagram: Image placeholder - coordinates 143, 752, 385, 882]
+
+\[p(x) = \mathcal{N}(x|\mu ,\sigma^2)\]
+
+\[p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp \left(-\frac{1}{2}\frac{(x - \mu)^2}{\sigma^2}\right)\]
+
+\(\mu\) is the mean
+
+\(\sigma^2\) is the variance
+
+===== Page 21 =====
+
+10- 02- 2026
+
+## Summary: Bayes Classifier with Unimodal Gaussian Density
+
+The relation between examples and class can be captured in a statistical model
+
+Bayes classifier
+Data is represented by any distribution
+
+Statistical model:
+
+Example distribution: Unimodal Gaussian density
+Univariate
+Multivariate (Bivariate when the dimension is 2)
+
+\[p(\mathbf{x}) = \mathcal{N}(\mathbf{x}|\mathbf{\mu},\Sigma)\]
+\[\qquad = \frac{1}{(2\pi)^{d / 2}|\Sigma|^{1 / 2}}\exp \Bigl (-\frac{1}{2} (\mathbf{x} - \mathbf{\mu})^{\top}\Sigma^{-1}(\mathbf{x} - \mathbf{\mu})\Bigr)\]
+\[\qquad \mathbf{x} = \left[ \begin{array}{c}x_{

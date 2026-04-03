@@ -1,0 +1,564 @@
+13-03-2026
+1
+Supervised Machine Learning: Regression Methods
+Nonlinear Regression
+1
+2
+
+13-03-2026
+2
+Nonlinear Regression
+• Nonlinear approach to model the relationship between a scalar response, (y) (or dependent variable) and one or more predictor variables, (x or x) (or independent variables)
+• The output is going to be the nonlinear function of input (one or more independent variables)
+• Simple nonlinear regression (Polynomial curve fitting, Neural Network):
+    • Single independent variable (x)
+    • Single dependent variable (y)
+    • Fitting a curve
+• Multiple nonlinear regression (Polynomial regression, Neural Network):
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+    • Fitting a surface
+
+f(.)
+y
+x₁
+
+f(.)
+y
+x_d
+
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+3
+4
+
+13-03-2026
+3
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+    • d: dimension of input example (number of independent variables)
+    • x_n: nth input example (d independent variables)
+    • y_n: Dependent variable (output) corresponding to nth input example
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2, ..., x_nd]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+• For 2-dimensional input, x_n = [x_n1, x_n2]^T and degree, M= 2
+• Monomials of polynomial up to degree 2 are:
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+1, x_n1, x_n2, x_n1², x_n2², x_n1 x_n2      D= 6
+
+5
+6
+
+13-03-2026
+4
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+• For 2-dimensional input, x_n = [x_n1, x_n2]^T and degree, M= 2
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+φ(x_n) = [1, x_n1, x_n2, x_n1², x_n2², x_n1 x_n2]^T       D= 6
+
+Let x_n = [2 10]. Then, φ(x_n) = [1, 2, 10, 4, 100, 20]^T
+
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+• For 2-dimensional input, x_n = [x_n1, x_n2]^T and degree, M= 2
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+y_n = f(x_n, w) = w_0 φ_0(x_n) + w_1 φ_1(x_n) + w_2 φ_2(x_n) + w_3 φ_3(x_n) + w_4 φ_4(x_n) + w_5 φ_5(x_n)
+
+y_n = f(x_n, w) = w_0 + w_1 x_n1 + w_2 x_n2 + w_3 x_n1² + w_4 x_n2² + w_5 x_n1 x_n2
+
+7
+8
+
+13-03-2026
+5
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+• For 2-dimensional input, x_n = [x_n1, x_n2]^T and degree, M= 3
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+• For 3-dimensional input, x_n = [x_n1, x_n2, x_n3]^T and degree, M= 2
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, x_n2, x_n3]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+9
+10
+
+13-03-2026
+6
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, ..., x_nd]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+The number of monomials D for the polynomial of degree M and the dimension of d is given by
+
+D = (d + M)! / (d! M!)
+
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Polynomial regression:
+    • Two or more independent variable (x)
+    • Single dependent variable (y)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+
+f(.)
+y
+x_d
+
+x_n = [x_n1, ..., x_nd]^T
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+• Example: Let the dimension of input vector (number of independent variables) is d=11 and the polynomial of degree M=3
+• The number of monomials D = 364
+
+D = (d + M)! / (d! M!)
+
+11
+12
+
+13-03-2026
+7
+Polynomial Hyper-surface Fitting
+(Polynomial Regression)
+• Given:- Training data:
+• Function governing the relationship between input and output:
+    • D is the number of monomials of polynomial up to degree M
+    • φ_j(x_n) is the j th monomial of degree M for x_n
+
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+y_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+      y
+      |
+      |      /
+      |     /
+      |    /   y = f(x_n, w)
+      |   /
+      |  /
+      | /
+      |/___________ x=[x1, x2]^T
+     x1
+    /
+   x2
+
+Fitting a surface
+
+• The coefficients w=[w_0, w_1, ..., w_D]^T are parameters of surface (polynomial function) (regression coefficients)
+• Polynomial function f(x_n, w) is a nonlinear function of x_n and
+• Function f(x_n, w) is a linear function of coefficients w
+• Linear model for regression
+• The values for the coefficients will be determined by fitting the polynomial function to the training data
+    - Unknown
+
+Polynomial Hyper-surface Fitting (Polynomial Regression): Training Phase
+• The values for the coefficients will be determined by fitting the polynomial function to the training data
+• Given:- Training data:
+• Minimize the error such that the coefficients w represent the parameter of polynomial curve that best fit the training data
+• Method of least squares: Minimizes the sum of the squared error between
+    – all the actual data (y_n) i.e. actual dependent variable and
+    – the estimate of polynomial function (predicted dependent variable (ŷ_n)) i.e. the function f(x_n, w), in the training set for any given value of w
+
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+minimize E(w) = 1/2 Σ_{n=1}^N (y_n - ŷ_n)²
+
+ŷ_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+13
+14
+
+13-03-2026
+8
+Polynomial Hyper-surface Fitting (Polynomial Regression): Training Phase
+• The values for the coefficients will be determined by fitting the polynomial function to the training data
+• Given:- Training data:
+• The error function is a
+    • quadratic function of the coefficients w and
+    • The derivatives of error function with respect to the coefficients will be linear in the elements of w
+• Hence the minimization of the error function has unique solution and found in closed form
+• Method of least squares: Minimizes the sum of the squared error between
+    – all the actual data (y_n) i.e. actual dependent variable and
+    – the estimate of polynomial function (predicted dependent variable (ŷ_n)) i.e. the function f(x_n, w), in the training set for any given value of w
+
+{ x_n, y_n }_{n=1}^N, x_n ∈ R^d and y_n ∈ R
+
+minimize E(w) = 1/2 Σ_{n=1}^N (y_n - ŷ_n)²
+
+ŷ_n = f(x_n, w) = f(w, φ(x_n)) = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+Polynomial Hyper-surface Fitting (Polynomial Regression): Training Phase
+
+w = [w_0, w_1, ..., w_{D-1}]^T
+φ(x_n) = [φ_0(x_n), φ_1(x_n), φ_2(x_n), ..., φ_{D-1}(x_n)]^T
+
+where
+
+ŷ_n = f(x_n, w)
+ŷ_n = f(φ(x_n), w)
+ŷ_n = w^T φ(x_n)
+ŷ_n = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+D is the number of monomials of polynomial up to degree M
+
+• Cost function for optimization:
+E(w) = 1/2 Σ_{n=1}^N (y_n - f(x_n, w))² = 1/2 Σ_{n=1}^N (y_n - w^T φ(x_n))²
+
+• Conditions for optimality:
+dE(w)/dw = 0
+
+[ dE(w)/dw_0 ]   [ 0 ]
+[ dE(w)/dw_1 ]   [ 0 ]
+[      ...     ] = [ . ]
+[ dE(w)/dw_M ]   [ 0 ]
+
+• Application of optimality conditions gives optimal ŵ :
+
+Σ_{n=1}^N (y_n - Σ_{j=0}^{D-1} w_j φ_j(x_n)) φ_k(x_n) = 0
+
+15
+16
+
+13-03-2026
+9
+Polynomial Hyper-surface Fitting (Polynomial Regression): Training Phase
+
+w = [w_0, w_1, ..., w_{D-1}]^T
+φ(x_n) = [φ_0(x_n), φ_1(x_n), φ_2(x_n), ..., φ_{D-1}(x_n)]^T
+
+where
+
+ŷ_n = f(x_n, w)
+ŷ_n = f(φ(x_n), w)
+ŷ_n = w^T φ(x_n)
+ŷ_n = Σ_{j=0}^{D-1} w_j φ_j(x_n)
+
+D is the number of monomials of polynomial up to degree M
+
+• Cost function for optimization:
+E(w) = 1/2 Σ_{n=1}^N (y_n - w^T φ(x_n))²
+
+• Conditions for optimality:
+dE(w)/dw = 0
+
+• Application of optimality conditions gives optimal ŵ :
+
+d/dw [ 1/2 Σ_{n=1}^N (y_n - w^T φ(x_n))² ] = 0
+
+• Cost function for optimization:
+E(w) = 1/2 Σ_{n=1}^N (y_n - w^T φ(x_n))²
+
+• Conditions for optimality:
+dE(w)/dw = 0
+
+• Application of optimality conditions gives optimal ŵ :
+
+Φ = [ φ(x_1)^T ]
+    [ φ(x_2)^T ]
+    [   ...    ]
+    [ φ(x_N)^T ]
+
+Φ = [ φ_0(x_1)  φ_1(x_1)  ...  φ_{D-1}(x_1) ]
+    [ φ_0(x_2)  φ_1(x_2)  ...  φ_{D-1}(x_2) ]
+    [   ...       ...     ...      ...      ]
+    [ φ_0(x_N)  φ_1(x_N)  ...  φ_{D-1}(x_N) ]
+
+y = [ y_1 ]
+    [ y_2 ]
+    [ ... ]
+    [ y_N ]
+
+ŵ = (Φ^T Φ)^{-1} Φ^T y
+
+Φ is Design Matrix
+D : Number of monomials of polynomial up to degree M ;
+N: Number of training samples
+• Assumption: D < N
+
+Polynomial Hyper-surface Fitting (Polynomial Regression): Training Phase
+
+E(w) = 1/2 Σ_{n=1}^N (y_n - f(x_n, w))² = 1/2 Σ_{n=1}^N (y_n - w^T φ(x_n))²
+
+17
+18
+
+13-03-2026
+10
+• For any test example x, the predicted value is given by:
+ŷ = f(x, ŵ) = ŵ^T φ(x) = Σ_{j=0}^{D-1} ŵ_j φ_j(x)
+
+• The prediction accuracy is measured in terms of squared error:
+E = (y - ŷ)²
+
+• Let N_t be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error (RMSE):
+
+RMSE = sqrt( 1/N_t Σ_{n=1}^{N_t} (y_n - ŷ_n)² )
+
+• Optimal coefficient vector is given by ŵ
+
+ŵ = (Φ^T Φ)^{-1} Φ^T y
+
+ŵ = Φ^+ y where Φ^+ = (Φ^T Φ)^{-1} Φ^T is the pseudo inverse of matrix Φ
+
+Polynomial Hyper-surface Fitting (Polynomial Regression): Testing
+
+19
+20
+
+13-03-2026
+11
+Illustration of Polynomial Regression: Temperature Prediction- Training
+
+Temp (y) | Pressure (x2) | Humidity (x1)
+---|---|---
+25.47 | 1036.35 | 82.19
+26.19 | 1037.60 | 83.15
+25.17 | 1037.89 | 85.34
+24.30 | 1036.86 | 87.69
+24.07 | 1027.83 | 87.65
+21.21 | 1006.92 | 95.95
+23.49 | 1006.57 | 96.17
+21.79 | 1009.42 | 98.59
+25.09 | 991.65 | 88.33
+25.39 | 1009.66 | 90.43
+23.89 | 1009.27 | 94.54
+22.51 | 1009.80 | 99.00
+22.90 | 1009.90 | 98.00
+21.72 | 996.29 | 99.00
+23.18 | 800.00 | 98.97
+
+Pressure
+Humidity
+Temp.
+
+Illustration of Polynomial Regression: Temperature Prediction- Training
+
+Temp (y) | Pressure (x2) | Humidity (x1)
+---|---|---
+25.47 | 1036.35 | 82.19
+26.19 | 1037.60 | 83.15
+25.17 | 1037.89 | 85.34
+24.30 | 1036.86 | 87.69
+24.07 | 1027.83 | 87.65
+21.21 | 1006.92 | 95.95
+23.49 | 1006.57 | 96.17
+21.79 | 1009.42 | 98.59
+25.09 | 991.65 | 88.33
+25.39 | 1009.66 | 90.43
+23.89 | 1009.27 | 94.54
+22.51 | 1009.80 | 99.00
+22.90 | 1009.90 | 98.00
+21.72 | 996.29 | 99.00
+23.18 | 800.00 | 98.97
+
+• Polynomial Degree M= 3
+
+ŵ = (Φ^T Φ)^{-1} Φ^T y
+
+Number of monomials, D = (d + M)! / (d! M!) = (2 + 3)! / (2! * 3!) = 10
+
+Φ is 15 x 10 matrix
+
+Pressure
+Humidity
+Temp.
+
+21
+22
+
+13-03-2026
+12
+Pressure
+Humidity
+Temp.
+
+Temp (y) | Pressure (x2) | Humidity (x1)
+---|---|---
+... | ... | ...
+... | 1009.21 | 99.00
+
+• Actual temperature, y: 21.24
+• Predicted temperature, ŷ: 21.05
+• Squared error, E = (y - ŷ)²: 0.035
+
+Illustration of Polynomial Regression: Temperature Prediction- Test
+
+ŵ = (Φ^T Φ)^{-1} Φ^T y
+
+ŷ = f(x, ŵ) = ŵ^T φ(x)
+
+ŷ = Σ_{j=0}^{M-1} ŵ_j φ_j(x)
+
+• Degree of polynomial M= 3
+
+99.00
+1009.21
+
+Pressure
+Humidity
+
+Multiple Linear Regression vs Polynomial Regression: Temperature Prediction
+
+Pressure
+Humidity
+Temp.
+
+• Predicted Temperature: 21.05
+• Actual Temperature: 21.24
+• Squared error: 0.035
+
+99.00
+1009.21
+
+Pressure
+Humidity
+Temp.
+
+• Multiple Linear Regression
+    – Degree of polynomial M= 1
+• Predicted Temperature: 21.72
+• Actual Temperature: 21.24
+• Squared error: 0.2347
+
+• Polynomial Regression
+    – Degree of polynomial M= 3
+
+23
+24
+
+13-03-2026
+13
+Summary: Regression
+• Regression analysis is used to model the relationship between one or more independent (predictor) variable and a dependent (response) variable
+• Response is some function of one or more input variables
+• Linear regression: Response is linear function of one or more input variables
+    • If the response is linear function of one input variable, then it is simple linear regression (straight-line fitting)
+    • If the response is linear function of two or more input variables, then it is multiple linear regression (linear surface fitting or hyperplane fitting)
+• Nonlinear regression: Response is nonlinear function of one or more input variables
+• Polynomial regression: Response is nonlinear function approximated using polynomial function up to degree M of one or more input variables
+    • When the degree of polynomial (M) is 1, then it is linear regression
+• Linear model for regression: Function that is approximated is a linear function of coefficients w
+
+Text Books
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+25
+26

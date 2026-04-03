@@ -1,0 +1,1091 @@
+18-03-2026
+1
+Supervised Machine Learning: Regression
+Time Series Prediction
+
+**Time Series Data**
+• Time series is a sequential set of data points, measured typically over successive times
+• Time series data are simply a collection of observations gathered over time
+• Time series is a time oriented sequence of observations on a variable of interest
+• It is clearly ordered and numeric in nature
+• Time series data is collected at some intervals
+– These intervals can be as large as years or as small as seconds
+• Example:
+– Weekly sales – time interval is week
+– Daily temperature at Dharwad – time interval is day
+– Memory utilization in a cloud – time interval is second
+
+2
+
+---
+
+**Time Series Data: Univariate Data**
+• Time series data is given as:
+x(t)=(x1, x2,..., xt,..., xT)
+– xt is the observation at time t
+– T be the number of observations
+• Univariate data: We consider single variable (attribute) xt
+
+3
+
+**Illustration – Data1: Daily Temperature Data at Dharwad**
+• Minimum daily temperature recorded in Dharwad (1 July - 30 August 2018 i.e. ~60 days)
+• Variable of interest is: Temperature
+• Time interval: Day
+
+4
+
+| Temp (xt) | Date |
+| :--- | :--- |
+| 25.47 | 1 July 2018 |
+| 26.19 | 2 July 2018 |
+| 25.17 | 3 July 2018 |
+| 24.30 | 4 July 2018 |
+| 24.07 | 5 July 2018 |
+| 21.21 | 6 July 2018 |
+| 23.49 | 7 July 2018 |
+| 21.79 | 8 July 2018 |
+| 25.09 | 9 July 2018 |
+| 25.39 | 10 July 2018 |
+| --- | --- |
+| 23.06 | 28 Aug 2018 |
+| 23.72 | 29 Aug 2018 |
+| 23.02 | 30 Aug 2018 |
+
+*(Graph: Days vs Temperature)*
+
+3
+4
+
+---
+
+18-03-2026
+3
+
+**Illustration – Data2: Minimum Daily Temperature Data in Melbourne, Australia**
+• Minimum daily temperatures over 10 years (1981-1990) in the city Melbourne, Australia(~3650 days)
+• Variable of interest is: Temperature
+• Time interval: Day
+
+5
+
+| Temp (xt) | Date |
+| :--- | :--- |
+| 20.70 | 1 Jan 1981 |
+| 17.90 | 2 Jan 1981 |
+| 18.80 | 3 Jan 1981 |
+| 14.60 | 4 Jan 1981 |
+| 15.80 | 5 Jan 1981 |
+| 15.80 | 6 Jan 1981 |
+| 15.80 | 7 Jan 1981 |
+| 17.40 | 8 Jan 1981 |
+| 21.80 | 9 Jan 1981 |
+| 20.00 | 10 Jan 1981 |
+| --- | --- |
+| 13.50 | 29 Dec 1990 |
+| 15.70 | 30 Dec 1990 |
+| 13.00 | 31 Dec 1990 |
+
+*(Graph: Date vs Min Temperature)*
+
+**Illustration – Data3: Monthly Real Estate Price in Montreal Metropolitan Area, Canada**
+• Monthly median real estate prices for the Montreal Metropolitan Area(Jan 2014 to May 2021 i.e.,~89 months)
+• Variable of interest is: Price
+• Time interval: Month
+
+6
+
+| Price (xt) | Day |
+| :--- | :--- |
+| 220000 | 1-01-2014 |
+| 225000 | 1-02-2014 |
+| 225000 | 1-03-2014 |
+| 225000 | 1-04-2014 |
+| 226287 | 1-05-2014 |
+| 234525 | 1-06-2014 |
+| 235000 | 1-07-2014 |
+| 230150 | 1-08-2014 |
+| 234000 | 1-09-2014 |
+| 249000 | 1-10-2014 |
+| --- | --- |
+| 347065 | 1-03-2021 |
+| 357750 | 1-04-2021 |
+| 365000 | 1-05-2021 |
+
+*(Graph: Month vs Median real estate price)*
+
+5
+6
+
+---
+
+18-03-2026
+4
+
+**Illustration – Data4: Daily COVID Positive Cases in India**
+• Daily new confirmed cases due to COVID-19 (rolling 7-day average): 1 Feb 2020 to 19 Dec 2021[1](~684 days)
+• Variable of interest is: Confirmed Cases
+• Time interval: Day
+
+7
+
+| Confirmed Cases(xt) | Day |
+| :--- | :--- |
+| 0 | 1-02-2020 |
+| 0 | 2-02-2020 |
+| 0 | 3-02-2020 |
+| --- | --- |
+| 4.00 | 6-03-2020 |
+| 4.43 | 7-03-2020 |
+| 5.14 | 8-03-2020 |
+| 5.43 | 9-03-2020 |
+| 7.29 | 10-03-2020 |
+| 4.86 | 11-03-2020 |
+| --- | --- |
+| 13212.43 | 2-11-2021 |
+| 12745.14 | 3-11-2021 |
+| 10695.43 | 4-11-2021 |
+
+[1] Daily vs Total confirmed COVID-19 cases, https://ourworldindata.org/grapher/covid-daily-vs-total-cases.
+
+*(Graph: Day vs Confirmed cases)*
+
+**Illustration – Data5: Daily Air Quality Index(AQI) in Delhi**
+• AQI in Delhi: 1 Jan 2015 to 1 July 2020 (~4.7 years)
+• Variable of interest is: AQI
+• Time interval: Day
+• Univariate Data
+
+8
+
+| AQI (xt) | Day |
+| :--- | :--- |
+| 472 | 1-01-2015 |
+| 454 | 2-01-2015 |
+| 143 | 3-01-2015 |
+| 319 | 4-01-2015 |
+| 325 | 5-01-2015 |
+| 318 | 6-01-2015 |
+| 353 | 7-01-2015 |
+| 383 | 8-01-2015 |
+| 375 | 9-01-2015 |
+| 376 | 10-01-2015 |
+| --- | --- |
+| 233 | 29-06-2020 |
+| 114 | 30-06-2020 |
+| 101 | 1-07-2020 |
+
+*(Graph: Date vs AQI)*
+
+7
+8
+
+---
+
+18-03-2026
+5
+
+**Time Series Data: Multivariate Data**
+• Time series data is given as:
+X(t)=(x1, x2,..., xt,..., xT)
+– xt is the observation vector at time t: xt=[xt1 xt2...xtd]T
+• d is the dimension of the observation vector, i.e., number of variables(attributes) in one observations – T be the number of observations
+• Multivariate data: We consider one observation xt as multiple variables; xt1, xt2, xt3,..., xtd
+– It can be seen as collection of d number of time series, one for each of the variables
+
+9
+
+**Illustration – Data4: Daily Atmospheric Data at Dharwad**
+• Daily Temperature recorded (along with Humidity and Pressure) in Dharwad (1 July - 30 August 2018 i.e.,~60 days)
+• It can be seen as sequence of 3-dimensional vectors
+• It can also be interpreted as 3 time series, one for Temperature, one for Humidity and one for Pressure
+
+10
+
+| Date | Humidity (xt1) | Pressure (xt2) | Temp (xt3) |
+| :--- | :--- | :--- | :--- |
+| 1 July 2018 | 82.19 | 1036.35 | 25.47 |
+| 2 July 2018 | 83.15 | 1037.60 | 26.19 |
+| 3 July 2018 | 85.34 | 1037.89 | 25.17 |
+| 4 July 2018 | 87.69 | 1036.86 | 24.30 |
+| 5 July 2018 | 87.65 | 1027.83 | 24.07 |
+| 6 July 2018 | 95.95 | 1006.92 | 21.21 |
+| 7 July 2018 | 96.17 | 1006.57 | 23.49 |
+| 8 July 2018 | 98.59 | 1009.42 | 21.79 |
+| 9 July 2018 | 88.33 | 991.65 | 25.09 |
+| 10 July 2018 | 90.43 | 1009.66 | 25.39 |
+| --- | --- | --- | --- |
+| 28 Aug 2018 | 99.00 | 1016.97 | 23.06 |
+| 29 Aug 2018 | 98.96 | 1017.56 | 23.72 |
+| 30 Aug 2018 | 99.00 | 1016.48 | 23.02 |
+
+9
+10
+
+---
+
+18-03-2026
+6
+
+**Illustration – Data4: Daily Air Quality in Delhi**
+• AQI in Delhi: 1 Jan 2015 to 1 July 2020- Multivariate Data
+
+11
+
+| Day | PM2.5 (xt1) | PM10 (xt2) | NO (xt3) | NO2 (xt4) | NOx (xt5) | NH3 (xt6) | CO (xt7) | SO2 (xt8) | O3 (xt9) | Benzene (xt10) | Toluene (xt11) | AQI (xt12) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1-01-2015 | 313.22 | 607.98 | 69.16 | 36.39 | 110.59 | 33.85 | 15.2 | 9.25 | 41.68 | 14.36 | 24.86 | 472 |
+| 2-01-2015 | 186.18 | 269.55 | 62.09 | 32.87 | 88.14 | 31.83 | 9.54 | 6.65 | 29.97 | 10.55 | 20.09 | 454 |
+| 3-01-2015 | 87.18 | 131.9 | 25.73 | 30.31 | 47.95 | 69.55 | 10.61 | 2.65 | 19.71 | 3.91 | 10.23 | 143 |
+| 4-01-2015 | 151.84 | 241.84 | 25.01 | 36.91 | 48.62 | 130.36 | 11.54 | 4.63 | 25.36 | 4.26 | 9.71 | 319 |
+| 5-01-2015 | 146.6 | 219.13 | 14.01 | 34.92 | 38.25 | 122.88 | 9.2 | 3.33 | 23.2 | 2.8 | 6.21 | 325 |
+| 6-01-2015 | 149.58 | 252.1 | 17.21 | 37.84 | 42.46 | 134.97 | 9.44 | 3.66 | 26.83 | 3.63 | 7.35 | 318 |
+| 7-01-2015 | 217.87 | 376.51 | 26.99 | 40.15 | 52.41 | 134.82 | 9.78 | 5.82 | 28.96 | 4.93 | 9.42 | 353 |
+| 8-01-2015 | 229.9 | 360.95 | 23.34 | 43.16 | 51.21 | 138.13 | 11.01 | 3.31 | 30.51 | 5.8 | 11.4 | 383 |
+| 9-01-2015 | 201.66 | 397.43 | 19.18 | 38.56 | 45.6 | 140.6 | 11.09 | 3.48 | 32.94 | 5.25 | 11.12 | 375 |
+| 10-01-2015 | 221.02 | 361.74 | 24.79 | 46.39 | 55.19 | 134.06 | 9.7 | 5.91 | 34.12 | 4.87 | 9.44 | 376 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 29-06-2020 | 44.86 | 184.12 | 10.5 | 21.57 | 21.94 | 27.97 | 0.88 | 11.58 | 26.61 | 2.13 | 23.8 | 233 |
+| 30-06-2020 | 39.8 | 91.98 | 5.99 | 17.96 | 15.44 | 28.48 | 0.84 | 10.51 | 37.29 | 1.57 | 16.37 | 114 |
+| 1-07-2020 | 54.01 | 128.66 | 6.33 | 21.05 | 16.81 | 29.06 | 0.97 | 11.15 | 29.73 | 2.03 | 23.57 | 101 |
+
+**Scope of the Course:**
+**Time Series Data: Univariate Data**
+• Time series data is given as:
+x(t)=(x1, x2,..., xt,..., xT)
+– xt is the observation at time t
+– T be the number of observations
+• Univariate data: We consider single variable (attribute) xt
+
+12
+
+11
+12
+
+---
+
+18-03-2026
+7
+
+**Properties of Time Series Data: Trend**
+• Trend: Shows how data moves over a period of time
+– COVID positive cases in India between 22 Jan 2020 to 31 March 2020(~70 days)
+• Increasing trend
+
+13
+
+*(Graph: Days vs Confirmed cases - Upward slope)*
+
+**Properties of Time Series Data: Trend**
+• Trend: Shows how data moves over a period of time
+– Minimum daily temperature at Dharwad from July-Nov 2018(~128 days)
+• Decreasing trend
+
+14
+
+*(Graph: Days vs Temperature - Downward slope)*
+
+13
+14
+
+---
+
+18-03-2026
+8
+
+**Properties of Time Series Data: Trend**
+• Trend: Shows how data moves over a period of time
+– Monthly median real estate prices for the Montreal Metropolitan Area(Jan 2014 to May 2021 i.e.,~89 months)
+• Increasing trend
+
+15
+
+*(Graph: Month vs Median real estate price - Upward slope)*
+
+**Properties of Time Series Data: Seasonality**
+• Seasonality: A type of pattern which repeats over a specific period of time
+– Minimum daily temperatures over 10 years(1981-1990) in the city Melbourne, Australia i.e.,~3650 days
+
+16
+
+*(Graph: Date vs Temperature - Wave pattern)*
+
+15
+16
+
+---
+
+18-03-2026
+9
+
+**Properties of Time Series Data: Random**
+• Random or error: Series does not have any trend, seasonality or cyclic component
+– Daily temperature recorded at Dharwad(1 July- 30 August 2018 i.e.,~60 days)
+
+17
+
+*(Graph: Days vs Temperature - Fluctuating without clear trend)*
+
+**Properties of Time Series: Stationarity**
+• Stationary time series:
+– Statistical properties remain same at any given interval of time
+– Mean and variance should be time independent
+• Mean and variance computed at any one part of the series should be similar to that of the mean and variance computed at another part
+– Stationary time series are easier to predict
+• Example:
+– Daily temperature recorded at Dharwad (1 July - 30 August 2019 i.e.,~60 days)
+
+18
+
+*(Graph: Days vs Temperature - Stable fluctuation)*
+
+17
+18
+
+---
+
+18-03-2026
+10
+
+**Properties of Time Series: Stationarity**
+• Non-stationary time series: Time series having trends or seasonality
+– Mean and variance are not time independent
+• Example:
+– COVID positive cases in India between 01 Feb 2020 to 10 April 2020(~70 days)
+• Augmented Dickey-Fuller(ADF) test is used to test whether a time series is stationary or not
+
+19
+
+*(Graph: Days vs Confirmed cases - Sharp increase)*
+
+**Properties of Time Series: Stationarity – Differencing Operation**
+• Non-stationary time series are made stationary by differencing
+• Differencing operation: Difference between the original series and the lag-1 series
+– Lag is the shift in the time series by a given number of observations
+• Lag-1: Shift by one time step
+• Lag-2: Shift by two time step
+• Differencing at time t:
+– Difference value at time t is the difference between the value of the series at time t(xt) and the value of the series at time t-1(xt-1)
+• Original series is given by: x(t) =(x1, x2, x3,..., xt,..., xT)
+• Lag-1 series is given by: x(t-1)=(--x1, x2,..., xt-1,..., xT-1)
+• Differenced series:
+– Note:
+• x1 in the original series is not participating in the difference
+• Differenced series is of the length T-1.
+
+20
+
+19
+20
+
+---
+
+18-03-2026
+11
+
+**Properties of Time Series: Stationarity – Illustration: Differencing**
+• COVID positive cases in India between 01 Feb 2020 to 10 April 2020(~70 Days)
+
+21
+
+| Day | Original Series x(t) | Lag-1 Series x(t-1) |
+| :--- | :--- | :--- |
+| Feb 1 | 0 | 0 |
+| Feb 2 | 0 | 0 |
+| Feb 3 | 0 | --- |
+| --- | --- | --- |
+| April 2 | --- | 259.43 |
+| April 3 | 240.00 | 240.00 |
+| April 4 | 299.29 | 299.29 |
+| April 5 | 366.29 | 366.29 |
+| April 6 | 503.86 | 503.86 |
+| April 7 | 559.14 | 559.14 |
+| April 8 | 559.71 | 559.71 |
+| April 9 | 597.43 | 597.43 |
+| April 10 | 718.71 | --- |
+
+**Properties of Time Series: Stationarity – Illustration: Differencing**
+• COVID positive cases in India between 01 Feb 2020 to 10 April 2020(~70 Days)
+
+22
+
+| Original Series x(t) | Lag-1 Series x(t-1) | Differenced Series |
+| :--- | :--- | :--- |
+| 0 | 0 | 0 |
+| 0 | 0 | 0 |
+| 0 | --- | --- |
+| --- | 259.43 | -19.43 |
+| 240.00 | 240.00 | 59.29 |
+| 299.29 | 299.29 | 67 |
+| 366.29 | 366.29 | 137.57 |
+| 503.86 | 503.86 | 55.28 |
+| 559.14 | 559.14 | 0.57 |
+| 559.71 | 559.71 | 37.72 |
+| 597.43 | 597.43 | 121.28 |
+| 718.71 | --- | --- |
+
+21
+22
+
+---
+
+18-03-2026
+12
+
+**Properties of Time Series: Stationarity – Illustration: Differencing**
+• COVID positive cases in India between 01 Feb 2020 to 10 April 2020(~70 Days)
+
+23
+
+*(Graph: Days vs Confirmed cases - Differenced series)*
+
+**Properties of Time Series: Stationarity – Differencing Operation**
+• By differencing, non-stationary time series become more stationary
+– Mean and variance become almost same in the different parts
+• If the differenced series is still non-stationary, then that differenced series is differenced again using its Lag-1 series
+• This differencing is continued till the series is stationary
+• During prediction, the predicted differenced value is de-differenced to obtain predicted original value
+
+24
+
+23
+24
+
+---
+
+18-03-2026
+13
+
+**Time Series Data and Dependence**
+• Time series data is given as:
+X=(x1, x2,..., xt,..., xT)
+– xt is the observation at time t
+– T be the number of observations
+• In time series data, value of each element at time t (xt) is dependent on the values elements at previous p time steps(xt-1, xt-2,..., xt-p) – p time lag
+– Lag is the shift in the time series by a given number of observations
+
+25
+
+**Time Series Data and Dependence**
+• Example: Data series in i.i.d
+– xt is a random number drawn from N(0,1)
+• Each element at time t(xt) is not dependent on the values elements at previous p time steps(xt-1, xt-2,..., xt-p) – p time lag
+
+26
+
+0.71 -0.06 0.73 3.03 -1.35 2.77 3.58 0.34 -0.43 -1.31 0.32 0.86 -2.26 1.83 0.54
+
+25
+26
+
+---
+
+18-03-2026
+14
+
+**Time Series Data and Dependence**
+• Example: Daily temperature at Dharwad
+• Each element at time t(xt) is dependent on the values elements at previous p time steps(xt-1, xt-2,..., xt-p) – p time lag
+– Temperature recorded for 15 days(1 July. 2018 – 15 July. 2018)
+
+27
+
+23.18 21.72 22.9 22.51 23.89 25.39 25.09 21.79 23.49 21.21 24.07 24.3 25.17 26.19 25.47
+
+**Checking Dependency**
+• It’s not always easy to just look at a time-series plot and say whether or not the series is independent
+• xt in a series is independent means that knowing previous values doesn’t help you to predict the next value
+– Knowing xt-1 doesn’t help to predict xt
+– More generally, knowing xt-1, xt-2,..., xt-p doesn’t help to predict xt
+• p is the number of previous time step(time lag)
+• Dependency of each element at time t(xt) with the values of elements at previous p time steps(xt-1, xt-2, ..., xt-p) is observed using autocorrelation
+
+28
+
+27
+28
+
+---
+
+18-03-2026
+15
+
+**Checking Dependency- Autocorrelation**
+• The relationship between two variables is called correlation
+• Autocorrelation: The correlation calculated between the variable and itself at previous time steps
+• Example: Data series in i.i.d
+– Autocorrelation between xt and xt-p
+– Pearson correlation coefficient between original series and lag-p series
+– Autocorrelation:
+
+29
+
+0.71 -0.06 0.73 3.03 -1.35 2.77 3.58 0.34 -0.43 -1.31 0.32 0.86 -2.26 1.83 0.54
+
+| xt | xt-1 |
+| :--- | :--- |
+| -0.06 | 0.71 |
+| 0.73 | -0.06 |
+| 3.03 | 0.73 |
+| -1.35 | 3.03 |
+| 2.77 | -1.35 |
+| 3.58 | 2.77 |
+| 0.34 | 3.58 |
+| -0.43 | 0.34 |
+| -1.31 | -0.43 |
+| 0.32 | -1.31 |
+| 0.86 | 0.32 |
+| -2.26 | 0.86 |
+| 1.83 | -2.26 |
+| 0.54 | 1.83 |
+
+Correlation Matrix:
+| | xt | xt-1 |
+| :--- | :--- | :--- |
+| **xt** | 1 | -0.1242 |
+| **xt-1** | -0.1242 | 1 |
+
+**Checking Dependency- Autocorrelation**
+• The relationship between two variables is called correlation
+• Autocorrelation: The correlation calculated between the variable and itself at previous time steps
+• Example: Daily temperature at Dharwad
+– Autocorrelation between xt (original series) and xt-1 (Lag-1 series)
+– Autocorrelation:
+
+30
+
+| xt | xt-1 |
+| :--- | :--- |
+| 21.72 | 23.18 |
+| 22.9 | 21.72 |
+| 22.51 | 22.9 |
+| 23.89 | 22.51 |
+| 25.39 | 23.89 |
+| 25.09 | 25.39 |
+| 21.79 | 25.09 |
+| 23.49 | 21.79 |
+| 21.21 | 23.49 |
+| 24.07 | 21.21 |
+| 24.3 | 24.07 |
+| 25.17 | 24.3 |
+| 26.19 | 25.17 |
+| 25.47 | 26.19 |
+
+Correlation Matrix:
+| | xt | xt-1 |
+| :--- | :--- | :--- |
+| **xt** | 1 | 0.4054 |
+| **xt-1** | 0.4054 | 1 |
+
+29
+30
+
+---
+
+18-03-2026
+16
+
+**Autoregression(AR)**
+
+**Autoregression(AR)**
+• Regression on the values of same attribute(variable)
+• Autoregression is a time series model that
+– uses observations from previous time steps as input to a linear regression equation to predict the value at the next time step
+• Output variable: value at next time step
+• Input variable: observations from previous time step
+– Output variable is a linear function of input variables
+
+32
+
+31
+32
+
+---
+
+18-03-2026
+17
+
+**Autoregression(AR)**
+• Autoregression(AR): Regression on the values of same attribute(variable)
+– It is a time series model
+– Linear regression model that uses observations from previous p time steps as input to predict the value at the next time step
+– It makes an assumption that the observations at previous time steps are dependent and useful to predict the value at the next time step
+– The autocorrelation statistics help to choose which lag variables(p) will be useful in a model – Dependency of each element at time t(xt) with the values of elements at previous p time steps(xt-1, xt-2,..., xt-p) is observed using autocorrelation – Autocorrelation: The correlation calculated between the variable and itself at previous time steps
+
+33
+
+**Autoregression(AR) Model**
+• Autoregression(AR) is a linear regression model that uses observations from previous time steps as input to predict the value at the next time step
+• An autoregression(AR) model makes an assumption that the observations at previous time steps are useful to predict the value at the next time step
+• The autocorrelation statistics help to choose which lag variables(p) will be useful in a model
+• Interestingly, if all lag variables(xt-1, xt-2,..., xt-p) show low or no correlation with the output variable (xt), then it suggests that the time series problem may not be predictable
+• The autocorrelation statistics can be very useful when getting started on a new dataset
+
+34
+
+33
+34
+
+---
+
+18-03-2026
+18
+
+**Autoregression(AR) Model**
+• Building an AR model depends on how many time lag (p) is considered
+• AR(1) model: AR model using one time lag(p=1)
+– uses xt-1 i.e. value of previous time step to predict xt
+
+35
+
+**Illustration AR(1) Model – Prediction of Temperature**
+
+36
+
+| Date | Temp (xt) | Temp (xt-1) |
+| :--- | :--- | :--- |
+| July 1 | 25.47 | --- |
+| July 2 | 26.19 | 25.47 |
+| July 3 | 25.17 | 26.19 |
+| July 4 | 24.30 | 25.17 |
+| July 5 | 24.07 | 24.30 |
+| July 6 | 21.21 | 24.07 |
+| July 7 | 23.49 | 21.21 |
+| July 8 | 21.79 | 23.49 |
+| July 9 | 25.09 | 21.79 |
+| July 10 | 25.39 | 25.09 |
+| --- | --- | --- |
+| Aug 27 | --- | 24.47 |
+| Aug 28 | 22.76 | 25.09 |
+| Aug 29 | 23.06 | 22.76 |
+| Aug 30 | 23.72 | 23.06 |
+| --- | 23.02 | 23.72 |
+
+• T, the number of observations= 61
+• Independent variable:
+– Temperature at the time t-1
+• Dependent variable:
+– Temperature at the time t
+
+35
+36
+
+---
+
+18-03-2026
+19
+
+**AR(1) Model**
+• AR(1) model: AR model using one time lag(p=1)
+– uses xt-1 i.e. value of previous time step to predict xt
+• Given: Time series data: X=(x1, x2,..., xt,..., xT)
+– xt is the observation at time t
+– T be the number of observations
+• AR(1) model is given as:
+
+$$ \hat{x}_t = f(x_{t-1}, w_0, w_1) = w_0 + w_1 x_{t-1} $$
+
+– The coefficients w0 and w1 are parameters of straight-line (regression coefficients)
+• The regression coefficients are obtained as seen in simple linear regression(straight-line regression) using least square method
+
+37
+
+**AR(1) Model- Training**
+
+$$ \hat{w}_1 = \frac{\sum_{t=1}^{T} (x_{t-1} - \mu_{t-1})(x_t - \mu_t)}{\sum_{t=1}^{T} (x_{t-1} - \mu_{t-1})^2} $$
+
+$$ \hat{w}_0 = \mu_t - \hat{w}_1 \mu_{t-1} $$
+
+• Minimize the squared error between the actual data (xt) at time t and the estimate of linear function (predicted variable($\hat{x}_t$)) i.e. the function $f(x_{t-1}, w_0, w_1)$
+
+$$ E(w_0, w_1) = \frac{1}{2} \sum_{t=1}^{T} (x_t - \hat{x}_t)^2 $$
+
+• $\mu_{t-1}$: sample mean of variables at time t-1, $x_{t-1}$
+• $\mu_t$: sample mean of variables at time t, $x_t$
+• The optimal $\hat{w}_0$ and $\hat{w}_1$ is given as
+
+37
+38
+
+---
+
+18-03-2026
+20
+
+**AR(1) Model: Testing**
+
+39
+
+$$ \hat{x}_t = f(x_{t-1}, \hat{w}_0, \hat{w}_1) = \hat{w}_0 + \hat{w}_1 x_{t-1} $$
+
+• For any test example at time t-1, $x_{t-1}$, the predicted value at time t, $\hat{x}_t$ is given by:
+• The prediction accuracy is measured in terms of squared error:
+
+$$ E = (x_t - \hat{x}_t)^2 $$
+
+– $x_t$: actual value
+– $\hat{x}_t$: predicted value
+• Let $T_{test}$ be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error (RMSE):
+
+$$ RMSE = \sqrt{\frac{1}{T_{test}} \sum_{t=1}^{T_{test}} (x_t - \hat{x}_t)^2} $$
+
+• RMSE expressed in% as:
+
+$$ RMSE(\%) = \left( \frac{\sqrt{\frac{1}{T_{test}} \sum_{t=1}^{T_{test}} (x_t - \hat{x}_t)^2}}{\sum_{t=1}^{T_{test}} x_t} \right) * 100 $$
+
+**Evaluation Metrics for Time Series Prediction: Squared Error and Root Mean Squared Error**
+
+40
+
+39
+40
+
+---
+
+18-03-2026
+21
+
+**Evaluation Metrics for Time Series Prediction: Absolute Error and Mean Absolute Percentage Error(MAPE)**
+
+• Absolute error:
+
+$$ E_a = \left| \frac{x_t - \hat{x}_t}{x_t} \right| $$
+
+– $x_t$: actual value
+– $\hat{x}_t$: predicted value
+• Let $T_{test}$ be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of mean absolute percentage error:
+
+$$ MAPE = \frac{1}{T_{test}} \sum_{t=1}^{T_{test}} \left| \frac{x_t - \hat{x}_t}{x_t} \right| * 100 $$
+
+41
+
+**Illustration AR(1) Model – Prediction of Temperature: Training**
+
+• T, the number of observations= 60
+
+$$ \hat{w}_1 = \frac{\sum_{t=1}^{60} (x_{t-1} - \mu_{t-1})(x_t - \mu_t)}{\sum_{t=1}^{60} (x_{t-1} - \mu_{t-1})^2} $$
+
+$$ \hat{w}_0 = \mu_t - \hat{w}_1 \mu_{t-1} $$
+
+• $\mu_{t-1}$: 22.81
+• $\mu_t$: 22.85
+• $\hat{w}_1$: 0.523
+• $\hat{w}_0$: 10.861
+
+| Date | Temp (xt) | Temp (xt-1) |
+| :--- | :--- | :--- |
+| July 1 | 25.47 | --- |
+| July 2 | 26.19 | 25.47 |
+| ... | ... | ... |
+| Aug 28 | 22.76 | 25.09 |
+| Aug 29 | 23.06 | 22.76 |
+| Aug 30 | 23.72 | 23.06 |
+| --- | 23.02 | 23.72 |
+
+42
+
+41
+42
+
+---
+
+18-03-2026
+22
+
+**Illustration AR(1) Model – Prediction of Temperature: Test**
+
+43
+
+| | Temp (xt) | Temp (xt-1) |
+| :--- | :--- | :--- |
+| Aug 30 | 23.72 | 23.06 |
+| Aug 31 | --- | 23.72 |
+
+• $\hat{w}_1$: 0.523
+• $\hat{w}_0$: 10.861
+
+• Predict Temperature for Sept 1
+
+$$ \hat{x}_t = \hat{w}_0 + \hat{w}_1 x_{t-1} $$
+
+$$ \hat{x}_t = 10.861 + (0.523 * 22.30) $$
+*(Note: Slide says 22.30 but table shows 23.72 for Aug 31 lag. Assuming slide calculation uses specific test value)*
+
+$$ \hat{x}_t = 22.52 $$
+
+• Predicted Temperature for Sept 1, $\hat{x}_t$: 22.52
+• Actual Temperature on Sept 1, $x_t$: 21.43
+• Squared error, $E = (x_t - \hat{x}_t)^2$: 1.19
+• Absolute error, $E_a = |\frac{x_t - \hat{x}_t}{x_t}|$: 0.0509
+
+**Autoregression Model**
+• AR(p) model: AR model using p time lags(p < T)
+– uses xt-1, xt-2,..., xt-p i.e. value of previous p time step to predict xt
+
+44
+
+43
+44
+
+---
+
+18-03-2026
+23
+
+**Illustration AR(p) Model – Prediction of Temperature**
+
+45
+
+• T, the number of observations= 61
+• p= 3
+
+| Date | Temp (xt) | Temp (xt-1) | Temp (xt-2) | Temp (xt-3) |
+| :--- | :--- | :--- | :--- | :--- |
+| July 1 | 25.47 | --- | --- | --- |
+| July 2 | 26.19 | 25.47 | --- | --- |
+| July 3 | 25.17 | 26.19 | 25.47 | --- |
+| July 4 | 24.30 | 25.17 | 26.19 | 25.47 |
+| July 5 | 24.07 | 24.30 | 25.17 | 26.19 |
+| July 6 | 21.21 | 24.07 | 24.30 | 25.17 |
+| July 7 | 23.49 | 21.21 | 24.07 | 24.30 |
+| July 8 | 21.79 | 23.49 | 21.21 | 24.07 |
+| July 9 | 25.09 | 21.79 | 23.49 | 21.21 |
+| --- | --- | --- | --- | --- |
+| Aug 27 | --- | 24.47 | 23.98 | 22.83 |
+| Aug 28 | 22.76 | 25.09 | 24.47 | 23.98 |
+| Aug 29 | 23.06 | 22.76 | 25.09 | 24.47 |
+| Aug 30 | 23.72 | 23.06 | 22.76 | 25.09 |
+| --- | 23.02 | 23.72 | 23.06 | 22.76 |
+
+• Independent variable:
+– Temperature at the time t-1, t-2 and t-3
+• Dependent variable:
+– Temperature at the time t
+
+**Autoregression Model**
+• AR(p) model: AR model using p time lags(p < T)
+– uses xt-1, xt-2,..., xt-p i.e. value of previous p time step to predict xt
+• Given: Time series data: X=(x1, x2,..., xt,..., xT)
+– xt is the observation at time t
+– T be the number of observations
+• AR(p) model is given as:
+
+$$ \hat{x}_t = f(x_{t-1}, ..., x_{t-p}, w_0, ..., w_p) = w_0 + w_1 x_{t-1} + ... + w_p x_{t-p} $$
+
+$$ \hat{x}_t = w^T x_t = w_0 + \sum_{j=1}^{p} w_j x_{t-j} $$
+
+– The coefficients w0, w1,..., wp are parameters of hyperplane(regression coefficients)
+-Unknown
+
+where $x_t = [1, x_{t-1}, ..., x_{t-p}]^T$ and $w = [w_0, w_1, ..., w_p]^T$
+
+46
+
+45
+46
+
+---
+
+18-03-2026
+24
+
+**AR(p) Model- Training**
+• The regression coefficients are obtained as seen in multiple linear regression with p input variables using least square method
+• The autocorrelation statistics help to choose which lag variables(p) will be useful in a model
+
+47
+
+• Minimize the squared error between the actual data (xt) at time t and the estimate of linear function (predicted variable($\hat{x}_t$)) i.e. the function $f(x,w)$
+
+$$ \hat{x}_t = f(x,w) = w^T x_t = w_0 + \sum_{j=1}^{p} w_j x_{t-j} $$
+
+$$ E(w) = \frac{1}{2} \sum_{t=p+1}^{T} (x_t - \hat{x}_t)^2 \text{ minimize} $$
+
+**AR(p) Model- Training**
+• The autocorrelation statistics help to choose which lag variables(p) will be useful in a model
+
+48
+
+• The optimal $\hat{w}$ is given as
+
+$$ \hat{w} = (X^T X)^{-1} X^T x_t $$
+
+X is data matrix with time lag
+
+$$ X = \begin{bmatrix} 1 & x_{t-1} & x_{t-2} & \dots & x_{t-p} \\ 1 & x_{t} & x_{t-1} & \dots & x_{t-p+1} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & x_{n-t-1} & x_{n-t-2} & \dots & x_{n-t-p} \\ 1 & x_{T-1} & x_{T-2} & \dots & x_{T-p} \end{bmatrix} $$
+
+47
+48
+
+---
+
+18-03-2026
+25
+
+**AR(p) Model: Testing**
+• The prediction accuracy is measured in terms of squared error:
+
+$$ E = (x_t - \hat{x}_t)^2 $$
+
+• Let $T_{test}$ be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error:
+
+$$ RMSE = \sqrt{\frac{1}{T_{test}} \sum_{t=1}^{T_{test}} (x_t - \hat{x}_t)^2} $$
+
+• Mean absolute percentage error(MAPE) is also used as a measure
+
+49
+
+• The value at time t, $\hat{x}_t$ is predicted by taking values from past p time steps(xt-1, xt-2,..., xt-p) as input:
+
+$$ \hat{x}_t = f(\hat{x}, \hat{w}) = \hat{w}^T x_t = \hat{w}_0 + \sum_{j=1}^{p} \hat{w}_j x_{t-j} $$
+
+**Illustration AR(p) Model – Prediction of Temperature: Checking Dependency**
+• p = 3
+• T, the number of observations= 61
+• Autocorrelation between xt and xt-1: 0.54
+• Autocorrelation between xt and xt-2: 0.25
+• Autocorrelation between xt and xt-3: -0.08
+• An autocorrelation is deemed significant if $|autocorrelation| > \frac{2}{\sqrt{T}}$
+• Consider p such that autocorrelation of xt is significant with xt-1, xt-2,... xt-p
+
+50
+
+| Date | Temp (xt) | Temp (xt-1) | Temp (xt-2) | Temp (xt-3) |
+| :--- | :--- | :--- | :--- | :--- |
+| July 1 | 25.47 | --- | --- | --- |
+| ... | ... | ... | ... | ... |
+| Aug 27 | --- | 24.47 | 23.98 | 22.83 |
+| Aug 28 | 22.76 | 25.09 | 24.47 | 23.98 |
+| Aug 29 | 23.06 | 22.76 | 25.09 | 24.47 |
+| Aug 30 | 23.72 | 23.06 | 22.76 | 25.09 |
+| --- | 23.02 | 23.72 | 23.06 | 22.76 |
+
+49
+50
+
+---
+
+18-03-2026
+26
+
+**Illustration AR(p) Model – Prediction of Temperature: Checking Dependency**
+• p= 3
+• T, the number of observations= 61
+• Autocorrelation between xt and xt-1: 0.54
+• Autocorrelation between xt and xt-2: 0.25
+• Autocorrelation between xt and xt-3: -0.08
+• An autocorrelation is deemed significant if $|autocorrelation| > \frac{2}{\sqrt{T}}$
+• $\frac{2}{\sqrt{61}} \approx 0.25$
+• Time lag p=2 is sufficient as autocorrelation of xt is significant with xt-1 and xt-2
+
+51
+
+| Date | Temp (xt) | Temp (xt-1) | Temp (xt-2) | Temp (xt-3) |
+| :--- | :--- | :--- | :--- | :--- |
+| July 1 | 25.47 | --- | --- | --- |
+| ... | ... | ... | ... | ... |
+| Aug 27 | --- | 24.47 | 23.98 | 22.83 |
+| Aug 28 | 22.76 | 25.09 | 24.47 | 23.98 |
+| Aug 29 | 23.06 | 22.76 | 25.09 | 24.47 |
+| Aug 30 | 23.72 | 23.06 | 22.76 | 25.09 |
+| --- | 23.02 | 23.72 | 23.06 | 22.76 |
+
+**Illustration AR(p) Model – Prediction of Temperature: Training**
+• p = 2
+• T, the number of observations= 59
+• Multiple linear regression with number of input variables= 2
+
+52
+
+$$ \hat{w} = (X^T X)^{-1} X^T x_t; \hat{w} \in R^3 $$
+
+X is 59 x 3 matrix
+
+| Date | Temp (xt) | Temp (xt-1) | Temp (xt-2) |
+| :--- | :--- | :--- | :--- |
+| July 1 | 25.47 | --- | --- |
+| ... | ... | ... | ... |
+| Aug 28 | 22.76 | 25.09 | 24.47 |
+| Aug 29 | 23.06 | 22.76 | 25.09 |
+| Aug 30 | 23.72 | 23.06 | 22.76 |
+| --- | 23.02 | 23.72 | 23.06 |
+
+51
+52
+
+---
+
+18-03-2026
+27
+
+**Illustration AR(p) Model – Prediction of Temperature: Test**
+
+53
+
+| | Temp (xt) | Temp (xt-1) | Temp (xt-2) |
+| :--- | :--- | :--- | :--- |
+| Aug 30 | 23.72 | 23.06 | 22.76 |
+| Aug 31 | --- | 23.72 | 23.06 |
+| Sept 1 | | | |
+
+• Predict Temperature for Sept 1
+
+$$ \hat{w} = (X^T X)^{-1} X^T x_t; \hat{w} \in R^3 $$
+
+• AR(2) model:
+• Predicted Temperature for Sept 1: 22.49
+• Actual Temperature on Sept 1 : 21.43
+• Squared error : 1.13
+• Absolute error : 0.0495
+
+• AR(1) model:
+• Predicted Temperature for Sept 1: 22.52
+• Actual Temperature on Sept 1 : 21.43
+• Squared error : 1.19
+• Absolute error : 0.0509
+
+53
+
+---
+
+18-03-2026
+28
+
+**Summary: Autoregression**
+• Autoregression(AR): Regression on the values of same attribute
+– It is a time series model
+– Linear regression model that uses observations from previous p time steps as input to predict the value at the next time step
+– It makes an assumption that the observations at previous time steps are useful to predict the value at the next time step
+• AR model can be performed on time series data with single variable(univariate series)
+• Choosing best lag value(p):
+1. The autocorrelation statistics help to choose which lag variables(p) will be useful in a model OR
+2. Experimentally chosen:
+• AR model is built for different lag (p) values.
+• Lag value of the AR model with least RMSE is chosen as the best lag value
+• Vector Autoregression(VAR) model can be performed on time series data with multiple variables(multivariate series)
+
+54
+
+53
+54
+
+---
+
+18-03-2026
+28
+
+55
+
+**Text Books**
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+56
+
+**Thank You**
+
+55
+56

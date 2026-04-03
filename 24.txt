@@ -1,0 +1,402 @@
+20-03-2026
+1
+Unsupervised Machine Learning: Clustering
+Clustering
+• Process of grouping a set of examples(samples)
+• Clustering generates a partition consisting of cohesive
+groups or clusters from given collection of examples (samples)
+• For example:
+– Grouping students of this class based on gender
+– Grouping students of this class based the month of birth
+– Grouping students of this class based on the states
+• The examples to be clustered are unlabelled
+– Do not rely on predefined classes
+– Learning by observation, rather than learning by examples.
+2
+Clustering Algorithm
+Partition (cluster)
+A collection
+of examples
+1
+2
+20-03-2026
+2
+Clustering
+• Clustering involves partition the collection of examples
+(clustering)
+– Learning by observation(training phase)
+– Unsupervised learning: Do not rely on predefined classes and class-labelled training examples
+– Group the collection of examples into finite number of clusters such that the examples that are similar to one another within the same cluster and are dissimilar to examples in other clusters
+– Obtaining cluster identity or optimal cluster representative
+• Classification also groups the data into classes, i.e., each class is associated with group and we know what the group is
+– However, the label of the classes are known during training phase – Learning by example
+• In clustering, labels of clusters are unknown. We do not know what the cluster is
+– Clusters are learnt by observing the samples(parameters of clusters are learnt) – Learning by observation
+3
+Categorization of Clustering Methods
+• Partitioning methods
+• Hierarchical methods
+• Density-based methods
+4
+3
+4
+20-03-2026
+3
+Categorization of Clustering Methods
+• Partitioning methods:
+– These methods construct K partitions of the data, where each partition represents a cluster
+– Idea: Cluster the collection of examples based on the distance between examples – Usually results in spherical shaped clusters(based on
+distance measure)
+1. K-means clustering algorithm
+2. K-medoid clustering algorithm
+• Hierarchical methods:
+– These methods create a hierarchical decomposition of the collection of examples
+– Usually results in spherical shaped clusters
+1. Agglomerative approach(bottom-up approach) 2. Divisive approach(top-down approach) 5
+Categorization of Clustering Methods
+• Density-based methods:
+– These methods cluster collection of examples based on
+the notion of density
+– General idea: To continue growing the given cluster as
+long as density (number of examples) in the
+neighbourhood exceeds some threshold
+– Results in arbitrary shaped clusters
+– Example:
+• DBSCAN(Density-Based Spatial Clustering of Applications
+with Noise)
+6
+5
+6
+20-03-2026
+4
+Unsupervised Machine Learning:
+Clustering using Partitioning Methods
+Classical Partitioning Methods
+• Partition the collection of examples into K clusters based on
+the distance between examples
+• The number of clusters K is decided empirically
+• Centroid-based technique:
+– Cluster similarity is measured in regard to the sample
+mean of the examples within a cluster
+– Cluster centroid or centre of gravity: Sample mean value
+of the examples within a cluster
+– Cluster centre is used to represent the cluster
+– Example: K-means clustering algorithm
+• Representative object-based technique :
+– Actual example is considered to represent the cluster
+– One representative example per cluster
+– Example: K-medoid clustering algorithm
+8
+7
+8
+20-03-2026
+5
+Unsupervised Machine Learning:
+Clustering using Partitioning Methods
+K-Means Clustering Algorithm
+10
+K-Means Clustering Algorithm
+• Dividing the data into K groups or partitions
+– Each of the clusters is associated with centers, μ
+k
+,
+k=1, 2,..., K
+– Training phase: Come up with the centers of clusters
+– Cluster center acts as a cluster representative
+• The examples closer to the cluster center forms the
+group(cluster)
+• Euclidean distance with center of a cluster can be
+used as a measure of dissimilarity
+• Given: Training data, and K , D = {x_n}_{n=1}^N, x_n ∈ R^d
+• Target: Partition the set D into K clusters(disjoint subsets), {D_k}_{k=1}^K
+9
+10
+20-03-2026
+6
+11
+K-Means Clustering Algorithm: Training Phase
+1. Initialize the cluster center, μk, k=1, 2,..., K using
+randomly selected K data points in D
+2. Assign each data point x n
+to nearest cluster center k*
+3. Update μ k , k=1, 2,..., K: Re-compute μ k after assigning all the data points
+– Compute the mean vector for each cluster using the data assigned to each cluster
+4. Repeat the steps 2 and 3 until the convergence
+
+k* = arg min_k ||x_n - μ_k||^2
+
+μ̂_k = (1/N_k) Σ_{x_n ∈ D_k} x_n
+
+D_k : Data for cluster k
+N_k : Number of examples in cluster k
+Squared Euclidian distance
+12
+K-Means Clustering Algorithm: Training Phase
+• Convergence criteria:
+– No change in the cluster assignment OR
+– The difference between the distortion measure(J) in the successive iteration falls below the threshold
+• Distortion measure(J) : Sum of the squares of the distance
+of each example to its assigned cluster center
+• Overall, K-means clustering algorithm involve in
+minimizing the distortion measure to obtain the
+optimal cluster center
+
+J = Σ_{k=1}^K Σ_{n=1}^{N_k} z_{nk} ||x_n - μ_k||^2
+
+z_{nk} is 1 if x_n belongs to cluster k, otherwise 0
+11
+12
+20-03-2026
+7
+13
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 1
+14
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 1
+13
+14
+20-03-2026
+8
+15
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 2
+16
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 3
+15
+16
+20-03-2026
+9
+17
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 4
+18
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 5
+17
+18
+20-03-2026
+10
+19
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 6
+20
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 7
+19
+20
+20-03-2026
+11
+21
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 8
+22
+• Boundary between the cluster is linear
+• Hard clustering : Each example must belong to
+exactly one group
+K= 3
+Illustration of K-Means Clustering – Training Phase
+Iteration 9
+21
+22
+20-03-2026
+12
+23
+Modified K-Means Clustering Algorithm
+• Dividing the data into K groups or partitions
+• Given: Training data, and K
+• Target: Partition the set D into K clusters(disjoint subsets),
+– Each of the clusters is associated with centers, μ
+k
+,
+k=1, 2,..., K
+– Better representative for a cluster
+• Cluster center and Spread
+– Come up with the centers of clusters and variance& covariance(covariance matrix) of clusters – Cluster center and covariance matrix of that cluster act
+as cluster representatives
+• Mahalanobis distance with cluster representatives can be used as a measure of dissimilarity to group the similar example
+D = {x_n}_{n=1}^N, x_n ∈ R^d
+{D_k}_{k=1}^K
+24
+Modified K-Means Clustering Algorithm: Training Phase
+1. Initialize the cluster center, μ
+k
+, k=1, 2,..., K using
+randomly selected K data points in D
+2. Initialize the covariance matrix of each cluster, Σ
+k
+,
+k=1, 2,..., K using unit matrix
+3. Assign each data point x
+n
+to a nearest cluster k*
+4. Update μ
+k
+and Σ
+k
+, k=1, 2,..., K: Re-compute μ
+k
+and Σ
+k
+of each cluster after assigning all the data points.
+5. Repeat the steps 3 and 4 until the convergence
+
+k* = arg min_k (x_n - μ_k)^T Σ_k^{-1} (x_n - μ_k)
+
+μ̂_k = (1/N_k) Σ_{x_n ∈ D_k} x_n
+
+Σ̂_k = (1/N_k) Σ_{x_n ∈ D_k} (x_n - μ̂_k)(x_n - μ̂_k)^T
+
+D_k : Data for cluster k
+N_k : Number of
+examples in cluster k
+Squared Mahalanobis
+distance
+• Given: Training data, and K , D = {x_n}_{n=1}^N, x_n ∈ R^d
+23
+24
+20-03-2026
+13
+25
+• Convergence criteria:
+– No change in the cluster assignment OR – The difference between the distortion measure(J) in the successive iteration falls below the threshold
+• Distortion measure(J): Sum of the squares of the distance of each example to its assigned cluster center
+• Hard clustering: Each example must belong to exactly one group
+
+J = Σ_{k=1}^K Σ_{n=1}^N z_{nk} [(x_n - μ_k)^T Σ_k^{-1} (x_n - μ_k)]
+
+z_{nk} is 1 if x_n belongs to cluster k, otherwise 0
+Modified K-Means Clustering Algorithm: Training Phase
+26
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 1
+25
+26
+20-03-2026
+14
+27
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 1
+28
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 2
+27
+28
+20-03-2026
+15
+29
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 3
+30
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 4
+29
+30
+20-03-2026
+16
+31
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 5
+32
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 6
+31
+32
+20-03-2026
+17
+33
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 7
+34
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 8
+33
+34
+20-03-2026
+18
+35
+• Boundary between the cluster is quadratic
+• Hard clustering: Each example must belong to exactly one group
+K= 3
+Illustration of Modified K-Means Clustering – Training Phase
+Iteration 9
+36
+Illustration of K-Means Clustering
+Measure of
+Dissimilarity :
+Euclidian
+Distance
+Mahalanobis
+Distance
+K= 3
+35
+36
+20-03-2026
+19
+37
+Elbow Method to Choose K
+• Determine the distortion measure for different values
+of K
+• Plot the K vs Distortion
+• Optimal number of clusters: Select the value of K at the “elbow” i.e. the point after which the distortion start decreasing in a linear fashion
+38
+K-Means Clustering as Hard Clustering Algorithm
+• Hard clustering : Each example must belong to
+exactly one group
+K= 3
+37
+38
+20-03-2026
+20
+Soft Clustering
+• Soft clustering: Each example belong to each group with some probability
+– Fuzzyness at the boundary of the clusters
+• Fuzzy-C-Means clustering
+• Gaussian mixture model(GMM) is one of the soft
+clustering techniques
+– GMM can be seen as similar to K-means clustering
+– Each cluster is represented as Gaussian density
+39
+Summary
+• Partitioning methods: Partition the collection of
+examples into K clusters based on the distance
+between examples
+• Centroid-based technique:
+– Cluster similarity is measured in regard to the sample
+mean of the examples within a cluster
+– K-means algorithm: Hard clustering method
+• Representative object-based technique:
+40
+39
+40
+20-03-2026
+21
+41
+Text Books
+1. J. Han and M. Kamber, Data Mining: Concepts and
+Techniques, Third Edition, Morgan Kaufmann Publishers,
+2011.
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition,
+Academic Press, 2009.
+3. C. M. Bishop, Pattern Recognition and Machine Learning,
+Springer, 2006.
+41

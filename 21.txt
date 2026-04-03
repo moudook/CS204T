@@ -1,0 +1,1098 @@
+11-03-2026
+1
+
+**Supervised Machine Learning: Regression using Perceptron**
+**Single Neuron with Linear Activation Function**
+
+**Supervised Learning:**
+**Regression (Numeric Prediction)**
+
+*   **Numeric prediction:** Task of predicting continuous (or ordered) values for given input
+*   **Example:**
+    *   Predicting salary given its year of experience
+    *   Predicting amount of rainfall given the temperature and humidity in the atmosphere
+
+```
+      x1 (humidity)
+       \
+        \
+         \      y = f(x)
+          \    /
+           \  /
+            \/
+      x2 (temperature)     y (rainfall)
+
+      x = [x1, x2]T
+
+      Graph 1: Fitting a line/curve
+      Y-axis: Salary (y)
+      X-axis: Years of experience (x)
+      Points plotted showing linear trend.
+
+      Graph 2: Fitting a surface
+      3D Plot axes:
+      - Humidity
+      - Temperature
+      - Rainfall
+```
+
+---
+
+11-03-2026
+2
+
+**Supervised Learning:**
+**Regression (Numeric Prediction)**
+
+*   Regression analysis is used to model the relationship between one or more independent (input or predictor) variable and a dependent (output or response) variable
+    *   Dependent variable is always continuous valued or ordered valued
+    *   **Example:**
+        *   Dependent variable: Amount of rainfall
+        *   Independent variable(s): temperature, humidity
+*   The values of predictor variables are known
+*   The response variable is what we want to predict
+*   Regression analysis can be viewed as mapping function:
+
+$$y = f(x)$$
+
+*   Single independent variable ($x$)
+*   Single dependent variable ($y$)
+*   Multiple independent variable ($x_d \in R^d$)
+*   Single dependent variable ($y$)
+
+$$y = f(x)$$
+
+---
+
+11-03-2026
+3
+
+**Supervised Learning:**
+**Regression (Numeric Prediction)**
+
+*   Regression is a two step process
+    *   **Step 1: Building a regression model**
+        *   Learning from data (training phase)
+        *   Supervised learning:
+            *   In supervised learning, each example is a pair consisting of an input example (independent variables) and a desired output value (dependent variable)
+            *   Regression model is built by analysing or learning from a training data set made up of one or more input variables and their output variable
+            *   Learn the mapping function (association) between input and output
+            *   $x_n$ is the $n^{th}$ input example and $y_n$ is the corresponding output variable
+    *   **Step 2: Using regression model for prediction**
+        *   Testing phase
+        *   Predicting output variable
+
+$$\hat{y}_n = f(x_n, w)$$
+
+---
+
+11-03-2026
+4
+
+*   Given - training data:
+    $$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d, y_n \in R$$
+
+*   Relationship between input and output governed by some function $f(.)$:
+
+$$\hat{y}_n = f(x_n, w)$$
+
+*   This neuron approximates the function $f(x_n, w)$ and is a linear function of coefficients $w$ – **Linear regression**
+*   The coefficient vector $w$ is the parameters of line or linear surface or hyperplane (regression coefficients)
+
+**Diagram: Regression using Neuron with Linear Activation Function**
+
+```
+      x1 -----> [ w1 ] --+
+                         |
+      x2 -----> [ w2 ] --+--> [ Summation ] --> [ Activation: a=s ] --> Output
+                         |
+      ...                |
+                         |
+      xd -----> [ wd ] --+
+                         |
+      x0=1 ---> [ w0 ] --+
+```
+
+*   Linear activation function (Output of activation function is same as input)
+    $$s = a$$
+    $$s = w_0 + \sum_{i=1}^{d} w_i x_i$$
+    $$y_n$ is output variable (continuous valued)
+    $$x_0 = 1$$
+
+---
+
+11-03-2026
+5
+
+*   Given - training data:
+    $$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d, y_n \in R$$
+
+*   **Error correction law**
+    *   Instantaneous error for the $n^{th}$ sample is given as,
+        $$E_n(w) = \frac{1}{2} (y_n - s_n)^2$$
+    *   $s_n$: Output of neuron for the $n^{th}$ sample
+    *   $y_n$: Desired output for the $n^{th}$ sample
+
+*   **Parameter (w) learning** is done by minimizing the error using Gradient descent method
+
+**Diagram: Regression using Neuron with Linear Activation Function**
+
+```
+      x1 -----> [ w1 ] --+
+                         |
+      x2 -----> [ w2 ] --+--> [ Summation ] --> [ Activation: a=s ] --> Output
+                         |
+      ...                |
+                         |
+      xd -----> [ wd ] --+
+                         |
+      x0=1 ---> [ w0 ] --+
+```
+
+*   Linear activation function (Output of activation function is same as input)
+    $$s = a$$
+    $$s = w_0 + \sum_{i=1}^{d} w_i x_i$$
+    $$y_n$ is output variable (continuous valued)
+    $$x_0 = 1$$
+
+---
+
+11-03-2026
+6
+
+**Neuron with Linear Activation Function: Parameter Learning – Stochastic Gradient Descent Method**
+
+*   Given - training data:
+    $$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d, y_n \in R$$
+
+1.  Initialize the $w$ with random values
+2.  Choose a training example $x_n$
+3.  Compute output of the neuron:
+    $$\hat{s}_n = x_n^T w = \sum_{i=0}^{d} w_i x_{ni}$$
+    where $x = [1, x_{n1}, ..., x_{nd}]^T$, $w = [w_0, w_1, ..., w_d]^T$
+4.  Compute instantaneous error:
+    $$E_n(w) = \frac{1}{2} (y_n - \hat{s}_n)^2$$
+5.  Change in weight ($\Delta w$):
+    $$\Delta w = -\eta \frac{\partial E_n(w)}{\partial w}$$
+    $$\Delta w = \eta (y_n - \hat{s}_n) x_n$$
+6.  Update the weight ($w$):
+    $$w \leftarrow w + \Delta w$$
+7.  Repeat steps 2 and 6 till all the training examples are presented once (Epoch)
+8.  Compute the average error:
+    $$E_{av}(w) = \frac{1}{N} \sum_{n=1}^{N} E_n(w)$$
+9.  Repeat steps 2 to 8 till the convergence criterion is satisfied
+
+where $0 < \eta \le 1$ is proportionality constant
+
+---
+
+11-03-2026
+7
+
+**Neuron with Linear Activation Function: Parameter Learning – Stochastic Gradient Descent Method**
+
+*   **Gradient descent method:**
+
+```
+      Error
+        ^
+        |      *
+        |     * *
+        |    *   *
+        |   *     *      Global minimum
+        |  *       *    /
+        | *         *  /
+        |*           **
+        +----------------------> Weight
+               Local min   Local min
+             -ve slope     +ve slope
+```
+
+---
+
+11-03-2026
+8
+
+**Regression: Neuron with Linear Activation Function: Test Phase**
+
+*   **Test phase:**
+    *   For a test example $x$, compute the output of the neuron (i.e. predicted value) using the weights $w$ and $w_0$ obtained by training the model:
+        $$\hat{y} = f(x, w) = w^T x = \sum_{i=0}^{d} w_i x_i$$
+
+*   The prediction accuracy is measured in terms of squared error:
+    $$E = (y - \hat{y})^2$$
+
+*   Let $N_t$ be the total number of test samples
+*   The prediction accuracy of regression model is measured in terms of root mean squared error:
+    $$RMSE = \sqrt{\frac{1}{N_t} \sum_{n=1}^{N_t} (y_n - \hat{y}_n)^2}$$
+
+---
+
+11-03-2026
+9
+
+**Illustration of Regression: Salary Prediction - Training**
+
+| Years of experience (x) | Salary (in Rs 1000) (y) |
+| :--- | :--- |
+| 3 | 30 |
+| 8 | 57 |
+| 9 | 64 |
+| 13 | 72 |
+| 3 | 36 |
+| 6 | 43 |
+| 11 | 59 |
+| 21 | 90 |
+| 1 | 20 |
+| 16 | 83 |
+
+*   Input variable: Years of experience
+*   Output variable: Salary
+*   Straight line fitting
+*   $w_1$: 3.54
+*   $w_0$: 23.21
+
+```
+      Salary
+        ^
+        |           *
+        |        *
+        |     *
+        |  *
+        +-----------------> Years of experience
+```
+
+---
+
+11-03-2026
+10
+
+**Illustration of Regression: Salary Prediction - Test**
+
+| Years of experience (x) | Salary (in Rs 1000) (y) |
+| :--- | :--- |
+| 10 | ? |
+
+*   Predicted salary: 58.584
+*   Actual salary: 58.000
+*   Squared error: 0.34
+
+$$\hat{y} = f(x, w_0, w_1) = w_0 + w_1 x$$
+
+*   $w_1$: 3.54
+*   $w_0$: 23.21
+
+---
+
+11-03-2026
+11
+
+**Illustration of Regression: Temperature Prediction**
+
+| Temp (y) | Pressure (x2) | Humidity (x1) |
+| :--- | :--- | :--- |
+| 25.47 | 1036.35 | 82.19 |
+| 26.19 | 1037.60 | 83.15 |
+| 25.17 | 1037.89 | 85.34 |
+| 24.30 | 1036.86 | 87.69 |
+| 24.07 | 1027.83 | 87.65 |
+| 21.21 | 1006.92 | 95.95 |
+| 23.49 | 1006.57 | 96.17 |
+| 21.79 | 1009.42 | 98.59 |
+| 25.09 | 991.65 | 88.33 |
+| 25.39 | 1009.66 | 90.43 |
+| 23.89 | 1009.27 | 94.54 |
+| 22.51 | 1009.80 | 99.00 |
+| 22.90 | 1009.90 | 98.00 |
+| 21.72 | 996.29 | 99.00 |
+| 23.18 | 800.00 | 98.97 |
+
+*   Input variables: Humidity and Pressure
+*   Output variable: Temperature
+*   Linear surface (hyperplane) fitting
+
+```
+      Temp (y)
+        ^
+        |      /
+        |     /
+        |    /
+        |   /
+        |  /
+        | /
+        +-------------------> Pressure (x2)
+       /
+      /
+     Humidity (x1)
+```
+
+---
+
+11-03-2026
+12
+
+*(Duplicate of previous slide content regarding Temperature Prediction table and diagram)*
+
+---
+
+11-03-2026
+13
+
+**Illustration of Regression: Temperature Prediction - Test**
+
+$$\hat{y} = f(x, w) = w^T x = w_0 + \sum w_i x_i$$
+
+| Temp (y) | Pressure (x2) | Humidity (x1) |
+| :--- | :--- | :--- |
+| ? | 1009.21 | 99.00 |
+
+*   Predicted temperature: 21.72
+*   Actual temperature: 21.24
+*   Squared error: 0.2347
+
+---
+
+11-03-2026
+14
+
+**Hard Problems: Nonlinear Regression (Function Approximation)**
+
+*   Given:- Training data:
+    $$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d, y_n \in R$$
+
+*   Relationship between input and output governed by some function $f(.)$:
+    $$y_n = f(x_n, W)$$
+
+*   The coefficient matrix $W$ are the parameters of curve or surface which is not linear (regression coefficients)
+*   Single neuron is not sufficient
+*   A network of neurons (neural network) approximates the function $f(x_n, W)$ and is a nonlinear function of coefficients $W$
+    *   Nonlinear model for regression
+
+```
+      x1 --+
+           +--> [ Neural Network ] --> y
+      x2 --+       y = f(xn, W)
+
+      Fitting a surface
+      - Unknown
+```
+
+---
+
+11-03-2026
+15
+
+**Text Books**
+1.  B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999.
+2.  Satish Kumar, Neural Networks- A Classroom Approach, Second Edition, Tata McGraw-Hill, 2013.
+3.  S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.
+
+**Supervised Machine Learning: Regression Nonlinear Regression: Neural Networks**
+
+---
+
+11-03-2026
+16
+
+*(Blank/Title Slide)*
+
+---
+
+11-03-2026
+17
+
+**Hard Problems**
+
+*   Single neuron based model is not sufficient
+*   A network of neurons (neural network) is used that approximates a nonlinear surface by stitching the surface from each neuron
+*   Regression: Nonlinear regression
+
+```
+      x1 (humidity) --+
+                      +--> [ Neural Net ] --> y (rain fall)
+      x2 (temperature)-+
+
+      x (price) --> [ Neural Net ] --> y (sales)
+```
+
+---
+
+11-03-2026
+18
+
+**Motivation: Approximation of Nonlinear Function**
+
+| x | y |
+| :--- | :--- |
+| 2.08 | 0.03 |
+| -2.12 | 2.31 |
+| 0.46 | 2.25 |
+| -0.94 | -0.44 |
+| 0.58 | -0.36 |
+| -1.15 | -0.44 |
+| 0.96 | 17 |
+| -0.49 | 18 |
+| -0.83 | |
+| -0.72 | |
+
+*(Note: The table in the original image seems to have some alignment issues or missing values in the last rows, transcribed as seen)*
+
+---
+
+11-03-2026
+19
+
+**Supervised Machine Learning: Regression using Feedforward Neural Networks (Fully Connected Neural Network)**
+
+---
+
+11-03-2026
+20
+
+**Fully Connected Neural Network (FCNN)**
+
+*   **Architecture of an FCNN**
+    *   **Input layer:** Linear neurons
+        *   Linear neuron: When an input is given to a neuron and the same input comes out as output
+    *   **Hidden layers (1 or 2 or more):** Sigmoidal neurons
+        *   Sigmoid neuron: Neuron with sigmoid activation function
+    *   **Output layer:** Linear neurons (for regression task)
+
+**Diagram: Architecture**
+
+```
+      Input Layer      Hidden Layer       Output Layer
+
+      x1               h1                 y1_hat
+      x2               h2                 y2_hat
+      ...              ...                ...
+      xi               hj                 yk_hat
+      ...              ...                ...
+      xd               hJ                 yK_hat
+
+      Weights: W(h) between Input and Hidden
+      Weights: W(o) between Hidden and Output
+```
+
+---
+
+11-03-2026
+21
+
+**Sigmoidal Activation Functions**
+
+**Logistic function:**
+$$f(a) = \frac{1}{1 + e^{-\beta a}}$$
+$$\frac{df(a)}{da} = \beta f(a) (1 - f(a))$$
+
+Graphs shown for $\beta = 0.2, 0.3, 0.6$ showing S-curve shapes.
+
+**Hyperbolic tangent function:**
+$$f(a) = \tanh(\beta a) = \frac{e^{\beta a} - e^{-\beta a}}{e^{\beta a} + e^{-\beta a}}$$
+$$\frac{df(a)}{da} = \beta (1 - f(a)^2)$$
+
+Graphs shown for $\beta = 0.2, 0.3, 0.6$ showing S-curve shapes centered at 0.
+
+$\beta$ is a slope parameter.
+
+---
+
+11-03-2026
+22
+
+**Fully Connected Neural Network (FCNN)**
+
+*   **Architecture of an FCNN**
+    *   Input layer: Linear neurons
+    *   Hidden layers (1 or 2 or more): Sigmoidal neurons
+    *   Output layer: Linear neurons (for regression task)
+*   Number of neurons in input layer ($d$): Number of input variables
+*   Number of neurons in the output layer ($K$): Number of output variables
+*   Number of layers and neurons in each of the hidden layers are decided experimentally
+*   Weights associated with all the connection between the neurons indicate the parameter of the complex nonlinear surface that the network is trying to approximate
+*   **Learning method:**
+    *   Error correction learning (Backpropagation algorithm)
+
+**Diagram:**
+(Same architecture diagram as slide 20)
+
+---
+
+11-03-2026
+23
+
+**Backpropagation Learning [3]**
+
+*   Gradient descent method
+*   Objective function: Minimize the squared error between the output of network and corresponding desired output
+    *   i.e. Come up with the weights that are responsible for minimizing the error
+*   Error backpropagation algorithm
+*   **Forward computation:**
+    *   Inner product computation (weighted sum of input variables) i.e., activation value computation
+    *   Activation function computation (output of each neuron)
+
+[3] D. E. Rumelhart, G. E. Hinton, and R. J. Williams. Learning internal representations by error propagation. In D. E. Rumelhart and J. L. McClelland, editors, Parallel Distributed Processing, volume 1, pages 318-362. MIT Press, 1986.
+
+---
+
+11-03-2026
+24
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Diagram:**
+
+```
+      Input Layer       Hidden Layer        Output Layer
+
+      x1                a1 -> h1            a1(o) -> y1_hat
+      x2                a2 -> h2            a2(o) -> y2_hat
+      ...               ...                 ...
+      xi                aj -> hj            ak(o) -> yk_hat
+      ...               ...                 ...
+      xd                aJ -> hJ            aK(o) -> yK_hat
+
+      Vectors:
+      x = [x1 ... xd]^T in R^d
+      a = [a1 ... aJ]^T in R^J
+      h = [h1 ... hJ]^T in R^J
+      a(o) = [a1(o) ... aK(o)]^T in R^K
+      y_hat = [y1_hat ... yK_hat]^T in R^K
+
+      Functions:
+      h = g(a)
+      y_hat = f(a(o))
+```
+
+---
+
+11-03-2026
+25
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Diagram:**
+(Shows Input Layer $x$ connecting to Hidden Layer. Bias input $x_0=1$ implied or added to vector).
+
+$$x = [x_1 ... x_d]^T \in R^d$$
+Extended input vector often includes bias.
+
+---
+
+11-03-2026
+26
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Diagram:**
+(Shows flow from Input to Hidden to Output).
+
+Input to hidden layer calculation.
+Output of hidden layer calculation.
+
+$$h = [h_1 ... h_J]^T \in R^J$$
+$$a = [a_1 ... a_J]^T \in R^J$$
+$$h = g(a)$$
+
+---
+
+11-03-2026
+27
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Diagram:**
+(Shows Hidden Layer connecting to Output Layer).
+
+Input to output layer.
+Output of output layer.
+
+$$h_{extended} = [1, h_1 ... h_J]^T \in R^{J+1}$$
+$$a^{(o)} = [a_1^{(o)} ... a_K^{(o)}]^T \in R^K$$
+$$y\_hat = [y\_hat_1 ... y\_hat_K]^T \in R^K$$
+
+---
+
+11-03-2026
+28
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Weight Matrix $W^{(h)}$:**
+
+$$
+W^{(h)} = \begin{bmatrix}
+w_{01}^{(h)} & w_{02}^{(h)} & \dots & w_{0J}^{(h)} \\
+w_{11}^{(h)} & w_{12}^{(h)} & \dots & w_{1J}^{(h)} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{d1}^{(h)} & w_{d2}^{(h)} & \dots & w_{dJ}^{(h)}
+\end{bmatrix} \in R^{(d+1) \times J}
+$$
+
+$w_{ij}^{(h)}$ is the weight from $i^{th}$ input neuron to $j^{th}$ neuron in the hidden layer ($i=0, 1, 2...d$ and $j=1, 2...J$).
+
+---
+
+11-03-2026
+29
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+**Weight Matrix $W^{(o)}$:**
+
+$$
+W^{(o)} = \begin{bmatrix}
+w_{01}^{(o)} & w_{02}^{(o)} & \dots & w_{0K}^{(o)} \\
+w_{11}^{(o)} & w_{12}^{(o)} & \dots & w_{1K}^{(o)} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{J1}^{(o)} & w_{J2}^{(o)} & \dots & w_{JK}^{(o)}
+\end{bmatrix} \in R^{(J+1) \times K}
+$$
+
+$w_{jk}^{(o)}$ is the weight from $j^{th}$ neuron in the hidden layer to $k^{th}$ neuron in the output layer ($j=0, 1, 2...J$ and $k=1, 2...K$).
+
+---
+
+11-03-2026
+30
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Hidden layer:**
+    *   Activation vector:
+        $$a^{(h)} = W^{(h)T} x$$
+
+$$
+\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_J \end{bmatrix} =
+\begin{bmatrix}
+w_{01}^{(h)} & w_{11}^{(h)} & \dots & w_{d1}^{(h)} \\
+w_{02}^{(h)} & w_{12}^{(h)} & \dots & w_{d2}^{(h)} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{0J}^{(h)} & w_{1J}^{(h)} & \dots & w_{dJ}^{(h)}
+\end{bmatrix}
+\begin{bmatrix} 1 \\ x_1 \\ \vdots \\ x_d \end{bmatrix}
+$$
+
+$$
+\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_J \end{bmatrix} =
+\begin{bmatrix}
+w_{01}^{(h)} + w_{11}^{(h)}x_1 + \dots + w_{d1}^{(h)}x_d \\
+w_{02}^{(h)} + w_{12}^{(h)}x_1 + \dots + w_{d2}^{(h)}x_d \\
+\vdots \\
+w_{0J}^{(h)} + w_{1J}^{(h)}x_1 + \dots + w_{dJ}^{(h)}x_d
+\end{bmatrix}
+$$
+
+---
+
+11-03-2026
+31
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Hidden layer:**
+    *   Activation vector:
+        $$a_j = \sum_{i=0}^{d} w_{ij}^{(h)} x_i$$
+
+$$
+a = \begin{bmatrix}
+\sum_{i=0}^{d} w_{i1}^{(h)} x_i \\
+\sum_{i=0}^{d} w_{i2}^{(h)} x_i \\
+\vdots \\
+\sum_{i=0}^{d} w_{iJ}^{(h)} x_i
+\end{bmatrix}
+$$
+
+    *   Activation function:
+        $$g(a_j) = \frac{1}{1+e^{-a_j}} \quad \text{or} \quad g(a_j) = \tanh(a_j)$$
+
+---
+
+11-03-2026
+32
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Hidden layer:**
+    *   Output of hidden layer:
+        $$h = g(a)$$
+
+$$
+\begin{bmatrix} h_1 \\ h_2 \\ \vdots \\ h_J \end{bmatrix} =
+\begin{bmatrix} g(a_1) \\ g(a_2) \\ \vdots \\ g(a_J) \end{bmatrix}
+$$
+
+$$h = [h_1 ... h_J]^T \in R^J$$
+
+---
+
+11-03-2026
+33
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Output layer:**
+    *   Activation vector:
+        $$a^{(o)} = W^{(o)T} h$$
+
+$$
+\begin{bmatrix} a_1^{(o)} \\ a_2^{(o)} \\ \vdots \\ a_K^{(o)} \end{bmatrix} =
+\begin{bmatrix}
+w_{01}^{(o)} & w_{11}^{(o)} & \dots & w_{J1}^{(o)} \\
+w_{02}^{(o)} & w_{12}^{(o)} & \dots & w_{J2}^{(o)} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{0K}^{(o)} & w_{1K}^{(o)} & \dots & w_{JK}^{(o)}
+\end{bmatrix}
+\begin{bmatrix} 1 \\ h_1 \\ \vdots \\ h_J \end{bmatrix}
+$$
+
+$$
+\begin{bmatrix} a_1^{(o)} \\ a_2^{(o)} \\ \vdots \\ a_K^{(o)} \end{bmatrix} =
+\begin{bmatrix}
+w_{01}^{(o)} + w_{11}^{(o)}h_1 + \dots + w_{J1}^{(o)}h_J \\
+w_{02}^{(o)} + w_{12}^{(o)}h_1 + \dots + w_{J2}^{(o)}h_J \\
+\vdots \\
+w_{0K}^{(o)} + w_{1K}^{(o)}h_1 + \dots + w_{JK}^{(o)}h_J
+\end{bmatrix}
+$$
+
+---
+
+11-03-2026
+34
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Output layer:**
+    *   Activation vector:
+        $$a_k^{(o)} = \sum_{j=0}^{J} w_{jk}^{(o)} h_j$$
+
+$$
+a^{(o)} = \begin{bmatrix}
+\sum_{j=0}^{J} w_{j1}^{(o)} h_j \\
+\sum_{j=0}^{J} w_{j2}^{(o)} h_j \\
+\vdots \\
+\sum_{j=0}^{J} w_{jK}^{(o)} h_j
+\end{bmatrix}
+$$
+
+$$a^{(o)} = [a_1^{(o)} ... a_K^{(o)}]^T \in R^K$$
+
+---
+
+11-03-2026
+35
+
+**FCNN: Backpropagation Learning: Forward Computation**
+
+*   **Output layer:**
+    *   Output of output layer:
+        $$\hat{y} = f(a^{(o)})$$
+
+$$
+\begin{bmatrix} \hat{y}_1 \\ \hat{y}_2 \\ \vdots \\ \hat{y}_K \end{bmatrix} =
+\begin{bmatrix} f(a_1^{(o)}) \\ f(a_2^{(o)}) \\ \vdots \\ f(a_K^{(o)}) \end{bmatrix}
+$$
+
+    *   Regression: $f(a_k^{(o)}) = a_k^{(o)}$ (Linear activation)
+
+$$\hat{y} = [\hat{y}_1 ... \hat{y}_K]^T \in R^K$$
+
+---
+
+11-03-2026
+36
+
+**Backpropagation Learning: Forward Computation Summary**
+
+$$
+\hat{y}_k = f(a_k^{(o)})
+$$
+$$
+a_k^{(o)} = \sum_{j=0}^{J} w_{jk}^{(o)} h_j
+$$
+$$
+h_j = g(a_j)
+$$
+$$
+a_j = \sum_{i=0}^{d} w_{ij}^{(h)} x_i
+$$
+
+Combined:
+$$
+\hat{y}_k = f \left( \sum_{j=0}^{J} w_{jk}^{(o)} g \left( \sum_{i=0}^{d} w_{ij}^{(h)} x_i \right) \right)
+$$
+
+*   $g(.)$: Activation function of $j^{th}$ hidden neuron
+*   $f(.)$: Activation function of $k^{th}$ output neuron
+
+---
+
+11-03-2026
+37
+
+**Backpropagation Learning [3]**
+
+*   Gradient descent method
+*   Objective function: Minimize the squared error between the output of network and corresponding desired output
+    *   i.e. Come up with the weights that are responsible for minimizing the error
+*   Error backpropagation algorithm
+*   **Forward computation:**
+    *   Inner product computation (weighted sum of input variables) i.e., activation value computation
+    *   Activation function computation (output of each neuron)
+*   **Backward operation:**
+    *   Error calculation and propagation
+    *   Modification of weights
+
+[3] D. E. Rumelhart, G. E. Hinton, and R. J. Williams. Learning internal representations by error propagation. In D. E. Rumelhart and J. L. McClelland, editors, Parallel Distributed Processing, volume 1, pages 318-362. MIT Press, 1986.
+
+---
+
+11-03-2026
+38
+
+**Backpropagation Learning: Backward Operation**
+
+*   Given - training data:
+    *   $x_n$ is $n^{th}$ training example and $y_n$ is corresponding output vector
+    *   **REGRESSION:**
+        *   Activation function is linear activation function
+        *   Each element in $y_n$ is continuous value
+        *   Usually, in regression task, number of output variable $K$ is one. Sometimes $K$ is more than one
+        *   **Example 1:** Predicting amount of rainfall given the temperature and humidity in the atmosphere
+            *   Input: temperature and humidity i.e., $x_n = [x_{n1} x_{n2}]^T$
+            *   Output: amount of rainfall i.e., $y_n = [y_{n1}]$
+        *   **Example 2:** Predicting amount of rainfall and pressure given the temperature and humidity in the atmosphere
+            *   Input: temperature and humidity i.e., $x_n = [x_{n1} x_{n2}]^T$
+            *   Output: amount of rainfall and pressure i.e., $y_n = [y_{n1} y_{n2}]^T$
+
+$$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d$$
+$$y_n = [y_{n1}, ..., y_{nk}, ..., y_{nK}]^T$$
+
+---
+
+11-03-2026
+39
+
+**Backpropagation Learning: Backward Operation**
+
+*   Given - training data:
+    *   $x_n$ is $n^{th}$ training example and $y_n$ is corresponding output vector
+*   **Error correction algorithm:**
+    *   Instantaneous error for the $n^{th}$ example is given as,
+        $$E_n = \frac{1}{2} \sum_{k=1}^{K} (y_{nk} - \hat{y}_{nk})^2$$
+        $$E_n = \frac{1}{2} (y_n - \hat{y}_n)^T (y_n - \hat{y}_n)$$
+    *   Update the parameters ($W$) by minimizing the error using Gradient descent method
+    *   The amount of change is proportional to the negative of the gradient of error surface
+    *   Descending along the error surface with respect to weight values
+
+---
+
+11-03-2026
+40
+
+**Backpropagation Learning: Parameter Learning**
+
+$$D = \{x_n, y_n\}_{n=1}^N, x_n \in R^d, y_n \in R^K$$
+
+*   Input layer: $d$ neurons (nodes)
+*   One hidden layer: $J$ neurons
+*   Output layer: $K$ neurons
+
+*   **Goal:** Estimate parameters $W^{(h)}$ and $W^{(o)}$ of FCNN
+    *   $W^{(h)}$ is the weight matrix of size $(d+1) \times J$:
+        *   Indicate the weights in the connections between input and hidden layers
+        *   $w_{ij}^{(h)}$ is the weight from $i^{th}$ input neuron to $j^{th}$ neuron in the hidden layer
+    *   $W^{(o)}$ is the weight matrix of size $(J+1) \times K$:
+        *   Indicate the weights in the connections between hidden and output layers
+        *   $w_{jk}^{(o)}$ is the weight from $j^{th}$ hidden neuron to $k^{th}$ neuron in the output layer
+
+---
+
+11-03-2026
+41
+
+**Backpropagation Learning: Mode of Presentation of Patterns**
+
+*   **Pattern Mode:**
+    *   Present a single example, compute instantaneous error, compute the gradient and update the weights based on instantaneous (local) gradient values
+    *   At $m^{th}$ iteration: Weights are updated after the presentation of each pattern
+    *   **Stochastic Gradient Descent Method – Delta rule**
+
+$$\Delta w_{jk}^{(o)}(m) = -\eta \frac{\partial E_n(m)}{\partial w_{jk}^{(o)}}$$
+$$w_{jk}^{(o)}(m+1) = w_{jk}^{(o)}(m) + \Delta w_{jk}^{(o)}(m)$$
+
+$$\Delta W^{(o)}(m) = -\eta \frac{\partial E_n(m)}{\partial W^{(o)}}$$
+
+$$
+\Delta W^{(o)}(m) = -\eta \begin{bmatrix}
+\frac{\partial E_n(m)}{\partial w_{01}^{(o)}} & \dots & \frac{\partial E_n(m)}{\partial w_{0K}^{(o)}} \\
+\vdots & \ddots & \vdots \\
+\frac{\partial E_n(m)}{\partial w_{J1}^{(o)}} & \dots & \frac{\partial E_n(m)}{\partial w_{JK}^{(o)}}
+\end{bmatrix}
+$$
+
+---
+
+11-03-2026
+42
+
+**Backpropagation Learning: Mode of Presentation of Patterns**
+
+*   **Batch Mode:**
+    *   Gradient values are collected over an entire epoch and the weights are updated at once
+    *   Weight change is decided using single resultant (global) gradient values
+    *   We consider mean squared error (average error over an epoch)
+    *   **Epoch:** Presentation of all the patterns once (all training examples)
+    *   **Vanilla Gradient Descent Method (Batch Gradient Descent Method)**
+
+$$\Delta w_{jk}^{(o)}(m) = -\eta \frac{\partial E_{av}}{\partial w_{jk}^{(o)}}$$
+
+$$E_{av} = \frac{1}{N} \sum_{n=1}^{N} E_n = \frac{1}{2N} \sum_{n=1}^{N} \sum_{k=1}^{K} (y_{nk} - \hat{y}_{nk})^2$$
+
+$$\Delta w_{jk}^{(o)}(m) = -\frac{\eta}{N} \sum_{n=1}^{N} \frac{\partial E_n(m)}{\partial w_{jk}^{(o)}}$$
+
+*   $E_n$ is instantaneous (local) gradient $\frac{\partial E_n(m)}{\partial w_{jk}^{(o)}}$
+*   At $m^{th}$ epoch:
+
+---
+
+11-03-2026
+43
+
+**Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent**
+
+*   Given - training data:
+    1.  Initialize the $W^{(h)}$ and $W^{(o)}$ with random values
+    2.  Randomly choose a training example $x_n$
+    3.  Forward computation:
+        *   Compute output of all output neurons ($k=1, 2,...K$): $\hat{y}_{nk}$
+    4.  Backward operation:
+        *   Compute instantaneous error:
+            $$E_n = \frac{1}{2} \sum_{k=1}^{K} (y_{nk} - \hat{y}_{nk})^2$$
+
+*   Update weights between hidden and output layer ($j=1, 2,...J$ and $k=1, 2,...K$):
+    $$\Delta w_{jk}^{(o)} = -\eta \frac{\partial E_n}{\partial w_{jk}^{(o)}}$$
+    $$w_{jk}^{(o)} \leftarrow w_{jk}^{(o)} + \Delta w_{jk}^{(o)}$$
+
+    $$\Delta w_{jk}^{(o)} = \eta \delta_{nk}^{(o)} h_{nj} \quad \text{where } \delta_{nk}^{(o)} = (y_{nk} - \hat{y}_{nk}) f'(a_{nk}^{(o)})$$
+    *(Note: For regression with linear output, $f'(a) = 1$, so $\delta_{nk}^{(o)} = y_{nk} - \hat{y}_{nk}$)*
+
+*   Update weights between input and hidden layer ($i=1, 2,...d$ and $j=1, 2,...J$):
+    $$\Delta w_{ij}^{(h)} = -\eta \frac{\partial E_n}{\partial w_{ij}^{(h)}}$$
+    $$w_{ij}^{(h)} \leftarrow w_{ij}^{(h)} + \Delta w_{ij}^{(h)}$$
+
+    $$\Delta w_{ij}^{(h)} = \eta \delta_{nj}^{(h)} x_{ni} \quad \text{where } \delta_{nj}^{(h)} = g'(a_{nj}) \sum_{k=1}^{K} w_{jk}^{(o)} \delta_{nk}^{(o)}$$
+
+$0 < \eta \le 1$ is proportionality constant (learning rate)
+
+---
+
+11-03-2026
+44
+
+**Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent**
+
+*   Given - training data:
+    1.  Initialize the $W^{(h)}$ and $W^{(o)}$ with random values
+    2.  Randomly choose a training example $x_n$
+    3.  Forward computation:
+        *   Compute output of all output neurons ($k=1, 2,...K$): $\hat{y}_{nk}$
+    4.  Backward operation:
+        *   Compute instantaneous error:
+            $$E_n = \frac{1}{2} \sum_{k=1}^{K} (y_{nk} - \hat{y}_{nk})^2$$
+
+**Regression**
+
+For neurons in the output layer:
+*   Update weights between hidden and output layer ($j=1, 2,...J$ and $k=1, 2,...K$):
+    $$\Delta w_{jk}^{(o)} = \eta \delta_{nk}^{(o)} h_{nj}$$
+    where $\delta_{nk}^{(o)} = (y_{nk} - \hat{y}_{nk})$ (since $f'(a)=1$ for linear)
+
+For neurons in the hidden layer:
+*   Update weights between input and hidden layer ($i=1, 2,...d$ and $j=1, 2,...J$):
+    $$\Delta w_{ij}^{(h)} = \eta \delta_{nj}^{(h)} x_{ni}$$
+    where $\delta_{nj}^{(h)} = g'(a_{nj}) \sum_{k=1}^{K} w_{jk}^{(o)} \delta_{nk}^{(o)}$$
+
+$0 < \eta \le 1$ is proportionality constant (learning rate)
+
+---
+
+11-03-2026
+45
+
+**Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent**
+
+*   Given-training data:
+    1.  Initialize the $W^{(h)}$ and $W^{(o)}$ with random values
+    2.  Randomly choose a training example $x_n$
+    3.  Forward computation:
+        *   Compute output of all output neurons ($k=1, 2,...K$): $\hat{y}_{nk}$
+    4.  Backward operation:
+        *   Compute instantaneous error:
+            $$E_n = \frac{1}{2} \sum_{k=1}^{K} (y_{nk} - \hat{y}_{nk})^2$$
+    5.  Repeat steps 2 to 4 till all the training examples are presented once (Epoch)
+    6.  Compute the average error:
+        $$E_{av} = \frac{1}{N} \sum_{n=1}^{N} E_n$$
+    7.  Repeat steps 2 to 6 till the convergence criterion is satisfied
+
+---
+
+11-03-2026
+46
+
+**Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent**
+
+*   **Convergence criterion:**
+    *   A fixed number of epoch is reached OR
+    *   Absolute difference between average error of successive epochs fall below a threshold (E.g. threshold=$10^{-3}$)
+
+*   **Weights are initialized by the random values in the range of input values**
+    *   For classification: Normalise the input in the range of 0 to 1 or z-score normalization
+    *   Draw the weight values from unit normal distribution and scale the value by $\frac{1}{\sqrt{n}}$ where $n$ is the number of nodes in a hidden layer
+
+*   **Gradient descent method:**
+    (Graph of Error vs Weight showing Global and Local minima)
+
+*   **Local minima problem**
+
+---
+
+11-03-2026
+47
+
+**FCNN: Test Phase**
+
+*   **REGRESSION:**
+    *   For a test example $x$ compute the output of each of the neurons in output layer ($\hat{y}_k, k=1,2,...K$) using the weights obtained by training the model:
+        $$\hat{y}_k = a_k^{(o)} = \sum_{j=0}^{J} w_{jk}^{(o)} h_j$$
+
+---
+
+11-03-2026
+48
+
+**Learning Rate ($\eta$)**
+
+*   Learning rate ($0 < \eta \le 1$) parameter controls the speed at which learning algorithm converges to solution
+*   It controls how much of gradient need to be considered for updating the weights
+*   **Larger the value**, algorithm moves faster towards the solution (minima)
+    *   It may lead to oscillations (fluctuation in error) near the solution (minima)
+*   **Smaller the value**, algorithm moves slower towards the solution (minima)
+    *   It takes larger number of steps to reach the solution
+*   **Guideline to choose the value of $\eta$:**
+    1.  Typically use large values of $\eta$ at the beginning. Decrease the value of $\eta$ if the error is fluctuating OR
+    2.  Gradual reduction: Start with a large value for $\eta$. Reduce the value of $\eta$ at every epoch
+*   Care should be taken that $\eta$ should not go 0
+
+$$\eta_m = \frac{1}{m} \quad \text{Learning rate at any epoch m}$$
+
+---
+
+11-03-2026
+49
+
+**Text Books**
+1.  B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999.
+2.  Satish Kumar, Neural Networks- A Classroom Approach, Second Edition, Tata McGraw-Hill, 2013.
+3.  S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.

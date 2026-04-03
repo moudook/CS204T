@@ -1,0 +1,488 @@
+===== Page 1 =====
+
+1
+
+# Supervised Machine Learning: Pattern Classification Logistic Regression
+
+## Classification and Discriminant Function
+
+Training phase or learning phase is viewed as the learning of a mapping or function that can predict the associated class label of a given training example
+
+\[y_{n} = f(\mathbf{x}_{n})\]
+
+- \(\mathbf{x}_{n}\) is the \(n^{\mathrm{th}}\) training example and \(y_{n}\) is the associated class label
+
+The mapping function \(f(.)\) that is learnt during training phase is called discriminant function
+
+Discriminant function:
+
+- Function that discriminates the region of separation between the classes
+- Function that indicate the shape of the boundary between the classes
+- Shape of the boundary (discriminant function) is either linear or nonlinear
+
+===== Page 2 =====
+
+11- 02- 2026
+
+## Linear Method for Classification
+
+The boundary that separates the region of classes is linear
+
+Separating surface is linear i.e., hyperplane
+
+A hyperplane that best fit the region of separation between the classes
+
+Discriminant function: Function that indicate the boundary between the classes
+
+Here discriminant function is linear
+
+[Diagram: Scatter plot with two classes separated by a straight line (linear boundary)]
+
+Linear discriminant function in 2- dimensional space :
+
+\[\mathbf{x}_n = [x_{n1},x_{n2}]^{\mathrm{T}}\qquad f(\mathbf{x}_n,W_1,W_2,W_0) = W_1x_{n1} + W_2x_{n2} + W_0\]
+
+## Linear Method for Classification
+
+The boundary that separates the region of classes is linear
+
+Separating surface is linear i.e., hyperplane
+
+A hyperplane that best fit the region of separation between the classes
+
+Discriminant function: Function that indicate the boundary between the classes
+
+Here discriminant function is linear
+
+[Diagram: Same scatter plot with linear boundary and equation annotation]
+
+Linear discriminant function in 2- dimensional space :
+
+\[\mathbf{x}_n = [x_{n1},x_{n2}]^{\mathrm{T}}\qquad f(\mathbf{x}_n,W_1,W_2,W_0) = W_1x_{n1} + W_2x_{n2} + W_0 = 0\]
+
+===== Page 3 =====
+
+11- 02- 2026
+
+## Linear Method for Classification
+
+The boundary that separates the region of classes is linear
+Separating surface is linear i.e., hyperplane
+A hyperplane that best fit the region of separation between the classes
+Discriminant function: Function that indicate the boundary between the classes
+Here discriminant function is linear
+
+[Diagram: 2D scatter plot with linear decision boundary showing slope and intercept]
+
+Linear discriminant function in 2- dimensional space :
+
+\[\mathbf{x}_{n} = [x_{n1},x_{n2}]^{\mathrm{T}}\qquad x_{n2} = \left(-\frac{w_{1}}{w_{2}}\right)x_{n1} + \left(-\frac{w_{0}}{w_{2}}\right) = mx_{n1} + c\]
+
+## Linear Method for Classification
+
+The boundary that separates the region of classes is linear
+
+Separating surface is linear i.e., hyperplane
+
+A hyperplane that best fit the region of separation between the classes
+
+Discriminant function: Function that indicate the boundary between the classes
+
+Here discriminant function is linear
+
+[Diagram: 3D scatter plot with a planar decision boundary]
+
+Linear discriminant function in \(d\) - dimensional space :
+
+\[\mathbf{x}_{n} = [x_{n1},x_{n2},\ldots ,x_{nd}]^{\mathrm{T}}\] \[\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad f(\mathbf{x}_{n},W_{d},\ldots ,W_{1},W_{2},W_{0}) = W_{1}x_{n1} + W_{2}x_{n2} + \ldots +W_{d}x_{nd} + W_{0}\]
+
+===== Page 4 =====
+
+11- 02- 2026
+
+## Linear Method for Classification
+
+The boundary that separates the region of classes is linear
+Separating surface is linear i.e., hyperplane
+A hyperplane that best fit the region of separation between the classes
+Discriminant function: Function that indicate the boundary between the classes
+Here discriminant function is linear
+
+[Diagram: 2D scatter plot with linear boundary]
+
+Discriminant function in \(d\) - dimensional space :
+
+\[\mathbf{x}_n = [x_{n1},x_{n2},\ldots ,x_{nd}]^{\mathrm{T}}\qquad f(\mathbf{x}_n,\mathbf{w}_n) = \mathbf{w}^{\mathrm{T}}\mathbf{x}_n + \mathbf{w}_0 = \sum_{i = 0}^{d}\mathbf{w}_i\mathbf{x}_n\]
+
+## Linear Method for Classification: Logistic Regression
+
+2- class classification:
+
+Class label: 0 or 1 i.e., \(y\in \{0,1\}\)
+
+Requirement: Predict the probability of class
+
+\[P(y = 1|\mathbf{x})\quad \mathrm{or}\quad P(y = 0|\mathbf{x})\]
+
+The probability of class should lead to a linear discriminant function \(f(\mathbf{x},\mathbf{w})\)
+
+Let us define
+
+\(- P(\mathbf{x})\) is \(P(y = 1|\mathbf{x})\) i.e. probability that output is 1 given input (probability of success)
+\(1 - P(\mathbf{x})\) is \(P(y = 0|\mathbf{x})\) i.e. probability that output is not 1 given input (probability of failure) Probability that output is 0 given input
+
+===== Page 5 =====
+
+11- 02- 2026
+
+## Logistic Regression
+
+Logit function: Log of odds function \(\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right)\)
+
+Odds function: \(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\)
+
+- Probability of success divided by the probability of failure
+
+Fit a linear model to logit function:
+
+\[\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = w_{0} + w_{1}x_{1} + \ldots +w_{d}x_{d} = \sum_{j = 0}^{d}w_{j}x_{j} = \mathbf{w}^{\top}\hat{\mathbf{x}}\]
+
+where \(\mathbf{w} = [w_{0},w_{1},\dots,w_{d}]^{\top}\) and \(\hat{\mathbf{x}} = [1,x_{1},\dots,x_{d}]^{\top}\)
+
+For 1- dimensional \((d = 1)\) space, \(x\)
+
+\[\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = w_{0} + w_{1}x \qquad \frac{P(\mathbf{x})}{1 - P(\mathbf{x})} = e^{(w_{0} + w_{1}x)}\]
+
+## Logistic Regression
+
+Logit function: Log of odds function \(\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right)\)
+
+Odds function: \(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\)
+
+- Probability of success divided by the probability of failure
+
+Fit a linear model to logit function:
+
+[Equation placeholder: log(P/(1-P)) = w0 + w1x]
+
+For 1- dimensional \((d = 1)\) space, \(x\)
+
+\[\frac{P(\mathbf{x})}{1 - P(\mathbf{x})} = e^{(w_{0} + w_{1}x)}\]
+
+\[P(x) = \frac{e^{(w_0 + w_1x)}}{1 + e^{(w_0 + w_1x)}} = \frac{1}{1 + e^{-(w_0 + w_1x)}}\]
+
+===== Page 6 =====
+
+11- 02- 2026
+
+# Logistic Regression
+
+\[P(x) = \frac{1}{1 + e^{-(w_0 + w_1x)}}\]
+
+This function is a sigmoidal function, specifically called as logistic function
+
+Logistic function:
+
+\[P(x) = \frac{1}{1 + e^{-(w_0 + w_1x)}} \quad P(x) = \frac{1}{1 + e^{-(\beta x)}}\]
+
+[Diagram: Sigmoid (logistic) curve showing S-shape from 0 to 1]
+
+For any test example
+
+If \(P(x) \geq 0.5\) then \(x\) is assigned with label 1
+
+If \(P(x) < 0.5\) then \(x\) is assigned with label 0
+
+[Diagram: Sigmoid curve with threshold at 0.5 marked]
+
+Logit function: Log of odds function
+
+Odds function:
+
+Probability of success divided by the probability of failure
+
+Fit a linear model to logit function:
+
+\[\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = \mathbf{w}^{\top}\hat{\mathbf{x}}\]
+
+For \(d\) - dimensional space, \(\mathbf{x} = [x_1, x_2, \ldots , x_d]^{\top}\)
+
+\[\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = w_0 + w_1x_1 + \ldots +w_dx_d = \mathbf{w}^{\top}\hat{\mathbf{x}}\quad \mathrm{where}\mathbf{w} = [w_0,w_1,\ldots ,w_d]^{\top}\]
+
+\[\frac{P(\mathbf{x})}{1 - P(\mathbf{x})} = e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})}\]
+
+===== Page 7 =====
+
+11- 02- 2026
+
+## Logistic Regression
+
+Logit function: Log of odds function
+
+Odds function: \(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\)
+
+- Probability of success divided by the probability of failure
+
+Fit a linear model to logit function: \(\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = \mathbf{w}^{\top}\hat{\mathbf{x}}\)
+
+For \(d\) - dimensional space, \(\mathbf{x} = [x_{1},x_{2},\ldots ,x_{d}]^{\top}\)
+
+\[\frac{P(\mathbf{x})}{1 - P(\mathbf{x})} = e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})} \quad \text{where} \mathbf{w} = [w_{0},w_{1},\ldots ,w_{d}]^{\top}\]
+
+\[P(\mathbf{x}) = \frac{e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})}}{1 + e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})}} \quad \text{What about the classifier learning here?}\] \[P(\mathbf{x}) = \frac{1}{1 + e^{-(\mathbf{w}^{\top}\hat{\mathbf{x}})}} \quad \text{It is still a linear classifier - Boundary is linear surface i.e. hyperplane}\]
+
+13
+
+## Logistic Regression
+
+Logit function: Log of odds function
+
+Odds function: \(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\)
+
+- Probability of success divided by the probability of failure
+
+Fit a linear model to logit function: \(\log \left(\frac{P(\mathbf{x})}{1 - P(\mathbf{x})}\right) = \mathbf{w}^{\top}\hat{\mathbf{x}}\)
+
+For \(d\) - dimensional space, \(\mathbf{x} = [x_{1},x_{2},\ldots ,x_{d}]^{\top}\)
+
+\[\frac{P(\mathbf{x})}{1 - P(\mathbf{x})} = e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})} \quad \text{where} \mathbf{w} = [w_{0},w_{1},\ldots ,w_{d}]^{\top}\]
+
+\[P(\mathbf{x}) = \frac{e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})}}{1 + e^{(\mathbf{w}^{\top}\hat{\mathbf{x}})}} \quad \text{For any test example} \mathbf{x}:\]
+
+If \(P(\mathbf{x})\geq 0.5\) then \(\mathbf{x}\) is assigned with label 1
+If \(P(\mathbf{x})< 0.5\) then \(\mathbf{x}\) is assigned with label 0
+
+===== Page 8 =====
+
+11- 02- 2026
+
+## Logistic Regression - Training Phase: Estimation of Parameter
+
+Logistic Regression - Training Phase: Estimation of Parameter
+- Optimize the likelihood of data
+- As that goal is to model the probability of class, we are maximizing the likelihood of data
+- Maximum likelihood (ML) method of parameter estimation
+- Given:
+  - Training data: \(\mathcal{D} = \{\mathbf{x}_n, \mathbf{y}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\) and \(\mathbf{y}_n \in \{1, 0\}\)
+  - Data of a class is represented by parameter vector: \(\mathbf{w} = [w_0, w_1, \ldots , w_d]^T\) (parameter of linear function)
+- Unknown: \(\mathbf{w}\)
+- Likelihood of \(\mathbf{x}_n\) : \(P(\mathbf{x}_n | \mathbf{w}) = \left(P(\mathbf{x}_n)\right)^{1 - P(\mathbf{x}_n) \left(1 - P(\mathbf{x}_n)\right)^{(1 - y_n)}}\)
+  Probability that \(\mathbf{x}\) has label 1     Probability that \(\mathbf{x}\) has label 0
+
+## Logistic Regression - Training Phase: Estimation of Parameter
+
+Logistic Regression - Training Phase: Estimation of Parameter
+- Optimize the likelihood of data
+- As that goal is to model the probability of class, we are maximizing the likelihood of data
+- Maximum likelihood (ML) method of parameter estimation
+- Given:
+  - Training data: \(\mathcal{D} = \{\mathbf{x}_n, \mathbf{y}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\) and \(\mathbf{y}_n \in \{1, 0\}\)
+  - Data of a class is represented by parameter vector: \(\mathbf{w} = [w_0, w_1, \ldots , w_d]^T\) (parameter of linear function)
+- Unknown: \(\mathbf{w}\)
+Binomial distribution (Bernoulli Distribution)
+- Likelihood of \(\mathbf{x}_n\) : \(P(\mathbf{x}_n | \mathbf{w}) = \left[P(\mathbf{x}_n)\right]^{y_n} \left(1 - P(\mathbf{x}_n)\right)^{(1 - y_n)}\)
+- Total data likelihood: \(P(\mathcal{D} | \mathbf{w}) = \prod_{n=1}^{N} P(\mathbf{x}_n | \mathbf{w})\)
+
+===== Page 9 =====
+
+11- 02- 2026
+
+# Logistic Regression - Training Phase: Estimation of Parameter
+
+Logistic Regression - Training Phase: Estimation of Parameter
+- Optimize the likelihood of data
+- As that goal is to model the probability of class, we are maximizing the likelihood of data
+- Maximum likelihood (ML) method of parameter estimation
+- Given:
+  - Training data: \(\mathcal{D} = \{\mathbf{x}_n, \mathbf{y}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\) and \(\mathbf{y}_n \in \{1, 0\}\)
+  - Data of a class is represented by parameter vector: \(\mathbf{w} = [\mathbf{w}_0, \mathbf{w}_1, \dots , \mathbf{w}_d]^T\) (parameter of linear function)
+- Unknown: \(\mathbf{w}\)
+Binomial distribution (Bernoulli Distribution)
+- Likelihood of \(\mathbf{x}_n\) : \(P(\mathbf{x}_n | \mathbf{w}) = \left[P(\mathbf{x}_n)^{y_n}(1 - P(\mathbf{x}_n))^{(1 - y_n)}\right]^N\)
+- Total data likelihood: \(P(\mathcal{D} | \mathbf{w}) = \prod_{n=1}^N P(\mathbf{x}_n)^{y_n}(1 - P(\mathbf{x}_n))^{(1 - y_n)}\)
+
+# Logistic Regression - Training Phase: Estimation of Parameter
+
+Total data log likelihood:
+
+\[l(\mathbf{w}) = \ln (P(\mathcal{D} | \mathbf{w}))\] \[l(\mathbf{w}) = \sum_{n = 1}^{N} y_n \ln (P(\mathbf{x}_n)) + (1 - y_n) \ln (1 - P(\mathbf{x}_n))\]
+
+Choose the parameters for which the total data log likelihood is maximum:
+
+\[\hat{\mathbf{w}} = \mathrm{maximize} \, l(\mathbf{w})\]
+
+Cost function for optimization:
+
+\[l(\mathbf{w}) = \sum_{n = 1}^{N} y_n \ln (P(\mathbf{x}_n)) + (1 - y_n) \ln (1 - P(\mathbf{x}_n))\]
+
+Conditions for optimality: \(\frac{d l(\mathbf{w})}{d\mathbf{w}} = \mathbf{0}\)
+
+Unfortunately, solving this, no closed form expression for \(\mathbf{w}\) is obtained
+
+Solution: Gradient descent method
+
+===== Page 10 =====
+
+11- 02- 2026
+
+# Logistic Regression - Training Phase: Estimation of Parameter
+
+Gradient descent method:
+
+Objective function need to be minimized with respect to the parameter
+
+Choose the parameters for which the total data log likelihood is minimum:
+
+\[\hat{\mathbf{w}} = \mathrm{minimize} \, -l(\mathbf{w})\]
+
+Cost function for optimization:
+
+\[l(\mathbf{w}) = -\sum_{n = 1}^{N}y_{n}\ln (P(\mathbf{x}_{n})) + (1 - y_{n})\ln (1 - P(\mathbf{x}_{n}))\] \[l(\mathbf{w}) = -\sum_{n = 1}^{N}y_{n}\ln \left(\frac{1}{1 + e^{-(\mathbf{w}^{\mathrm{T}}\hat{\mathbf{x}}_{n})}}\right) + (1 - y_{n})\ln \left(1 - \frac{1}{1 + e^{-(\mathbf{w}^{\mathrm{T}}\hat{\mathbf{x}}_{n})}}\right)\]
+
+## Estimation of Parameter in Logistic Regression
+
+Gradient descent method
+
+It is an iterative procedure
+
+We start with an initial value for w
+
+At each iteration:
+
+Estimate change in w
+
+The change in w (Aw) is proportional to the negative of slope (gradient) of the likelihood surface
+
+[Diagram: 3D surface plot showing gradient descent path to minimum]
+
+likelihood surface
+
+Then, the w is updated using Aw: \(\mathbf{w} = \mathbf{w} + \Delta \mathbf{w}\)
+
+This indicate, we move in the negative slope of the likelihood surface, likelihood is minimum in each iteration
+
+===== Page 11 =====
+
+1. Initialize the w
+   Evaluate the initial value of the -ve log likelihood, \(l(w)\)
+2. Determine the change in w: \(\Delta w = -\eta \frac{d}{dw}\)
+3. Update the w: \(\mathbf{w} = \mathbf{w} + \Delta \mathbf{w}\)
+   \(\Delta \mathbf{w} = \eta \sum_{n = 1}^{N}(y_{n} - P(\mathbf{x}_{n}))\hat{\mathbf{x}}_{n}\)
+4. Evaluate the -ve log likelihood and check for convergence of the -ve log likelihood
+   If the convergence criterion is not satisfied repeat from steps 2 to 4
+   Convergence criterion: Absolute difference between negative log likelihoods of successive iterations fall below a threshold (E.g., threshold \(= 10^{- 3}\))
+
+[Diagram: Plot of negative log likelihood vs. iteration number showing convergence]
+
+## Test phase:
+
+Classification of a test pattern \(\mathbf{x}\) using the weights \(\mathbf{w}\) obtained by training the model:
+
+If \(P(\mathbf{x}) = \frac{1}{1 + e^{- (\mathbf{w}^{\top}\mathbf{x})}}\geq 0.5\) then \(\mathbf{x}\) is assigned to class with label 1
+If \(P(\mathbf{x}) = \frac{1}{1 + e^{- (\mathbf{w}^{\top}\mathbf{x})}}< 0.5\) then \(\mathbf{x}\) is assigned to class with label 0
+
+===== Page 12 =====
+
+# Learning Rate \((\eta)\)
+
+Learning rate \((0< \eta \leq 1)\) parameter controls the speed at which learning algorithm converges to solution
+
+It controls how much of gradient need to be considered for updating the weights
+
+Larger the value, algorithm moves faster towards the solution (minima)
+
+It may lead to oscillations (fluctuation in error) near the solution (minima)
+
+Smaller the value, algorithm moves slower towards the solution (minima)
+
+It takes larger number of steps to reach the solution
+
+Guideline to choose the value of \(\eta\)
+
+1. Typically use large values of \(\eta\) at the beginning. Decrease the value of \(\eta\) if the error is fluctuating OR
+
+2. Gradual reduction: Start with a large value for \(\eta\) . Reduce the value of \(\eta\) at every iteration
+
+\[\text{Learning rate at any iteration } m, \eta_m = \frac{1}{m}\]
+
+Care should be taken that \(\eta\) should not go 0
+
+# Illustration of Classification using Logistic Regression: Adult(1)-Child(0) Classification
+
+Table:
++------+------+-------+-------+
+| Height | Weight | Class |
++------+------+-------+-------+
+| 90    | 21.5  | 0     |
+| 95    | 23.6  | 0     |
+| 100   | 32.4  | 0     |
+| 116   | 38.2  | 0     |
+| 98    | 28.4  | 0     |
+| 108   | 36.3  | 0     |
+| 104   | 27.3  | 0     |
+| 112   | 39.2  | 0     |
+| 121   | 35.8  | 0     |
+| 92    | 23.5  | 0     |
+| 152   | 46.8  | 1     |
+| 178   | 78.9  | 1     |
+| 163   | 67.4  | 1     |
+| 173   | 82.9  | 1     |
+| 154   | 52.6  | 1     |
+| 168   | 66.2  | 1     |
+| 183   | 90    | 1     |
+| 172   | 82    | 1     |
+| 156   | 45.3  | 1     |
+| 161   | 59    | 1     |
++------+------+-------+
+
+Number of training examples \((N) = 20\)
+Dimension of a training example \(= 2\)
+Class label attribute:
+- Child (0)
+- Adult (1)
+
+===== Page 13 =====
+
+11- 02- 2026
+
+[Diagram: Scatter plot of Height vs Weight showing Child (0) and Adult (1) classes with linear decision boundary]
+
+===== Page 14 =====
+
+11- 02- 2026
+
+[Diagram: Same scatter plot with logistic regression decision boundary and sigmoid probability curve]
+
+===== Page 15 =====
+
+11- 02- 2026
+
+[Diagram: 3D surface plot showing probability P(Adult) as function of Height and Weight]
+
+## Summary: Logistic Regression
+
+- Logistic regression is a linear classifier
+- Logistic regression looks simple, but yields a very powerful classifier
+- It is used not just building classifier, but also used in sensitivity analysis
+- Logistic regression is used to identify how each attribute contribute to output
+- How much each attribute is important for predicting class label
+- Perform logistic regression and observe w
+- The value of each element of w indicate how much each attribute is contributing to the output
+
+===== Page 16 =====
+
+11- 02- 2026
+
+[Diagram: Feature importance bar chart showing contribution of Height and Weight to classification]
+
+## Text Books
+
+1. R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+4. Satish Kumar, Neural Networks - A Class Room Approach, Second Edition, Tata McGraw-Hill, 2013.
+
+5. S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.

@@ -1,0 +1,295 @@
+1
+
+# Supervised Machine Learning: Pattern Classification Classification and Discriminant Function
+
+## Classification and Discriminant Function
+
+Training phase or learning phase is viewed as the learning of a mapping or function that can predict the associated class label of a given training example
+
+\[y_{n} = f(x_{n})\]
+
+\(\mathbf{x}_n\) is the \(n^{\mathrm{th}}\) training example and \(y_{n}\) is the associated class label
+
+The mapping function \(f(.)\) that is learnt during training phase is called discriminant function
+
+Discriminant function:
+
+Function that discriminates the region of separation between the classes
+Function that indicate the shape of the boundary between the classes
+Shape of the boundary (discriminant function) is either linear or nonlinear
+
+===== Page 2 =====
+
+1. Modeling a discriminating function:
+2. Directly learn a discriminant function (hyperplane/hypersurface):
+
+## Two Classes of Approaches for Classification
+
+1. Modeling a discriminating function:
+
+Let \(C_1,C_2,\ldots ,C_p,\ldots ,C_M\) be the \(M\) classes
+For each class, a discriminant function \(g(x,\theta)\) is defined
+
+\(\bullet\) \(\theta_{i}\) is the parameter of the model for a class \(C_{i}\)
+
+Let \(g_{i}(x,\theta_{i})\) be the discriminant function for \(i^{\mathrm{th}}\) class
+
+Class label for \(\mathbf{x} = \underset {i}{\arg \max}\quad g_{i}(\mathbf{x},\theta_{i})\qquad i = 1,2,\dots,M\)
+
+Discriminant function is defined independent of the classes
+
+Non- discriminative learning
+
+Examples:
+
+K- nearest neighbor classifier:
+
+\(g_{i}(x,\theta_{i}) =\) Euclidian distance between \(\mathbf{x}\) and training data of class \(C_{i}\)
+
+Bayes classifier using unimodal Gaussian distribution:
+
+\(g_{i}(x,\theta_{i}) = P(x\mid \theta_{i})\) Posterior probability of a class
+
+Logistic regression:
+
+\(g_{i}(x,\mathbf{w}_{i}) = P(x\mid \mathbf{w}_{i}) = \frac{1}{1 + e^{- (\mathbf{w}_{i}^{\top}\mathbf{x})}}\) Probability of success - Probability of class with label 1
+
+===== Page 3 =====
+
+1. Modeling a discriminating function:
+  - The K-NN classifier and Bayes classifier does not learn the discriminant function directly \(y_{n} = f(x_{n})\)
+  - K-NN simply stores the training examples and
+  - Bayes classifier estimate the parameter of the distribution from the training data of each class independently
+  - However, they implicitly learn the discriminant function
+  - The shape of the decision boundary (discriminant function) will be seen during the testing (validation) process
+  - K-NN classifier indirectly learn the non-linear discriminant function
+  - Bayes classifier with unimodal Gaussian density implicitly learns nonlinear (hyperquadratic) discriminant function
+  - Logistic regression models linear discriminant function
+
+## Two Classes of Approaches for Classification
+
+2. Directly learn a discriminant function (hyperplane/hypersurface):
+
+- Classic method: Discriminant function between the classes is learnt from training data of two or multiple classes
+
+- Discriminative learning
+
+[Diagram: likely a flow diagram or illustration showing discriminative learning concept]
+
+- Perceptron (linear discriminant function is learnt)
+- Support vector machine (SVM) (linear discriminant function is learnt in input or transformed feature space)
+- Neural networks (learning to approximate nonlinear discriminant function)
+
+===== Page 4 =====
+
+7
+
+# Discriminant Function in Bayes Classifier with Multivariate Unimodal Gaussian Distribution
+
+- Data of each class is represented using multivariate unimodal Gaussian distribution (Bivariate when the dimension is 2)
+
+[Diagram: Bivariate Gaussian distribution plot]
+
+\[p(\mathbf{x}) = \mathcal{N}(\mathbf{x}|\mathbf{\mu},\Sigma)\] 
+\[\qquad = \frac{1}{(2\pi)^{d / 2}|\Sigma|^{d / 2}}\exp \left(-\frac{1}{2} (\mathbf{x} - \mathbf{\mu})^{\top}\Sigma^{-1}(\mathbf{x} - \mathbf{\mu})\right)\] 
+\[\mathbf{x} = \left[\begin{array}{c}x_{1}\\ x_{2}\end{array}\right]\quad 
+\mathbf{\mu} = \left[\begin{array}{c}\mu_{1}\\ \mu_{2}\end{array}\right]\quad 
+\Sigma = \left[\begin{array}{cc}\sigma_{1}^{2} & \sigma_{12}\\ \sigma_{21} & \sigma_{2}^{2}\end{array}\right]\]
+
+\(\mu\) is the mean vector
+\(\Sigma\) is the covariance matrix
+
+===== Page 5 =====
+
+10-02-2026
+
+# Discriminant Function in Bayes Classifier with Multivariate Unimodal Gaussian Distribution
+
+Data of each class is represented using multivariate unimodal Gaussian distribution
+\(\bullet \theta_{i} = [\mu_{i}\;\Sigma_{i}]^{\mathrm{T}}\) is the parameters of the multivariate unimodal Gaussian distribution of class \(C_{i}\)
+
+Discriminant function is in terms of probabilities
+
+Discriminant function for a class \(i\):
+
+\[g_{i}(\mathbf{x},\mathbf{0}_{i}) = P(\mathbf{0}_{i}|\mathbf{x}) = \frac{P(\mathbf{x}|\mathbf{0}_{i})P(C_{i})}{P(\mathbf{x})}\] 
+\[g_{i}(\mathbf{x},\mathbf{0}_{i}) = \ln \left(p(\mathbf{x}|\mathbf{0}_{i})\right) + \ln \left(P(C_{i})\right)\] 
+\[\qquad \ln \left(p(\mathbf{x}|\mathbf{0}_{i})\right) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{i})^{\mathrm{T}}\Sigma_{i}^{-1}(\mathbf{x} - \mathbf{\mu}_{i}) - \frac{1}{2}\ln \left(2\pi\right) - \frac{1}{2}\ln \left(|\Sigma_{i}|\right)\] 
+\[\qquad \ln \left(p(\mathbf{x}|\mathbf{0}_{i})\right) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{i})^{\mathrm{T}}\Sigma_{i}^{-1}(\mathbf{x} - \mathbf{\mu}_{i}) - \frac{1}{2}\ln \left(|\Sigma_{i}|\right) + \ln \left(P(C_{i})\right)\]
+
+# Discriminant Function in Bayes Classifier with Multivariate Unimodal Gaussian Distribution
+
+Decision boundary between 2 classes (class \(i\) and class \(j\)):
+
+\[g(\mathbf{x}) = g_{i}(\mathbf{x},\mathbf{0}_{i}) - g_{j}(\mathbf{x},\mathbf{0}_{j}) = 0\]
+
+\(\bullet \theta_{i} = [\mu_{i},\Sigma_{i}]^{\mathrm{T}}\) and \(\theta_{j} = [\mu_{j},\Sigma_{j}]^{\mathrm{T}}\)
+
+\[g_{i}(\mathbf{x},\mathbf{0}_{i}) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{i})^{\mathrm{T}}\Sigma_{i}^{-1}(\mathbf{x} - \mathbf{\mu}_{i}) - \frac{1}{2}\ln \left(2\pi\right) - \frac{1}{2}\ln \left(|\Sigma_{i}|\right) + \ln \left(P(C_{i})\right)\]
+
+\[g_{j}(\mathbf{x},\mathbf{0}_{j}) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{j})^{\mathrm{T}}\Sigma_{j}^{-1}(\mathbf{x} - \mathbf{\mu}_{j}) - \frac{1}{2}\ln \left(2\pi\right) - \frac{1}{2}\ln \left(|\Sigma_{j}|\right) + \ln \left(P(C_{j})\right)\]
+
+\[g(\mathbf{x}) = g_{i}(\mathbf{x},\mathbf{0}_{i}) - g_{j}(\mathbf{x},\mathbf{0}_{j}) = -\frac{1}{2}\mathbf{x}^{\mathrm{T}}(\Sigma_{i}^{-1} - \Sigma_{j}^{-1})\mathbf{x} + (\Sigma_{i}^{-1}\mu_{i} - \Sigma_{j}^{-1}\mu_{j})^{\mathrm{T}}\mathbf{x} - \frac{1}{2}\mu_{i}^{\mathrm{T}}\Sigma_{i}^{-1}\mu_{i} + \frac{1}{2}\mu_{j}^{\mathrm{T}}\Sigma_{j}^{-1}\mu_{j} - \frac{1}{2}\ln \left(\frac{|\Sigma_{i}|}{|\Sigma_{j}|}\right) + \ln \left(\frac{P(C_{i})}{P(C_{j})}\right) = 0\]
+
+The discriminant function, decision boundary and its shape depends on the covariance matrix
+
+===== Page 6 =====
+
+11
+
+[Diagram: Likely illustration of decision boundaries or Gaussian distributions]
+
+===== Page 7 =====
+
+13
+
+[Blank or partially filled page?]
+
+===== Page 8 =====
+
+10-02-2026
+
+## Discriminant Function - Unimodal Gaussian Distribution - Case 1: \(\Sigma_{i} = \sigma^{2}I\) [1]
+
+Occurs when the features are statistically independent and each feature has same variance
+Covariance matrix is diagonal, and all variance is same
+Isotropic covariance matrix
+Covariance matrix is same for each class
+
+[Diagram: Circular contours for isotropic Gaussian]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+## Discriminant Function - Unimodal Gaussian Distribution - Case 1: \(\Sigma_{i} = \sigma^{2}I\) [1]
+
+The discriminant function is linear
+The decision boundary is linear (hyperplane) that separates the region of two classes
+The linear boundary is the perpendicular bisector of the line joining the centers of the two classes
+
+[Diagram: Linear decision boundary perpendicular bisector]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+===== Page 9 =====
+
+10-02-2026
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 2: \(\Sigma_{i} = \Sigma\) [1]
+
+- Covariance matrix is same for each class
+- Covariance matrix is arbitrary (i.e. full covariance matrix) or diagonal
+- All the variance are not same
+
+[Diagram: Elliptical contours, same shape for both classes]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 2: \(\Sigma_{i} = \Sigma\) [1]
+
+- The discriminant function is linear
+- The decision boundary is linear (hyperplane) that separates the region of two classes
+- The linear boundary is not the perpendicular bisector of the line joining the centers of the two classes
+
+[Diagram: Linear decision boundary not perpendicular bisector]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+===== Page 10 =====
+
+10-02-2026
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 3: \(\Sigma_{i}\) is Arbitrary [1]
+
+Covariance matrix is different for each class
+Covariance matrix is arbitrary (i.e. full covariance matrix) or diagonal
+All the variances are not same
+
+<center>Diagonal Covariance Matrix</center>
+
+[Diagram: Elliptical contours aligned with axes]
+
+<center>Full Covariance Matrix</center>
+
+[Diagram: Elliptical contours rotated]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 3: \(\Sigma_{i}\) is Arbitrary [1]
+
+Decision boundary between 2 classes (class \(i\) and class \(j\)):
+
+\[g(\mathbf{x}) = g_{i}(\mathbf{x},\mathbf{0}_{i}) - g_{j}(\mathbf{x},\mathbf{0}_{j}) = 0\]
+
+\(\bullet \theta_{i} = [\mu_{i},\Sigma_{i}]^{\top}\) and \(\theta_{j} = [\mu_{j},\Sigma_{j}]^{\top}\)
+
+\[g_{i}(\mathbf{x},\mathbf{0}_{i}) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{i})^{\top}\Sigma_{i}^{-1}(\mathbf{x} - \mathbf{\mu}_{i}) - \frac{1}{2}\ln (2\pi) - \frac{1}{2}\ln (|\Sigma_{i}|) + \ln (P(C_{i}))\]
+
+\[g_{j}(\mathbf{x},\mathbf{0}_{j}) = -\frac{1}{2} (\mathbf{x} - \mathbf{\mu}_{j})^{\top}\Sigma_{j}^{-1}(\mathbf{x} - \mathbf{\mu}_{j}) - \frac{1}{2}\ln (2\pi) - \frac{1}{2}\ln (|\Sigma_{j}|) + \ln (P(C_{j}))\]
+
+\[g(\mathbf{x}) = g_{i}(\mathbf{x},\mathbf{0}_{i}) - g_{j}(\mathbf{x},\mathbf{0}_{j}) = -\frac{1}{2}\mathbf{x}^{\top}(\Sigma_{i}^{-1} - \Sigma_{j}^{-1})\mathbf{x} + (\Sigma_{i}^{-1}\mu_{i} - \Sigma_{j}^{-1}\mu_{j})^{\top}\mathbf{x} - \frac{1}{2}\mathbf{\mu}_{i}^{\top}\Sigma_{i}^{-1}\mu_{i} + \frac{1}{2}\mathbf{\mu}_{j}^{\top}\Sigma_{j}^{-1}\mu_{j} - \frac{1}{2}\ln \left(\frac{|\Sigma_{i}|}{|\Sigma_{j}|}\right) + \ln \left(\frac{P(C_{i})}{P(C_{j})}\right) = 0\]
+
+The discriminant function is quadratic (in 2-dimension space) or hyper-quadratic (more than 3-dimension space)
+
+===== Page 11 =====
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 3: \(\Sigma_i\) is Arbitrary [1]
+
+The discriminant function is quadratic (in 2-dimension space) or hyper-quadratic (more than 3-dimension space)
+
+2-D space: parabola, hyperbola, circle, ellipse, pair of lines
+3-D space: paraboloid, hyperboloid, sphere, hyper-ellipsoid, pair of planes
+More than 3-D space: hyper-paraboloids, hyper-hyperboloids, hyper-sphere, hyper-ellipsoid, pair of hyperplanes
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+## Discriminant Function - Unimodal Gaussian Distribution - Case 3: \(\Sigma_i\) is Arbitrary and Full [1]
+
+The axis of the discriminant function is/are not parallel to coordinate axis
+
+[Diagram: Quadratic decision boundary (e.g., ellipse) rotated]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+===== Page 12 =====
+
+# Discriminant Function - Unimodal Gaussian Distribution - Case 3: \(\Sigma_i\) is Arbitrary and Diagonal [1]
+
+The axis of the discriminant function is/are parallel to coordinate axis
+
+[Diagram: Quadratic decision boundary aligned with axes]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+# Decision Boundary: Multiclass Scenario - Case 3: \(\Sigma_i\) is Arbitrary and Full [1]
+
+[Diagram: Multiple classes with quadratic decision boundaries]
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+===== Page 13 =====
+
+10-02-2026
+
+# Discriminant Function in Bayes Classifier with Multivariate Unimodal Gaussian Distribution
+
+The discriminant function, decision boundary and its shape depends on the covariance matrix
+When the covariance matrix is same for both the classes, decision boundary is linear
+When the covariance matrix (full or diagonal) is different for both the classes, decision boundary is at most hyper-quadratic
+
+[1] Chapter 2: R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+
+===== Page 14 =====
+
+10-02-2026
+
+[Diagram: Possibly summary figure of different cases]
+
+===== Page 15 =====
+
+## Text Books
+
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.

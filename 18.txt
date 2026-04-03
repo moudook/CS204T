@@ -1,0 +1,1590 @@
+20-02-2026
+1
+Supervised Machine Learning: Discriminative Learning Methods for Pattern Classification
+
+2
+Discriminative Learning Methods for Classification
+• Directly learn the surface (discriminant function) that better separates the region of classes, from the training data
+• Learns a function that maps input data to output
+– Perceptron (linear discriminant function is learnt)
+– Support vector machine (SVM) (linear discriminant function is learnt in input or transformed feature space)
+– Neural networks (learning to approximate nonlinear discriminant function)
+
+      x2                  x2
+      |                   |
+      |   Class 2         |   Class 2
+      |  /                |  /
+      | /                 | /
+      |/                  |/
+------+------------------|------ x1       ------+------------------|------ x1
+     /|                   |\
+    / |                   | \
+   /  |   Class 1         |  \   Class 1
+      |                   |
+
+20-02-2026
+2
+Supervised Machine Learning: Discriminative Learning Methods for Pattern Classification
+Neural Networks
+
+4
+Human Brain
+
+3
+
+20-02-2026
+3
+5
+Biological Neuron and Biological Neural Networks
+• Post synaptic potential (PSP): The potential received by a neuron
+• Action potential (activation value): Accumulation (addition) of PSPs from different neurons (pre-synaptic neuron) in cell body
+• When action potential (activation value) crosses some threshold, the neuron fires (generate output)
+• Dendrite: Receives signals from other neurons
+• Synapse: Point of connection to other neurons
+• Cell body: Processes the information
+• Axon: Transmit the output to other neurons
+• Complex chemical process at synaptic junction generate potential
+• These potentials (weighted signals) are either positive or negative
+
+6
+Biological Neuron and Biological Neural Networks
+• Several neurons are connected to one another to form a neural network or a layer of a neural network
+• For simplicity, consider the output of neuron as binary
+– 1: Neuron fires
+– 0: Neuron does not fire
+• Oversimplified explanation of how neuron works
+
+5                                                                 6
+
+20-02-2026
+4
+Computational Model for Neuron (Artificial Neuron)
+• Let d be the number of pre-synaptic neurons
+• x0, x1, x2,..., xd be the input signals from each of the pre-synaptic neurons
+• w0, w1, w2,..., wd be the weights associated with input signals from each of the pre-synaptic neurons (generated due to the chemical processes in pre-synaptic junction)
+• x0w0, x1w1, x2w2,..., xdwd be the post-synaptic potentials received by a neuron
+
+7
+      w0      w1            wd
+      |       |             |
+     x0      x1            xd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a)
+                |
+           Output signal
+
+Threshold logic activation function
+      d
+a = Σ wi xi
+     i=0
+
+f(a) = 1 if a > 0
+f(a) = 0 if a ≤ 0
+
+McCulloch-Pitts (MP) Neuron [1]:
+Neuron with Threshold Logic Activation Function
+
+8
+[1] W.S. McCulloch and W. Pitts. A logical calculus of the ideas imminent in nervous activity. 1943.
+
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a)
+                |
+           Output signal
+
+Threshold logic activation function
+      d
+a = w0 + Σ wi xi
+         i=1
+
+f(a) = 1 if a > 0
+f(a) = 0 if a ≤ 0
+
+• This neuron is capable of categorising the input signal (0 or 1)
+– Prediction of class label (2-class classification)
+Assuming, x0 = 1
+
+7                                                                 8
+
+20-02-2026
+5
+McCulloch-Pitts (MP) Neuron
+• Assume that weights, w0, w1, w2,..., wd are fixed
+• Two input signal:
+
+9
+      x1
+       \
+       w1\
+          \
+      x2---(+)--> a --> s=f(a)
+          /
+       w2/
+      /
+     w0 (bias)
+
+a = w0 + w1x1 + w2x2
+
+If a = 0 => w0 + w1x1 + w2x2 = 0
+=> x2 = -(w1/w2)x1 - (w0/w2)
+Line
+
+• Three input signal:
+
+      x3
+       \
+       w3\
+          \
+      x2---(+)--> a --> s=f(a)
+          /
+       w2/
+      /
+     x1
+      \
+      w1\
+          \
+         w0 (bias)
+
+a = w0 + w1x1 + w2x2 + w3x3
+Plane
+
+McCulloch-Pitts (MP) Neuron
+• Assume that weights, w0, w1, w2,..., wd are fixed
+• d number of input signal:
+
+10
+      d
+a = w0 + Σ wi xi
+     i=1
+
+Assuming, x0 = 1
+      d
+a = Σ wi xi
+     i=0
+
+becomes a linear discriminant function
+
+Let w = [w0, w1,..., wd]T and x = [1, x1,..., xd]T
+wTx + w0 = 0  => Hyperplane
+
+f(wTx) = 1 if wTx > 0
+f(wTx) = 0 if wTx ≤ 0
+
+9                                                                10
+
+20-02-2026
+6
+McCulloch-Pitts (MP) Neuron
+• Approach for classification: Discriminative learning method for classification
+– Directly learn a linear discriminant function (hyperplane) from the input signals
+• i.e. hyperplane as a decision boundary that separates the region of two classes
+– Need to learn the parameters of the MP neuron i.e.
+• Requirement: Learning algorithm to learn the parameters from the data
+
+11
+      x2
+      |
+      |   C2
+      |  /
+      | /
+      |/
+------+------------------ x1
+     /|
+    / |
+   /  |   C1
+
+w = [w0, w1,..., wd]T
+
+11                                                               12
+
+20-02-2026
+7
+Perceptron Model
+• Perceptron model is a 2-class classification model that uses perceptron learning algorithm [2]
+• Given- training data:
+– N: number of training examples
+– xn : nth training example
+– yn : Class label of nth training example
+
+13
+[2] A.G. Ivakhnenko and V.G. Lapa. Cybernetic predicting devices. 1965.
+
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ {+1, -1}
+
+• Goal: To estimate parameter vector w = [w0, w1,..., wd]T
+– such that linear function (hyperplane) is placed between the training data of two classes so that training error (classification error) is zero
+– Learning by adaptation
+
+      x2
+      |
+      |   C2 (yn = +1)
+      |  /
+      | /   wT xn_hat > 0
+      |/
+------+------------------ x1
+     /|
+    / |   wT xn_hat <= 0
+   /  |   C1 (yn = -1)
+
+x_hat_n = [1, x1n, x2n,..., xdn]T
+
+13                                                               14
+
+20-02-2026
+8
+15
+Perceptron Learning
+• Given- training data:
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ {+1, -1}
+
+1. Initialize the w with random values
+2. Choose a training example xn
+3. Update the w, if xn is misclassified
+– Here 0 < η < 1 is a positive, learning rate parameter
+– Increment the misclassification count by 1
+
+   If yn = +1 and wT xn_hat <= 0:
+      w_new = w_old + η xn_hat
+
+   If yn = -1 and wT xn_hat > 0:
+      w_new = w_old - η xn_hat
+
+4. Repeat steps 2 and 3 till all the training examples are presented
+5. Repeat steps 2 to 4 by setting misclassification count to 0, till the convergence criterion is satisfied
+• Convergence criterion:
+– Total misclassification count is 0
+
+C1                                                               C2
+
+15                                                               16
+
+20-02-2026
+9
+17
+Perceptron Learning
+• Training:
+– Error correction law
+– Learning rate parameter:
+• Should be wisely chosen
+• Larger value:
+– Error goes down faster
+– Oscillation before converging
+• Smaller value:
+– Slow convergence
+
+      x2
+      |
+      |   C2
+      |  /
+      | /
+      |/
+------+------------------ x1
+     /|
+    / |
+   /  |   C1
+
+• Test phase:
+• Classification of a test pattern x using the weights w obtained by training the model:
+– If wTx + w0 > 0 then x is assigned to class with label 1 (C2)
+– If wTx + w0 ≤ 0 then x is assigned to class with label 0 (C1)
+
+Perceptron
+McCulloch-Pitts (MP) Neuron with Threshold Logic Activation Function
+
+16
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a)
+                |
+           Output signal
+
+Threshold logic activation function
+      d
+a = w0 + Σ wi xi
+     i=1
+
+f(a) = 1 if a > 0
+f(a) = 0 if a < 0
+
+17                                                               18
+
+20-02-2026
+10
+19
+Sigmoidal Activation Functions
+
+Logistic function:
+           1
+f(a) = ---------
+       1 + e^(-βa)
+
+df(a)/da = β f(a) (1 - f(a))
+
+      f(a)
+      1 |      /
+        |     /
+        |    /   β=0.6
+        |   /    β=0.3
+        |  /     β=0.2
+        | /
+        |/
+--------+------------------ a
+        |
+
+Hyperbolic tangent function:
+       e^(βa) - e^(-βa)
+f(a) = ----------------- = tanh(βa)
+       e^(βa) + e^(-βa)
+
+df(a)/da = β (1 - f(a)^2)
+
+      f(a)
+      1 |      /
+        |     /
+        |    /   β=0.6
+        |   /    β=0.3
+        |  /     β=0.2
+--------+------------------ a
+        | /
+        |/
+     -1 |
+
+β is a slope parameter
+β is a slope parameter
+
+20
+Perceptron
+Neuron with Sigmoidal Activation Function
+
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a)  (Sigmoidal: logistic / tanh)
+                |
+           Output signal
+
+D = {xn, yn}n=1 to N, xn ∈ R^d
+• Given- training data:
+• Error correction law
+– Instantaneous error for the nth sample is given as,
+En = 1/2 (yn - sn)^2
+– sn : Output of neuron for the nth sample
+• Parameter (w) learning is done by minimizing the error using Gradient descent method
+
+yn ∈ {0, 1} if logistic activation function
+yn ∈ {-1, +1} if hyperbolic tan activation function
+
+19                                                               20
+
+20-02-2026
+11
+• Given- training data:
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ {0, 1} or yn ∈ {-1, +1}
+
+1. Initialize the w with random values
+2. Choose a training example xn
+3. Compute output of the neuron:
+– Here an = wT x_hat_n
+4. Compute instantaneous error:
+En = 1/2 (yn - sn)^2
+5. Change in weight (∆w):
+∆w = -η ∂En/∂w
+where δn = (yn - sn) f'(an)
+∆w = η δn x_hat_n
+6. Update the weight (w):
+w_new = w_old + ∆w
+7. Repeat steps 2 to 6 till all the training examples are presented once (Epoch)
+8. Compute the average error:
+E_av = (1/N) Σ En
+9. Repeat steps 2 to 8 till the convergence criterion is satisfied
+
+Neuron with Sigmoidal Activation Function: Parameter Learning – Gradient Descent Method
+
+21
+sn = f(an) = 1 / (1 + e^(-an))  (Logistic)
+or
+sn = f(an) = tanh(an)           (Tanh)
+
+For logistic neuron: df(a)/da = f(a)(1 - f(a))
+For tanh neuron: df(a)/da = 1 - f(a)^2
+
+22
+• Gradient descent method:
+
+Error E_av
+|
+|      *
+|     * *
+|    *   *
+|   *     *
+|  *       *
+| *         *________ Global minimum
+|*        *
+|        * * Local minimum
+|       *   *
+|      *     *
+|     *       * Local minimum
+|    *
+|___*______________________ Weight, w
+    -ve slope   +ve slope
+
+• Epoch: Presenting all the training examples once
+
+21                                                               22
+
+20-02-2026
+12
+23
+• Test phase:
+• For a test example x compute the output of the neuron using the weights w and w0 obtained by training the model:
+– Here a = wTx + w0
+• Logistic activation:
+– If s > 0.5 then x is assigned to class with label 1
+– If s ≤ 0.5 then x is assigned to class with label 0
+• Tan hyperbolic activation:
+– If s > 0 then x is assigned to class with label +1
+– If s ≤ 0 then x is assigned to class with label -1
+
+s = f(a) = 1 / (1 + e^(-a))  or  s = f(a) = tanh(a)
+
+Neuron with Sigmoidal Activation Function: Test Phase
+
+24
+Illustration: Linearly Separable Data
+
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a) = 1 / (1 + e^(-βa))
+                |
+           Output signal
+
+• A single neuron based model using logistic activation function is similar (not same) to logistic regression
+
+23                                                               24
+
+20-02-2026
+13
+25
+Illustration: Non-Linearly Separable Data
+
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a) = 1 / (1 + e^(-βa))
+                |
+           Output signal
+
+26
+Illustration: Non-Linearly Separable Data
+
+      x1      x2            xd
+      |       |             |
+     w1      w2            wd
+      \       |            /
+       \      |           /
+        \     |          /
+         \    |         /
+          \   |        /
+           \  |       /
+            \ |      /
+             \|     /
+           [ Summation ]  --> Activation value 'a'
+                |
+           s = f(a) = 1 / (1 + e^(-βa))
+                |
+           Output signal
+
+25                                                               26
+
+20-02-2026
+14
+27
+Summary: Single Neuron Model for Classification
+• Hard problems: Nonlinearly separable classes
+• Single neuron based classifier is not sufficient
+• A network of neurons (neural network) is used that approximates a nonlinear boundary by stitching the boundary from each neuron
+
+      x2
+      |
+      |   o   x
+      |  x o x o
+      | o x o x
+      |  x o x o
+      |   o   x
+      |------------------ x1
+
+• Single neuron model is a classifier that learns linear discriminant function
+– Perceptron model: McCulloch-Pitts (MP) neuron with threshold logic function is a 2-class classification model that uses perceptron learning algorithm
+• Suitable only for linearly separable classes
+– Single neuron model with sigmoidal activation function: It is a 2-class classification model that uses perceptron learning algorithm with objective of minimizing error
+• Suitable for linearly non-separable classes also
+
+Supervised Machine Learning: Discriminative Learning Methods for Pattern Classification
+Artificial Neural Networks
+
+27                                                               28
+
+20-02-2026
+15
+29
+Artificial Neural Networks
+• Learning method:
+– Error correction learning (Backpropagation algorithm [3])
+• Structure of network:
+– Feedforward neural networks
+• Fully Connected Neural Network (FCNN),
+• Auto Encoders
+• Convolutional Neural Networks (CNN)
+– Feedback neural networks
+• Recurrent Neural Networks (RNN)
+• Long Short Term Memory (LSTM)
+– Feedforward and feedback neural networks
+• Bidirectional LSTM
+• Self Organizing Maps (SOM)
+
+[3] D. E. Rumelhart, G. E. Hinton, and R. J. Williams. Learning internal representations by error propagation. In D. E. Rumelhart and J. L. McClelland, editors, Parallel Distributed Processing, volume 1, pages 318-362. MIT Press, 1986.
+
+30
+Neural Networks for Classification: Feedforward Neural Networks (Fully Connected Neural Network)
+
+29                                                               30
+
+20-02-2026
+16
+31
+Fully Connected Neural Network (FCNN)
+• Architecture of an FCNN
+– Input layer: Linear neurons
+• Linear neuron: When an input is given to a neuron, and the same input comes out as output
+– Hidden layers (1 or 2 or more): Sigmoidal neurons
+• Sigmoid neuron: Neuron with sigmoid activation function
+– Output layer: Softmax neurons (for multiclass classification task) or Logistic neuron (for binary classification task)
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 h1                  y1_hat
+   x2                 h2                  y2_hat
+   ...                ...                 ...
+   xi                 hj                  yk_hat
+   ...                ...                 ...
+   xd                 hJ                  yK_hat
+
+      W(h)              W(o)
+
+Sigmoidal Activation Functions
+
+32
+Logistic function:
+           1
+f(a) = ---------
+       1 + e^(-βa)
+
+df(a)/da = β f(a) (1 - f(a))
+
+      f(a)
+      1 |      /
+        |     /
+        |    /   β=0.6
+        |   /    β=0.3
+        |  /     β=0.2
+        | /
+        |/
+--------+------------------ a
+        |
+
+Hyperbolic tangent function:
+       e^(βa) - e^(-βa)
+f(a) = ----------------- = tanh(βa)
+       e^(βa) + e^(-βa)
+
+df(a)/da = β (1 - f(a)^2)
+
+      f(a)
+      1 |      /
+        |     /
+        |    /   β=0.6
+        |   /    β=0.3
+        |  /     β=0.2
+--------+------------------ a
+        | /
+        |/
+     -1 |
+
+β is a slope parameter
+β is a slope parameter
+
+31                                                               32
+
+20-02-2026
+17
+33
+Fully Connected Neural Network (FCNN)
+• Architecture of an FCNN
+– Input layer: Linear neurons
+– Hidden layers (1 or 2 or more): Sigmoidal neurons
+– Output layer: Softmax neurons (for multiclass classification task) or Logistic neuron (for binary classification task)
+• Number of neurons in input layer (d): Dimension of the data vector
+• Number of neurons in the output layer (K): Number of classes in classification
+• Number of layers and neurons in each of the hidden layers are decided experimentally
+• Weights associated with all the connection between the neurons indicate the parameter of the complex nonlinear discriminant function/nonlinear surface that the network is trying to approximate
+• Learning method:
+– Error correction learning (Backpropagation algorithm)
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 h1                  y1_hat
+   x2                 h2                  y2_hat
+   ...                ...                 ...
+   xi                 hj                  yk_hat
+   ...                ...                 ...
+   xd                 hJ                  yK_hat
+
+      W(h)              W(o)
+
+Backpropagation Learning [3]
+• Gradient descent method
+• Objective function: Minimize the error between the output of network and corresponding desired output
+– i.e. Come up with the weights that are responsible for minimizing the error
+• Error back propagation algorithm
+• Forward computation:
+– Inner product computation (weighted sum of input variables) i.e., activation value computation
+– Activation function computation (output of each neuron)
+
+34
+[3] D. E. Rumelhart, G. E. Hinton, and R. J. Williams. Learning internal representations by error propagation. In D. E. Rumelhart and J. L. McClelland, editors, Parallel Distributed Processing, volume 1, pages 318-362. MIT Press, 1986.
+
+33                                                               34
+
+20-02-2026
+18
+35
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+x = [x1, x2,..., xd]T ∈ R^d
+a(h) = [a1(h), a2(h),..., aJ(h)]T ∈ R^J
+h = [h1, h2,..., hJ]T ∈ R^J  where h = g(a(h))
+a(o) = [a1(o), a2(o),..., aK(o)]T ∈ R^K
+y_hat = [y1_hat, y2_hat,..., yK_hat]T ∈ R^K  where y_hat = f(a(o))
+
+36
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+x = [x1, x2,..., xd]T ∈ R^d
+a(h) = [a1(h), a2(h),..., aJ(h)]T ∈ R^J
+h = [h1, h2,..., hJ]T ∈ R^J  where h = g(a(h))
+a(o) = [a1(o), a2(o),..., aK(o)]T ∈ R^K
+y_hat = [y1_hat, y2_hat,..., yK_hat]T ∈ R^K  where y_hat = f(a(o))
+
+35                                                               36
+
+20-02-2026
+19
+37
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+Input to hidden layer
+x_hat = [1, x1, x2,..., xd]T ∈ R^(d+1)
+
+Output of hidden layer
+h = [h1, h2,..., hJ]T ∈ R^J
+
+38
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+Input to output layer
+h_hat = [1, h1, h2,..., hJ]T ∈ R^(J+1)
+
+Output of output layer
+y_hat = [y1_hat, y2_hat,..., yK_hat]T ∈ R^K
+
+37                                                               38
+
+20-02-2026
+20
+39
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+W(h) = | w01(h)  w02(h)  ...  w0J(h) |
+       | w11(h)  w12(h)  ...  w1J(h) |
+       | ...     ...     ...  ...     |
+       | wd1(h)  wd2(h)  ...  wdJ(h) |  ∈ R^((d+1)xJ)
+
+wij(h) is the weight from ith input neuron to jth neuron in the hidden layer (i=0, 1, 2,...d and j=1, 2,...J)
+
+40
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+W(o) = | w01(o)  w02(o)  ...  w0K(o) |
+       | w11(o)  w12(o)  ...  w1K(o) |
+       | ...     ...     ...  ...     |
+       | wJ1(o)  wJ2(o)  ...  wJK(o) |  ∈ R^((J+1)xK)
+
+wjk(o) is the weight from jth neuron in the hidden layer to kth neuron in the output layer (j=0, 1, 2,...J and k=1, 2,...K)
+
+39                                                               40
+
+20-02-2026
+21
+41
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Hidden layer:
+– Activation vector:
+a(h) = W(h)T x_hat
+
+| a1(h) |   | w01(h)  w11(h)  ...  wd1(h) |   | 1  |
+| a2(h) |   | w02(h)  w12(h)  ...  wd2(h) |   | x1 |
+| ...   | = | ...     ...     ...  ...    | * | .. |
+| aJ(h) |   | w0J(h)  w1J(h)  ...  wdJ(h) |   | xd |
+
+a1(h) = w01(h) + w11(h)x1 + ... + wd1(h)xd
+a2(h) = w02(h) + w12(h)x1 + ... + wd2(h)xd
+...
+aJ(h) = w0J(h) + w1J(h)x1 + ... + wdJ(h)xd
+
+42
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Hidden layer:
+– Activation vector:
+
+| a1(h) |   | Σ wi1(h)xi |
+| a2(h) |   | Σ wi2(h)xi |
+| ...   | = | ...        |
+| aJ(h) |   | Σ wiJ(h)xi |
+
+a(h) = W(h)T x_hat
+
+41                                                               42
+
+20-02-2026
+22
+43
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Hidden layer:
+– Output of hidden layer:
+h = g(a(h))
+
+| h1 |   | g(a1(h)) |
+| h2 |   | g(a2(h)) |
+| .. | = | ...      |
+| hJ |   | g(aJ(h)) |
+
+gj(aj) = 1 / (1 + e^(-aj))  or  gj(aj) = tanh(aj)
+
+44
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Output layer:
+– Activation vector:
+a(o) = W(o)T h_hat
+
+| a1(o) |   | w01(o)  w11(o)  ...  wJ1(o) |   | 1  |
+| a2(o) |   | w02(o)  w12(o)  ...  wJ2(o) |   | h1 |
+| ...   | = | ...     ...     ...  ...    | * | .. |
+| aK(o) |   | w0K(o)  w1K(o)  ...  wJK(o) |   | hJ |
+
+a1(o) = w01(o) + w11(o)h1 + ... + wJ1(o)hJ
+a2(o) = w02(o) + w12(o)h1 + ... + wJ2(o)hJ
+...
+aK(o) = w0K(o) + w1K(o)h1 + ... + wJK(o)hJ
+
+43                                                               44
+
+20-02-2026
+23
+45
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Output layer:
+– Activation vector:
+
+| a1(o) |   | Σ wjk(o)hj |
+| a2(o) |   | Σ wjk(o)hj |
+| ...   | = | ...        |
+| aK(o) |   | Σ wjk(o)hj |
+
+a(o) = W(o)T h_hat
+
+46
+FCNN: Backpropagation Learning: Forward Computation
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 a1                  a1(o)
+   x2                 a2                  a2(o)
+   ...                ...                 ...
+   xi                 aj                  ak(o)
+   ...                ...                 ...
+   xd                 aJ                  aK(o)
+
+                      h1                  y1_hat
+                      h2                  y2_hat
+                      ...                 ...
+                      hj                  yk_hat
+                      ...                 ...
+                      hJ                  yK_hat
+
+      W(h)              W(o)
+
+• Output layer:
+– Output of output layer:
+y_hat = f(a(o))
+
+| y1_hat |   | f(a1(o)) |
+| y2_hat |   | f(a2(o)) |
+| ...    | = | ...      |
+| yK_hat |   | f(aK(o)) |
+
+45                                                               46
+
+20-02-2026
+24
+Backpropagation Learning: Forward Computation
+
+         xi ---- wij(h) ----> aj ---- g(.) ----> hj ---- wjk(o) ----> ak(o) ---- f(.) ----> yk_hat
+
+Input       Hidden                          Output
+Layer       Layer                           Layer
+
+aj(h) = w0j(h) + Σ wi j(h) xi
+hj = g(aj(h))
+
+ak(o) = w0k(o) + Σ wjk(o) hj
+yk_hat = f(ak(o))
+
+yk_hat = f( w0k(o) + Σ wjk(o) g( w0j(h) + Σ wij(h) xi ) )
+
+47
+• g(.): Activation function of jth hidden neuron
+j=1, 2,..., J
+• f(.): Activation function of kth output neuron
+k=1, 2,..., K
+
+48
+Backpropagation Learning [3]
+• Gradient descent method
+• Objective function: Minimize the squared error between the output of network and corresponding desired output
+– i.e. Come up with the weights that are responsible for minimizing the error
+• Error back propagation algorithm
+• Forward computation:
+– Inner product computation (weighted sum of input variables) i.e., activation value computation
+– Activation function computation (output of each neuron)
+• Backward operation:
+– Error calculation and propagation
+– Modification of weights
+
+[3] D. E. Rumelhart, G. E. Hinton, and R. J. Williams. Learning internal representations by error propagation. In D. E. Rumelhart and J. L. McClelland, editors, Parallel Distributed Processing, volume 1, pages 318-362. MIT Press, 1986.
+
+47                                                               48
+
+20-02-2026
+25
+Backpropagation Learning: Backward Operation
+• Given- training data:
+– xn is nth training example and yn is corresponding output vector
+
+49
+D = {xn, yn}n=1 to N, xn ∈ R^d
+yn = [yn1, yn2,..., ynK]T
+
+– One-hot notation: There are K possible events (classes), out of which one is correct
+– Example: Animal species classification
+• Classes: Tiger, Cat, Dog, Elephant, Horse
+• Let nth training example belong to Tiger class
+– In training set, class label is given, hence the event is certain
+– Even the event happen in certainty, it is written as distribution
+– All the mass is allocated on the true label
+• Requirement: Network to give posterior probability of class as output,
+– Probability of classes adds up to 1
+
+Input       Hidden                          Output
+Layer       Layer                           Layer
+   x1                                       y1_hat
+   x2                                       y2_hat
+   ...                                      ...
+   xi                                       yk_hat
+   ...                                      ...
+   xd                                       yK_hat
+
+      W(h)              W(o)
+
+yn = [1, 0, 0, 0, 0]
+     Tiger Cat Dog Elephant Horse
+
+yk_hat = P(Ck | x)
+
+• Softmax activation function at output neurons
+
+50
+Softmax activation function at output neurons
+
+yk_hat = f(ak(o)) = exp(ak(o)) / Σ exp(ak(o))
+
+where, Σ yk_hat = 1
+
+Input       Hidden                          Output
+Layer       Layer                           Layer
+   x1                 a1(o)                 y1_hat
+   x2                 a2(o)                 y2_hat
+   ...                ...                   ...
+   xi                 ak(o)                 yk_hat
+   ...                ...                   ...
+   xd                 aK(o)                 yK_hat
+
+      W(h)              W(o)
+
+49                                                               50
+
+20-02-2026
+26
+• Softmax activation function at output neurons
+• Now,
+– One-hot notation: There are K possible events (classes), out of which one is correct
+– One class has high probability and rest have low probability
+
+Backpropagation Learning: Backward Operation
+
+51
+yn = [yn1, yn2,..., ynK]T is desired probability distribution
+y_hat_n = [yn1_hat, yn2_hat,..., ynK_hat]T is prediction probability distribution from network
+
+Input       Hidden                          Output
+Layer       Layer                           Layer
+   x1                 a1(o)                 y1_hat
+   x2                 a2(o)                 y2_hat
+   ...                ...                   ...
+   xi                 ak(o)                 yk_hat
+   ...                ...                   ...
+   xd                 aK(o)                 yK_hat
+
+      W(h)              W(o)
+
+yk_hat = f(ak(o)) = exp(ak(o)) / Σ exp(ak(o))
+where, Σ yk_hat = 1
+
+Example: yn = [0.70, 0.2, 0.05, 0.025, 0.025]
+         Tiger Cat Dog Elephant Horse
+
+• Loss function (Error function):
+– Compare the two-probability distribution
+– Cross entropy
+
+52
+Backpropagation Learning: Backward Operation
+
+51                                                               52
+
+20-02-2026
+27
+Backpropagation Learning: Backward Operation
+• The two distributions are compared using cross entropy
+• Error correction algorithm:
+– Instantaneous error (loss) in terms of cross entropy for the nth example is given as,
+
+53
+En = - Σ ynk log(ynk_hat)
+
+• Now we have ensured that, for nth training example
+– Actual output as true probability distribution yn = [yn1, yn2,..., ynK]T
+Here, ynk = 1 if k is true class label
+ynk = 0 otherwise
+– Thus, Instantaneous error for the nth example is given as,
+En = - log(ynk_hat)
+– Update the parameters (W) by minimizing the cross entropy using gradient descent method
+• Minimizing cross entropy means bringing the predicted distribution close to actual (true) distribution
+
+– predicted output as predicted probability distribution
+y_hat_n = [yn1_hat, yn2_hat,..., ynK_hat]T
+
+54
+Backpropagation Learning: Backward Operation
+• The two distributions are compared using cross entropy
+• Error correction algorithm:
+– Instantaneous error (loss) in terms of cross entropy for the nth example is given as,
+
+En = - Σ ynk log(ynk_hat)
+
+• Now we have ensured that, for nth training example
+– Actual output as true probability distribution yn = [yn1, yn2,..., ynK]T
+Here, ynk = 1 if k is true class label
+ynk = 0 otherwise
+– Thus, Instantaneous error for the nth example is given as,
+En = - log(ynk_hat)
+– Update the parameters (W) by minimizing the cross entropy using gradient descent method
+• The amount of change is proportional to the negative of the gradient of error surface
+• Descending along the error surface with respect to weight values
+
+– predicted output as predicted probability distribution
+y_hat_n = [yn1_hat, yn2_hat,..., ynK_hat]T
+
+53                                                               54
+
+20-02-2026
+28
+Input       Hidden                          Output
+Layer       Layer                           Layer
+   x1                                       y1_hat
+   x2                                       y2_hat
+   ...                                      ...
+   xi                                       yk_hat
+   ...                                      ...
+   xd                                       yK_hat
+
+      W(h)              W(o)
+
+55
+Backpropagation Learning: Parameter Learning
+• Given- training data:
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ R^K
+• Architecture:
+– Input layer: d neurons (nodes)
+– One hidden layer: J neurons
+– Output layer: K neurons
+• Goal: Estimate parameters W(h) and W(o) of FCNN
+– W(h) is the weight matrix of size (d+1) x J:
+• Indicate the weights in the connections between input and hidden layers
+• wij(h) is the weight from ith input neuron to jth neuron in the hidden layer
+– W(o) is the weight matrix of size (J+1) x K:
+• Indicate the weights in the connections between hidden and output layers
+• wjk(o) is the weight from jth hidden neuron to kth neuron in the output layer
+
+56
+Backpropagation Learning: Mode of Presentation of Patterns
+• Pattern Mode:
+– Present a single example, compute instantaneous error, compute the gradient and update the weights based on instantaneous (local) gradient values
+– At mth iteration: Weights are updated after the presentation of each pattern
+• Stochastic Gradient Descent Method – Delta rule
+
+∆wjk(o)(m) = -η ∂En(m)/∂wjk(o)
+wjk(o)(m+1) = wjk(o)(m) + ∆wjk(o)(m)
+
+∆W(o)(m) = -η ∂En(m)/∂W(o)
+
+| ∂En/∂w01(o)  ∂En/∂w02(o)  ...  ∂En/∂w0K(o) |
+| ∂En/∂w11(o)  ∂En/∂w12(o)  ...  ∂En/∂w1K(o) |
+| ...          ...          ...  ...          |
+| ∂En/∂wJ1(o)  ∂En/∂wJ2(o)  ...  ∂En/∂wJK(o) |
+
+55                                                               56
+
+20-02-2026
+29
+Backpropagation Learning: Mode of Presentation of Patterns
+• Batch Mode:
+– Gradient values are collected over an entire epoch and the weights are updated at once
+• Weight change is decided using single resultant (global) gradient values
+– We consider mean error (average error over an epoch)
+– Epoch: Presentation of all the patterns once (all training examples)
+• Vanilla Gradient Descent Method (Batch Gradient Descent Method)
+
+57
+∆wjk(o)(m) = -η ∂Eav/∂wjk(o)
+
+Eav = (1/N) Σ En
+En is instantaneous error
+
+∆wjk(o)(m) = -η (1/N) Σ [∂En(m)/∂wjk(o)]
+
+is instantaneous (local) gradient
+
+At mth epoch:
+wjk(o)(m+1) = wjk(o)(m) + ∆wjk(o)(m)
+
+58
+Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent
+• Given-training data:
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ R^K
+
+1. Initialize the W(h) and W(o) with random values
+2. Randomly choose a training example xn
+3. Forward computation:
+• Compute output of all output neurons (k=1, 2,...K):
+yk_hat
+4. Backward operation:
+• Compute instantaneous error:
+En = -log(ynk_hat)
+
+For neurons in the output layer:
+∂f(ak(o))/∂ak(o) = f(ak(o)) (1 - f(ak(o)))  (Logistic)
+or
+∂f(ak(o))/∂ak(o) = 1 - f(ak(o))^2            (Tanh)
+
+Also for Softmax:
+∂yk_hat/∂ak(o) = yk_hat (1 - yk_hat) if k=j
+∂yk_hat/∂ak(o) = -yk_hat yj_hat if k!=j
+
+But generally for Cross Entropy Loss with Softmax:
+δk(o) = yk_hat - ynk
+
+57                                                               58
+
+20-02-2026
+30
+• Given-training data:
+D = {xn, yn}n=1 to N, xn ∈ R^d and yn ∈ R^K
+
+1. Initialize the W(h) and W(o) with random values
+2. Randomly choose a training example xn
+3. Forward computation:
+• Compute output of all output neurons (k=1, 2,...K):
+yk_hat
+4. Backward operation:
+• Compute instantaneous error:
+En = -log(ynk_hat)
+
+Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent
+
+Update weights between hidden and output layer (j=0, 1,...J and k=1, 2,...K):
+∆wjk(o) = -η ∂En/∂wjk(o)
+wjk(o)_new = wjk(o)_old + ∆wjk(o)
+
+where ∆wjk(o) = η δk(o) hj
+and δk(o) = (yk_hat - ynk)
+
+Update weights between input and hidden layer (i=0, 1,...d and j=1, 2,...J):
+∆wij(h) = -η ∂En/∂wij(h)
+wij(h)_new = wij(h)_old + ∆wij(h)
+
+where ∆wij(h) = η δj(h) xi
+and δj(h) = g'(aj(h)) Σ δk(o) wjk(o)
+
+0 < η ≤ 1 is proportionality constant (learning rate)
+
+59
+Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent
+
+5. Repeat steps 2 to 4 till all the training examples are presented once (Epoch)
+6. Compute the average error:
+Eav = (1/N) Σ En
+7. Repeat steps 2 to 6 till the convergence criterion is satisfied
+
+For neurons in the hidden layer:
+g'(aj) = g(aj)(1 - g(aj))  (Logistic)
+or
+g'(aj) = 1 - g(aj)^2        (Tanh)
+
+• Convergence criterion:
+– A fixed number of epoch is reached OR
+– Difference between average error of successive epochs fall below a threshold (E.g. threshold=10^-3)
+
+60
+Backpropagation Learning: Parameter Learning (Pattern Mode) – Stochastic Gradient Descent
+• Weights are initialized by the random values in the range of input values
+– For classification: Normalise the input in the range of 0 to 1
+– Draw the weight values from unit normal distribution and scale the value by 1/sqrt(n) where n is the number of nodes in a hidden layer
+
+• Gradient descent method:
+
+Error
+|
+|      *
+|     * *
+|    *   *
+|   *     *
+|  *       *
+| *         *________ Global minimum
+|*        *
+|        * * Local minimum
+|       *   *
+|      *     *
+|     *       * Local minimum
+|    *
+|___*______________________ Weight
+    -ve slope   +ve slope
+
+• Local minima problem
+
+59                                                               60
+
+20-02-2026
+31
+61
+FCNN: Test Phase
+• CLASSIFICATION:
+• For a test example x compute the output of each of the neurons in output layer (yk_hat, k=1,2,... K) using the weights obtained by training the model:
+
+Class label for x = argmax yk_hat  for k=1,2,...,K
+
+Where, f(.) is SoftMax activation function
+
+yk_hat = f(ak(o)) = f( Σ wjk(o) hj )
+
+62
+Learning Rate (η)
+• Learning rate (0 < η ≤ 1) parameter controls the speed at which learning algorithm converges to solution
+• It controls how much of gradient need to be considered for updating the weights
+• Larger the value, algorithm moves faster towards the solution (minima)
+– It may lead to oscillations (fluctuation in error) near the solution (minima)
+• Smaller the value, algorithm moves slower towards the solution (minima)
+– It takes larger number of steps to reach the solution
+• Guideline to choose the value of η:
+1. Typically use large values of η at the beginning. Decrease the value of η if the error is fluctuating OR
+2. Gradual reduction: Start with a large value for η. Reduce the value of η at every epoch
+• Care should be taken that η should not go 0
+
+ηm = η1 / m
+Learning rate at any epoch m
+
+61                                                               62
+
+20-02-2026
+32
+63
+Illustration: FCNN for Classification- Ring Data
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 h1                  y1
+   x2                 h2
+                      h3
+
+      W(h)              W(o)
+
+64
+Illustration: FCNN for Classification- X-OR Data
+
+Input Layer       Hidden Layer        Output Layer
+   x1                 h1                  y1
+   x2                 h2
+                      h3
+
+      W(h)              W(o)
+
+63                                                               64
+
+20-02-2026
+33
+Illustration: FCNN for Classification-Interlock Data
+
+65
+• Architecture of FCNN
+– Input layer: 2 Linear neurons
+– Hidden layers (1): 8 Sigmoidal neurons
+– Output layer:
+• 1 Sigmoidal neurons
+
+Interlock Data: Hidden Layer
+
+66
+Neuron 1    Neuron 2    Neuron 3
+Neuron 4    Neuron 5    Neuron 6
+Neuron 7    Neuron 8
+
+65                                                               66
+
+20-02-2026
+34
+Interlock Data: Output Layer
+
+67
+Illustration: FCNN for Classification-Spiral Data
+
+68
+• Architecture of FCNN
+– Input layer: 2 Linear neurons
+– Hidden layers: 2
+• Hidden layer 1: 20 Sigmoidal neurons
+• Hidden layer 2: 10 Sigmoidal neurons
+– Output layer:
+• 1 Sigmoidal neurons
+
+67                                                               68
+
+20-02-2026
+35
+69
+Spiral Data: Hidden Layer 1
+
+Neuron 1    Neuron 4    Neuron 8
+Neuron 10   Neuron 12   Neuron 17
+Neuron 18   Neuron 20
+
+Spiral Data: Hidden Layer 2
+
+70
+Neuron 3    Neuron 4    Neuron 5
+Neuron 6    Neuron 9    Neuron 10
+
+69                                                               70
+
+20-02-2026
+36
+Spiral Data: Output Layer
+
+71
+
+72
+Feedforward Neural Networks: Summary
+• Perceptrons, with threshold logic function as activation function, are suitable for pattern classification tasks that involve linearly separable classes
+• Fully connected neural networks, with sigmoidal function as activation function, are suitable for nonlinearly separable classes
+– Complexity of the model depends on
+• Dimension of the input pattern vector
+• Number of classes
+• Shapes of the decision surfaces to be formed
+– Architecture of the model is empirically determined
+– Large number of training examples are required when the complexity of the model is high
+– Local minima problem
+• Feedforward neural network models are suitable for regression (function approximation) tasks also
+– Number of output neurons: Number of dependent (output) variables
+– Output neurons: Linear neurons
+• Feedforward neural network with one or two hidden layers is now called as shallow network
+
+71                                                               72
+
+20-02-2026
+37
+73
+Text Books
+1. B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999.
+2. Satish Kumar, Neural Networks- A Classroom Approach, Second Edition, Tata McGraw-Hill, 2013.
+3. S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.
+
+73

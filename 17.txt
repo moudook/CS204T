@@ -1,0 +1,614 @@
+17-02-2026
+1
+Supervised Machine Learning: Pattern Classification
+Support Vector Machine(SVM)
+for Classification
+
+Summary: Perceptron Learning
+• Perceptron model is a 2-class classification model that uses perceptron learning algorithm
+• Perceptron learning algorithm: Learns linear discriminant function
+• Perceptron convergence theorem[1]:
+• Perceptron learning law converges to a finite set of weight values in finite number of steps if the classes are linearly separable
+• Limitation:
+• Not suitable when the data not linearly separable
+• This limitation is addressed in support vector machine(SVM) and neural network(single neuron model)
+• The learnt linear discriminant function is not optimal
+• This limitation is addressed in SVM
+[1] Chapter 2: B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999..
+
+17-02-2026
+2
+Optimal Separating Hyperplane
+
+      x1          x2
+       \          /
+        \        /
+         \      /   Optimal Separating Hyperplane
+          \    /
+           \  /
+            \/
+
+      x1          x2
+       \          /
+        \        /
+         \      /
+          \    /
+           \  /
+            \/
+
+17-02-2026
+3
+Distance of a Point to Hyperplane
+• The discriminant function of a hyperplane:
+$g(x) = w^T x + w_0 = \sum_{i=1}^{d} w_i x_i + w_0$
+• For any point x, the distance to the hyperplane:
+$\frac{|g(x)|}{\|w\|}$
+• Margin of a hyperplane:
+• Distance of the nearest training example to the hyperplane
+
+      g_w(x3)
+      * x3
+      |
+      |
+x1*   |       x2*
+      |
+------|------------------ Hyperplane
+      |
+      g_w(x1)     g_w(x2)
+
+Support Vector Machine(SVM) for Classification:
+CASE 1: Learning Linear Discriminant Function for Linearly Separable Classes
+
+17-02-2026
+4
+Maximum Margin Hyperplane
+Separating hyperplane is in the middle of the margin from both the classes
+
+Maximum Margin Hyperplane
+
+      w
+      ^
+      |
+      |   Margin = 1 / ||w||
+      |
+------+------------------ $w^T x + w_0 = 0$
+      |
+      |
+      |   $w^T x + w_0 = -1$
+      |   $w^T x + w_0 = +1$
+
+Optimal hyperplane specified by $(w, w_0)$ must satisfy the constraint:
+$y_n (w^T x_n + w_0) \ge 1$ for $n = 1, 2,..., N$
+• Here $y_n \in \{+1,-1\}$ is the class label for $x_n$
+Canonical separating hyperplane: Separating hyperplane for which the $\|g(x)\|$ is 1 which is the minimum
+
+17-02-2026
+5
+Support Vector Machine(SVM) for Linearly Separable Patterns
+• Optimal hyperplane specified by $(w, w_0)$ must satisfy the constraint:
+$y_n( w^T x_n + w_0) \ge 1$ for $n= 1, 2,..., N$
+• Here $y_n \in \{+1,-1\}$ is the desired output(class label) of training example $x_n$ and $N$ is the number of training examples
+• Optimal value of margin of separation:
+$\frac{2}{\|w\|}$
+• Maximizing the margin of separation is equivalent to minimizing the Euclidean norm of the weight vector $w$
+• Learning problem:
+• Given the training examples $\{(x_n , y_n)\}$ , $n=1,2,..., N$, find the values of $w$ and $w_0$ that
+
+$$ \text{minimize } J(w, w_0) = \frac{1}{2} \|w\|^2 $$
+$$ \text{such that } y_n (w^T x_n + w_0) \ge 1, \quad n = 1, 2,..., N $$
+
+17-02-2026
+6
+Learning in SVM for Linearly Separable Patterns
+• The Lagrangian function is:
+$$ J(w, w_0, \alpha) = \frac{1}{2} \|w\|^2 - \sum_{n=1}^{N} \alpha_n [y_n (w^T x_n + w_0) - 1] \quad \text{---(1)} $$
+• where $\alpha_n$ is the Lagrange coefficient
+• Conditions for optimality:
+$$ \frac{\partial J(w, w_0, \alpha)}{\partial w} = 0, \quad \frac{\partial J(w, w_0, \alpha)}{\partial w_0} = 0 $$
+• Application of optimality conditions gives:
+$$ w = \sum_{n=1}^{N} \alpha_n y_n x_n \quad \text{---(2)} $$
+$$ \sum_{n=1}^{N} \alpha_n y_n = 0 \quad \text{---(3)} $$
+Substituting (2) and (3) in (1) and solve
+
+17-02-2026
+7
+Learning in SVM for Linearly Separable Patterns
+• Lagrangian dual problem:
+• Find the Lagrange multipliers $\{\alpha_n\}$ that maximizes the objective function $J(\alpha)$
+$$ \text{maximize } J(\alpha) = \sum_{n=1}^{N} \alpha_n - \frac{1}{2} \sum_{n=1}^{N} \sum_{m=1}^{N} \alpha_n \alpha_m y_n y_m x_n^T x_m $$
+$$ \text{subject to the constraints } \sum_{n=1}^{N} \alpha_n y_n = 0, \quad \alpha_n \ge 0 \text{ for } n=1,2,...,N $$
+• Quadratic optimization: sequential minimal optimization (SMO)[3]
+• The data points associated with the optimum Lagrange multipliers are called support vectors
+[3] J.C. Platt, “Fast training of support vector machines using sequential minimal optimization,” in Advances in kernel methods – Support vector learning, pp. 185-208, 1998.
+
+Karush-Kuhn-Tucker(KKT) Condition
+• KKT condition: The solution for which optimality condition must satisfy
+• KKT condition related to the constraints associated with each training example[4]:
+$$ \hat{\alpha}_n [y_n (\hat{w}^T x_n + \hat{w}_0) - 1] = 0 \quad \text{for } n = 1, 2,..., N $$
+[4] Satish Kumar, Neural Networks- A Class Room Approach, Second Edition, Tata McGraw-Hill, 2013.
+
+17-02-2026
+8
+Learning in SVM for Linearly Separable Patterns
+
+      w
+      ^
+      |   Margin = 1 / ||w||
+      |
+------+------------------ $w^T x + w_0 = 0$
+      |   Support vectors
+      |
+      |   $w^T x + w_0 = -1$
+      |   $w^T x + w_0 = +1$
+Hard Margin
+
+SVM for Linearly Separable Patterns
+• For optimal Lagrange multipliers, optimal weight vector $w$ is given by
+$$ \hat{w} = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n x_n $$
+• where $N_s$ is the number of support vectors
+• The optimal hyperplane is defined in terms of support vectors
+• Test Phase: For any test example $x$, the discriminant function of optimal hyperplane is given by
+$$ g(x) = \hat{w}^T x + \hat{w}_0 = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n x_n^T x + \hat{w}_0 $$
+• If $g (x) \ge 0$ then $x$ is assigned to $C_1$
+• If $g (x)< 0$ then $x$ is assigned to $C_2$
+
+17-02-2026
+9
+Illustration: Perceptron vs Linear SVM
+
+| Perceptron | Linear SVM |
+| :--- | :--- |
+| Finds any separating hyperplane | Finds the maximum margin hyperplane |
+| Solution depends on initial weights | Solution is unique |
+| May not generalize well | Better generalization |
+
+Summary
+• Case 1: Training data of two classes are linearly separable
+• Optimal separating hyperplane: maximum margin hyperplane
+• Margin: Distance of a nearest point to the separating hyperplane in this case is hard margin
+• Margin in this case is hard margin
+
+17-02-2026
+10
+Support Vector Machine(SVM) for Classification:
+CASE 2: Learning Linear Discriminant Function for Linearly Nonseparable Classes
+
+Linearly Nonseparable Classes
+• Most of the data points of two classes are linearly separable and some data points may fall inside the region of separation or on the wrong side of separation
+
+      x1          C1
+       \          o
+        \      o
+         \  o
+          \/
+----------/------------------
+         /\
+        /  \
+       /    \
+      o      C2
+     x2
+
+17-02-2026
+11
+Maximum Margin Hyperplane for Linearly Nonseparable Patterns
+
+      w
+      ^
+      |   Margin = 1 / ||w||
+      |
+------+------------------ $w^T x + w_0 = 0$
+      |   $\xi < 1$
+      |   $\xi > 1$
+      |   $\xi = 0$
+      |   $\xi = 0$
+Soft Margin
+
+Hinge loss: $\xi_n = \max(0, 1 - y_n(w^T x_n + w_0))$
+Optimal hyperplane specified by $(w, w_0)$ must satisfy the constraint:
+$y_n( w^T x_n + w_0) \ge 1- \xi_n$ and $\xi_n \ge 0$ for $n= 1, 2,..., N$
+• Here $y_n \in \{+1,-1\}$ is the class label for $x_n$
+
+17-02-2026
+12
+SVM for Linearly Nonseparable Patterns
+• Some data points may fall inside the region of separation or on the wrong side of separation
+• $\xi_n$ is a measure of the deviation for $x_n$ from the ideal condition
+• Hinge loss:
+$\xi_n = \max(0, 1 - y_n(w^T x_n + w_0))$
+• Optimal hyperplane specified by $(w , w_0 )$ must satisfy the constraint:
+$y_n (w^T x_n + w_0) \ge 1- \xi_n$ and $\xi_n \ge 0$ for $n = 1, 2,..., N$
+• Here $y_n \in \{+1,-1\}$ is the desired output(class label) of training example $x_n$ and $N$ is the number of training examples
+
+17-02-2026
+13
+Learning in SVM for Linearly Nonseparable Patterns
+• Learning problem(Lagrangian primal problem):
+• Given the training examples $\{(x_n , y_n)\}$ , $n=1,2,..., N$, find the values of $w$ and $w_0$ that
+
+$$ \text{minimize } J(w, w_0, \xi) = \frac{1}{2} \|w\|^2 + C \sum_{n=1}^{N} \xi_n $$
+
+subjected to the constraints
+$$ y_n (w^T x_n + w_0) \ge 1 - \xi_n, \quad n = 1,..., N $$
+$$ \xi_n \ge 0, \quad n = 1,..., N $$
+
+• where $C$ determines the tradeoff between the margin and the error on training data
+• $C$ is a user-defined parameter(hyperparameter of SVM) that is tuned experimentally
+• The Lagrangian function is:
+$$ J(w, w_0, \xi, \alpha, \gamma) = \frac{1}{2} \|w\|^2 - \sum_{n=1}^{N} \alpha_n [y_n (w^T x_n + w_0) - 1 + \xi_n] - \sum_{n=1}^{N} \gamma_n \xi_n \quad \text{---(1)} $$
+• where $\alpha_n$ and $\gamma_n$ are the Lagrange coefficients
+
+17-02-2026
+14
+Learning in SVM for Linearly Nonseparable Patterns
+• Conditions for optimality:
+$$ \frac{\partial J}{\partial w} = 0, \quad \frac{\partial J}{\partial w_0} = 0, \quad \frac{\partial J}{\partial \xi_n} = 0 $$
+• Application of optimality conditions gives:
+$$ w = \sum_{n=1}^{N} \alpha_n y_n x_n \quad \text{---(2)} $$
+$$ \sum_{n=1}^{N} \alpha_n y_n = 0 \quad \text{---(3)} $$
+$$ C - \alpha_n - \gamma_n = 0 \implies 0 \le \alpha_n \le C \quad \text{---(4)} $$
+Substituting (2), (3) and (4) in (1) and solve
+
+17-02-2026
+15
+Learning in SVM for Linearly Nonseparable Patterns
+• Lagrangian dual problem:
+• Find the Lagrange multipliers $\{\alpha_n \}$ that maximizes the objective function $J(\alpha)$
+$$ \text{maximize } J(\alpha) = \sum_{n=1}^{N} \alpha_n - \frac{1}{2} \sum_{n=1}^{N} \sum_{m=1}^{N} \alpha_n \alpha_m y_n y_m x_n^T x_m $$
+$$ \text{subject to the constraints } \sum_{n=1}^{N} \alpha_n y_n = 0, \quad 0 \le \alpha_n \le C \text{ for } n=1,2,...,N $$
+• Quadratic optimization: sequential minimal optimization (SMO)[1]
+• The data points associated with the optimum Lagrange multipliers are called support vectors
+[1] J.C. Platt, “Fast training of support vector machines using sequential minimal optimization,” in Advances in kernel methods – Support vector learning , pp . 185-208, 1998.
+• Optimum Lagrange multipliers ($\hat{\alpha}_n$) will take non-zero values
+
+Karush-Kuhn-Tucker(KKT) Condition
+• KKT condition: The solution for which optimality condition must satisfy
+• KKT condition related to the constraints associated with each training example[2]:
+$$ \hat{\alpha}_n [y_n (\hat{w}^T x_n + \hat{w}_0) - 1 + \hat{\xi}_n] = 0 \quad \text{for } n = 1, 2,..., N $$
+$$ \hat{\gamma}_n \hat{\xi}_n = 0 \quad \text{for } n = 1, 2,..., N $$
+$\hat{\alpha}_n$ and $\hat{\gamma}_n$ are optimal Lagrange coefficients
+[2] Satish Kumar, Neural Networks- A Class Room Approach, Second Edition, Tata McGraw-Hill, 2013.
+
+17-02-2026
+16
+Maximum Margin Hyperplane for Linearly Nonseparable Patterns
+
+      w
+      ^
+      |   Margin = 1 / ||w||
+      |
+------+------------------ $w^T x + w_0 = 0$
+      |   Support vectors
+      |   $\xi < 1$
+      |   $\xi > 1$
+      |   $\xi = 0$
+      |   $\xi = 0$
+Soft Margin
+
+SVM for Linearly Nonseparable Patterns
+• For optimal Lagrange multipliers, optimal weight vector $w$ is given by
+$$ \hat{w} = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n x_n $$
+• where $N_s$ is the number of support vectors
+• The optimal hyperplane is defined in terms of support vectors
+• Test Phase: For any test example $x$, the discriminant function of optimal hyperplane is given by
+$$ g(x) = \hat{w}^T x + \hat{w}_0 = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n x_n^T x + \hat{w}_0 $$
+• If $g(x) \ge 0$ then $x$ is assigned to $C_1$
+• If $g(x)< 0$ then $x$ is assigned to $C_2$
+
+Summary
+• Case 2: Training data of two classes are linearly nonseparable
+• Objective here is to maximize the margin, at the same time, minimize the error
+• Error is either due to margin violation or misclassification
+• Optimal separating hyperplane: maximum margin hyperplane that minimizes the error
+• Margin: Distance of a nearest point to the separating hyperplane in this case is soft margin
+• Margin in this case is soft margin
+
+17-02-2026
+17
+Discriminative Learning Methods for Classification
+• Learn the surface that better separates the region of classes, directly from the training data
+• Learns a function that maps input data to output
+
+Overlapping classes      Linearly separable classes      Nonlinearly separable classes
+   x2                       x2                            x2
+   |                        |                             |
+   |   o x                  |   o o o                     |   o x o
+   |  o x o                 |  x x x                      |  x o x o
+   |   x o                  |                             |   o x o
+   |                        |                             |
+   ---- x1                  ---- x1                       ---- x1
+
+Example: 1. Perceptron 2. Support Vector Machine (SVM)
+Example: 1. Support Vector Machine(SVM) with kernel method 2. Neural Networks
+
+Support Vector Machine(SVM) for Classification:
+CASE 3: Learning Nonlinear Discriminant Function and Kernel Methods
+
+17-02-2026
+18
+Key Aspects of Kernel Methods
+• Kernel methods involve
+• Nonlinear transformation of data to a higher dimensional feature space induced by a Mercer kernel
+• Detection of optimal linear solutions in the kernel feature space
+• Transformation to a higher dimensional space is expected to be helpful in conversion of nonlinear relations into linear relations(Cover’s theorem)[3]
+• Nonlinearly separable patterns to linearly separable patterns
+• Pattern analysis methods are implemented in such a way that the kernel feature space representation is not explicitly required.
+• They involve computation of pair-wise inner-products only
+• The pair-wise inner-products are computed efficiently directly from the original representation of data using a kernel function (Kernel trick)
+[3] T. M. Cover,"Geometrical and Statistical properties of systems of linear inequalities with applications in pattern recognition“, in IEEE Transactions on Electronic Computers. Ed. 14, vol 3, pp: 326–334, 1965
+
+Illustration of Transformation to a Higher Dimensional Space
+$x = [x_1, x_2]^T$
+
+Original Space ($x_1, x_2$)      Feature Space ($\Phi(x)$)
+                                 $\Phi(x) = [x_1^2, \sqrt{2}x_1 x_2, x_2^2]^T$
+
+17-02-2026
+19
+Maximum Margin Hyperplane in Transformed Feature Space
+
+      w
+      ^
+      |   Margin = 1 / ||w||
+      |
+------+------------------ $w^T \Phi(x) + w_0 = 0$
+      |   $\xi < 1$
+      |   $\xi > 1$
+      |   $\xi = 0$
+      |   $\xi = 0$
+Soft Margin
+
+Learning in SVM for Nonlinearly Separable Patterns
+• Learning problem(Lagrangian primal problem):
+• Given the training examples $\{(x_n , y_n )\}$, $n =1,2,..., N$, find the values of $w$ and $w_0$ that
+
+$$ \text{minimize } J(w, w_0, \xi) = \frac{1}{2} \|w\|^2 + C \sum_{n=1}^{N} \xi_n $$
+
+subjected to the constraints
+$$ y_n (w^T \Phi(x_n) + w_0) \ge 1 - \xi_n, \quad n = 1,..., N $$
+$$ \xi_n \ge 0, \quad n = 1,..., N $$
+
+• where $C$ determines the tradeoff between the margin and the error on training data
+• $C$ is a user-defined parameter(hyperparameter of SVM) that is tuned experimentally
+• The Lagrangian function is:
+$$ J(w, w_0, \xi, \alpha, \gamma) = \frac{1}{2} \|w\|^2 - \sum_{n=1}^{N} \alpha_n [y_n (w^T \Phi(x_n) + w_0) - 1 + \xi_n] - \sum_{n=1}^{N} \gamma_n \xi_n \quad \text{---(1)} $$
+• where $\alpha_n$ and $\gamma_n$ are the Lagrange coefficients
+
+17-02-2026
+20
+Learning in SVM for Nonlinearly Separable Patterns
+• Conditions for optimality:
+$$ \frac{\partial J}{\partial w} = 0, \quad \frac{\partial J}{\partial w_0} = 0, \quad \frac{\partial J}{\partial \xi_n} = 0 $$
+• Application of optimality conditions gives:
+$$ w = \sum_{n=1}^{N} \alpha_n y_n \Phi(x_n) \quad \text{---(2)} $$
+$$ \sum_{n=1}^{N} \alpha_n y_n = 0 \quad \text{---(3)} $$
+$$ C - \alpha_n - \gamma_n = 0 \implies 0 \le \alpha_n \le C \quad \text{---(4)} $$
+Substituting (2), (3) and (4) in (1) and solve
+
+17-02-2026
+21
+Learning in SVM for Linearly Nonseparable Patterns
+• Lagrangian dual problem:
+• Find the Lagrange multipliers $\{\alpha_n \}$ that maximizes the objective function $J(\alpha)$
+$$ \text{maximize } J(\alpha) = \sum_{n=1}^{N} \alpha_n - \frac{1}{2} \sum_{n=1}^{N} \sum_{m=1}^{N} \alpha_n \alpha_m y_n y_m \Phi(x_n)^T \Phi(x_m) $$
+$$ \text{subject to the constraints } \sum_{n=1}^{N} \alpha_n y_n = 0, \quad 0 \le \alpha_n \le C \text{ for } n=1,2,...,N $$
+• Quadratic optimization: sequential minimal optimization (SMO)[1]
+• The data points associated with the optimum Lagrange multipliers are called support vectors
+• For optimum Lagrange multipliers, optimum weight vector $w$ is given by
+$$ \hat{w} = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n \Phi(x_n) $$
+$N_s$ is the number of support vectors
+[1] J.C. Platt, “Fast training of support vector machines using sequential minimal optimization,” in Advances in kernel methods – Support vector learning , pp . 185-208, 1998.
+
+17-02-2026
+22
+Learning in SVM for Linearly Nonseparable Patterns
+• SVM is implemented in such a way that the kernel feature space representation, $\Phi(x)$, for any $x$ is not explicitly required
+• They involve computation of pair-wise inner-products only.
+• The pair-wise inner-products are computed efficiently directly from the original representation of data using a kernel function (Kernel trick)
+• $K(x_m , x_n) = \Phi(x_m)^T \Phi(x_n)$ is called as inner-product kernel
+• Lagrangian dual problem:
+• Find the Lagrange multipliers $\{\alpha_n\}$ that maximizes the objective function $J(\alpha)$
+$$ \text{maximize } J(\alpha) = \sum_{n=1}^{N} \alpha_n - \frac{1}{2} \sum_{n=1}^{N} \sum_{m=1}^{N} \alpha_n \alpha_m y_n y_m K(x_m, x_n) $$
+$$ \text{subject to the constraints } \sum_{n=1}^{N} \alpha_n y_n = 0, \quad 0 \le \alpha_n \le C \text{ for } n=1,2,...,N $$
+
+17-02-2026
+23
+Learning in SVM for Linearly Nonseparable Patterns
+• SVM is implemented in such a way that the kernel feature space representation, $\Phi(x)$, for any $x$ is not explicitly required
+• They involve computation of pair-wise inner-products only.
+• The pair-wise inner-products are computed efficiently directly from the original representation of data using a kernel function (Kernel trick)
+• $K(x_m , x_n) = \Phi(x_m)^T \Phi(x_n)$ is called as inner-product kernel
+• For any test example $x$, the discriminant function of optimum hyperplane is given by
+$$ g(x) = \hat{w}^T \Phi(x) + \hat{w}_0 $$
+• We know that optimum weight vector $w$ is given by:
+$$ \hat{w} = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n \Phi(x_n) $$
+• Discriminant function of optimal decision surface:
+$$ g(x) = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n \Phi(x_n)^T \Phi(x) + \hat{w}_0 = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n K(x, x_n) + \hat{w}_0 $$
+
+SVM for Linearly Nonseparable Patterns: Test Phase
+• For any test example $x$, the discriminant function of optimal hyperplane is given by
+$$ g(x) = \sum_{n=1}^{N_s} \hat{\alpha}_n y_n K(x, x_n) + \hat{w}_0 $$
+• If $g(x) \ge 0$ then $x$ is assigned to $C_1$
+• If $g(x)< 0$ then $x$ is assigned to $C_2$
+• Architecture of an SVM
+
+      Input example x
+            |
+      +-----+-----+ ... +-----+
+      |           |         |
+    K(x, x1)   K(x, x2)   K(x, xNs)
+      |           |         |
+    a1*y1       a2*y2     aNs*yNs
+      \           |         /
+       \          |        /
+        \         |       /
+         \        |      /
+          \       |     /
+           \      |    /
+            \     |   /
+             \    |  /
+              \   | /
+               \  |/
+                Sigma
+                  |
+                + w0
+                  |
+               Output g(x)
+
+If $g (x) \ge 0$ then $x$ is assigned to class1($C_1$)
+If $g (x)< 0$ then $x$ is assigned to class2($C_2$)
+
+17-02-2026
+24
+Kernel Functions and SVM
+Kernel Functions
+• Kernel function: $K(x_m , x_n )= \Phi(x_m )^T \Phi(x_n )$
+• Kernel functions must satisfy Mercer’s theorem
+• Kernel gram matrix includes the values of kernel function for all pairs of examples in the training set
+• The kernel gram matrix must be symmetric and positive semi-definite, i.e., the eigenvalues should be non-negative,
+• for convergence of the iterative method used for solving the constrained optimization problem
+
+$$
+K = \begin{bmatrix}
+K(x_1, x_1) & K(x_1, x_2) & \dots & K(x_1, x_N) \\
+K(x_2, x_1) & K(x_2, x_2) & \dots & K(x_2, x_N) \\
+\vdots & \vdots & \ddots & \vdots \\
+K(x_N, x_1) & K(x_N, x_2) & \dots & K(x_N, x_N)
+\end{bmatrix}
+$$
+
+17-02-2026
+25
+Kernel Functions
+• The commonly used kernel functions are:
+• Linear kernel: $K(x_m , x_n ) = x_m^T x_n$
+• Polynomial kernel: $K(x_m , x_n ) = (x_m^T x_n + 1)^p$
+• Gaussian kernel: $K(x_m , x_n ) = \exp \left( - \frac{\|x_m - x_n\|^2}{2\sigma^2} \right)$
+• Where width($\sigma$) in Gaussian kernel, and $a, b$ and degree of polynomial($p$) in polynomial kernel are the kernel parameters
+• These kernel parameters are the hyperparameters that are tuned experimentally
+• Gaussian kernel is also called as radial basis function(RBF) kernel
+
+Inner-product Kernels
+• Kernel function: $K(x_m , x_n )= \Phi(x_m )^T \Phi(x_n )$
+• Polynomial kernel: $K(x_m , x_n )=(x_m^T x_n + 1)^2$
+• For 2-dimensional patterns, $x_1 =[x_{11} , x_{12} ]^T$ and $x_2 =[x_{21} , x_{22} ]^T$
+• The dimension of the feature vector $\Phi(x)$ for the polynomial kernel of degree $p$ and the pattern dimension of $d$ is given by
+$$ \frac{(p+d)!}{p! d!} $$
+• For Gaussian kernel, the dimension of feature vectors is shown to be infinite
+• It include the polynomials of all possible degree
+
+$$ \Phi(x_1) = [1, \sqrt{2}x_{11}, \sqrt{2}x_{12}, x_{11}^2, \sqrt{2}x_{11}x_{12}, x_{12}^2]^T $$
+$$ \Phi(x_2) = [1, \sqrt{2}x_{21}, \sqrt{2}x_{22}, x_{21}^2, \sqrt{2}x_{21}x_{22}, x_{22}^2]^T $$
+$$ (x_1^T x_2 + 1)^2 = 1 + 2x_{11}x_{21} + 2x_{12}x_{22} + x_{11}^2 x_{21}^2 + 2x_{11}x_{21}x_{12}x_{22} + x_{12}^2 x_{22}^2 $$
+
+17-02-2026
+26
+Illustration of SVM with Gaussian Kernel
+
+History of SVM
+• The original SVM algorithm was invented by Vladimir N. Vapnik and Alexey Ya. Chervonenkis in 1964
+• In 1992, Bernhard Boser, Isabelle Guyon and Vladimir Vapnik suggested a way to create nonlinear classifiers by applying the kernel trick to maximum-margin hyperplanes.[3]
+• The"soft margin" incarnation, as is commonly used in software packages, was proposed by Corinna Cortes and Vladimir Vapnik in 1993 and published in 1995[4].
+[3] Bernhard E. Boser, Isabelle M. Guyon, and Vladimir N. Vapnik “A training algorithm for optimal margin classifiers,” in Proceedings of the fifth annual workshop on computational learning theory(COLT 92), pp. 144- 152, 1992.
+[4] C. Cortes, and Vladimir N. Vapnik, “Support-vector networks”, in Machine Learning , vol. 20, pp . 273–297, 1995
+
+17-02-2026
+27
+Multiclass Classification using SVMs
+Multiclass Classification using SVMs
+• Multi-class pattern classification for $C$ classes is solved using a combination of several binary classifiers and a decision strategy
+• Approaches to multi-class pattern classification using SVMs:
+• One-against-the-rest approach
+• One-against-one approach
+
+      Input pattern, x
+            |
+      +-----+-----+ ... +-----+
+      |           |         |
+     SVM1        SVM2      SVML
+      |           |         |
+     g1(x)       g2(x)     gL(x)
+      \           |         /
+       \          |        /
+        \         |       /
+         Decision Strategy
+                |
+             Class
+
+$L$ is the number of SVMs
+
+17-02-2026
+28
+One-against-the-rest Approach
+• An SVM is built for each class to form a boundary between the region of the class and the regions of the other classes
+• Let $C= 4$ be the total number of classes. Then, number of SVMs is $L= 4$
+• A test pattern $x$ is classified by using winner-takes-all strategy
+
+      Input pattern, x
+            |
+      +-----+-----+-----+-----+
+      |     |     |     |     |
+     SVM1  SVM2  SVM3  SVM4
+      |     |     |     |
+     g1(x) g2(x) g3(x) g4(x)
+      \     |     |     /
+       \    |     |    /
+        \   |     |   /
+         Decision logic
+                |
+      Class label for x = arg max gi(x), i=1,...,C
+
+Illustration: One-against-the-rest Approach
+Data: Class1 vs Rest | Class2 vs Rest | Class3 vs Rest | Class4 vs Rest -> Multi-class decision region
+
+17-02-2026
+29
+One-against-one Approach
+• An SVM is built for every pair of classes to form a boundary between their regions
+• Let $C= 4$ be the total number of classes
+• Number of pairwise SVMs is $L=C(C-1)/2= 6$
+
+      Input pattern x
+            |
+      +--+--+--+--+--+--+
+      |  |  |  |  |  |  |
+     SVM12 SVM13 SVM14 SVM23 SVM24 SVM34
+      |  |  |  |  |  |
+     C1/C2 C1/C3 C1/C4 C2/C3 C2/C4 C3/C4
+      \  |  |  |  |  /
+       \ |  |  |  /
+        \|  |  |/
+         Decision Strategy
+                |
+             Class
+
+• The maxwins strategy is used to determine the class of a test pattern $x$
+• In this strategy, a majority voting scheme is used
+• Directed acyclic graph(DAG) approach can also be used
+
+Illustration: One-against-one Approach
+Data: Class1 vs Class2 | Class1 vs Class3 | Class1 vs Class4 | Class2 vs Class3 | Class2 vs Class4 | Class3 vs Class4 -> Multi-class decision region
+
+17-02-2026
+30
+Tools For SVMs
+
+| Name | Reference | Default approach for multiclass classification |
+| :--- | :--- | :--- |
+| SVMTorch 1 | [5] | One-against-the-rest |
+| LibSVM 2 | [6] | One-against-one |
+| SVMlight 3 | [7] | One-against-the-rest |
+| LibLinear 4 | [8] | One-against-one |
+| Scikit-learn SVM 5 | [9] | One-against-the-rest |
+
+[5] http://bengio.abracadoudou.com/SVMTorch.html
+[6] http://www.csie.ntu.edu.tw/~cjlin/libsvm/
+[7] http://svmlight.joachims.org/
+[8] https://www.csie.ntu.edu.tw/~cjlin/liblinear/
+[9] http://scikit-learn.org/stable/modules/svm.html#svm
+
+Text Books
+1. Satish Kumar, Neural Networks- A Class Room Approach, Second Edition, Tata McGraw-Hill, 2013.
+2. S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+4. R. O. Duda, P. E. Hart and D. G. Stork, Pattern Classification, John Wiley, 2001.
+5. B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999.

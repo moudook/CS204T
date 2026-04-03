@@ -1,0 +1,599 @@
+06-03-2026
+1
+Supervised Machine Learning: Regression Methods
+Nonlinear Regression
+1
+2
+
+06-03-2026
+2
+Nonlinear Regression
+• Nonlinear approach to model the relationship between a scalar response, (y) (or dependent variable) and one or more predictor variables, (x or x) (or independent variables)
+• The output is going to be the nonlinear function of input (one or more independent variables)
+• Simple nonlinear regression (Polynomial curve fitting, Neural Network):
+• Single independent variable (x)
+• Single dependent variable (y)
+• Fitting a curve
+• Multiple nonlinear regression (Polynomial regression, Neural Network):
+• Two or more independent variable (x)
+• Single dependent variable (y)
+• Fitting a surface
+
+f(.) y x
+1
+
+f(.) y x
+d
+
+Polynomial Curve Fitting
+3
+4
+
+06-03-2026
+3
+Polynomial Curve Fitting
+
+f(.) y x
+1
+
+• Function governing the relationship between input and output given by a polynomial function of degree M:
+
+$$ y = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M = \sum_{j=0}^{M} w_j x_n^j $$
+
+• The coefficients $\mathbf{w}=[w_0 , w_1 ,..., w_M]^T$ are parameters of polynomial curve (regression coefficients)
+• Polynomial function $f(x_n ,\mathbf{w})$ is a nonlinear function of $x_n$ and
+• Function $f(x_n ,\mathbf{w})$ is a linear function of coefficients $\mathbf{w}$
+– Linear model for regression
+
+y = f( x,w)
+x
+y
+
+• Given:- Training data:
+• Here, $1, x_n, x_n^2, ..., x_n^M$ are the monomials of polynomial up to degree M
+
+$\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^{N} \quad x_n \in \mathbb{R}, y_n \in \mathbb{R}$
+
+Polynomial Curve Fitting: Training Phase
+• Given:- Training data: $\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^{N} \quad x_n \in \mathbb{R}, y_n \in \mathbb{R}$
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data ($y_n$ ) i.e. actual dependent variable and
+– the estimate of curve (predicted dependent variable ($\hat{y}_n$)) i.e. the function $f(x_n, \mathbf{w})$, in the training set for any given value of $\mathbf{w}$
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M $$
+
+$$ \forall n=1,2,...,N \quad (\hat{y}_n - y_n)^2 $$
+
+5
+6
+
+06-03-2026
+4
+Polynomial Curve Fitting: Training Phase
+• Given:- Training data:
+• Minimize the error such that the coefficients $\mathbf{w}$ represent the parameter of polynomial curve that best fit the training data
+
+$\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^{N} \quad x_n \in \mathbb{R}, y_n \in \mathbb{R}$
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 $$
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M $$
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data ($y_n$) i.e. actual dependent variable and
+– the estimate of curve (predicted dependent variable ($\hat{y}_n$)) i.e. the function $f(x_n, \mathbf{w})$, in the training set for any given value of $\mathbf{w}$
+
+Polynomial Curve Fitting: Training Phase
+• Given:- Training data:
+• The error function is a
+• quadratic function of the coefficients $\mathbf{w}$ and
+• The derivatives of error function with respect to the coefficients will be linear in the elements of $\mathbf{w}$
+• Hence the minimization of the error function has unique solution and found in closed form
+
+$\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^{N} \quad x_n \in \mathbb{R}, y_n \in \mathbb{R}$
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 $$
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M $$
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data ($y_n$ ) i.e. actual dependent variable and
+– the estimate of curve (predicted dependent variable ($\hat{y}_n$)) i.e. the function $f(x_n, \mathbf{w})$, in the training set for any given value of $\mathbf{w}$
+
+7
+8
+
+06-03-2026
+5
+Polynomial Curve Fitting: Training Phase
+• Let's consider:
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M = \sum_{j=0}^{M} w_j x_n^j $$
+
+M is degree of polynomial
+
+Let $x_n= 5$ and $M=3$
+$$ \phi(x_n) = [1, 5, 25, 125]^T $$
+
+$$ \phi(x_n) = [1, x_n, x_n^2, ..., x_n^M]^T $$
+
+Polynomial Curve Fitting: Training Phase
+• Let's consider:
+• Cost function for optimization:
+• Conditions for optimality:
+
+$$ \mathbf{w} = [w_0, w_1, ..., w_M]^T $$
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M = \sum_{j=0}^{M} w_j x_n^j $$
+
+M is degree of polynomial
+
+$$ \hat{y}_n = \mathbf{w}^T \phi(x_n) $$
+
+$$ \phi(x_n) = [1, x_n, x_n^2, ..., x_n^M]^T $$
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 = \frac{1}{2} \sum_{n=1}^{N} (y_n - f(x_n, \mathbf{w}))^2 $$
+
+$$ \frac{d E(\mathbf{w})}{d \mathbf{w}} = \mathbf{0} $$
+
+$$ \begin{bmatrix} \frac{\partial E(\mathbf{w})}{\partial w_0} \\ \frac{\partial E(\mathbf{w})}{\partial w_1} \\ \vdots \\ \frac{\partial E(\mathbf{w})}{\partial w_M} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix} $$
+
+• Application of optimality conditions gives optimal $\hat{\mathbf{w}}$ :
+
+$$ \sum_{n=1}^{N} \left( y_n - \sum_{j=0}^{M} w_j x_n^j \right) x_n^d = 0 \quad d=0,1,...,M $$
+
+9
+10
+
+06-03-2026
+6
+
+$$ \frac{d}{d \mathbf{w}} \frac{1}{2} \sum_{n=1}^{N} (y_n - \mathbf{w}^T \phi(x_n))^2 = \mathbf{0} $$
+
+Polynomial Curve Fitting: Training Phase
+• Let's consider:
+• Cost function for optimization:
+• Conditions for optimality:
+
+$$ \mathbf{w} = [w_0, w_1, ..., w_M]^T $$
+
+$$ \hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M = \sum_{j=0}^{M} w_j x_n^j $$
+
+M is degree of polynomial
+
+$$ \hat{y}_n = \mathbf{w}^T \phi(x_n) $$
+
+$$ \phi(x_n) = [1, x_n, x_n^2, ..., x_n^M]^T $$
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 = \frac{1}{2} \sum_{n=1}^{N} (y_n - f(x_n, \mathbf{w}))^2 $$
+
+$$ \frac{d E(\mathbf{w})}{d \mathbf{w}} = \mathbf{0} $$
+
+$$ \begin{bmatrix} \frac{\partial E(\mathbf{w})}{\partial w_0} \\ \frac{\partial E(\mathbf{w})}{\partial w_1} \\ \vdots \\ \frac{\partial E(\mathbf{w})}{\partial w_M} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix} $$
+
+• Application of optimality conditions gives optimal $\hat{\mathbf{w}}$ :
+
+$$ \frac{d}{d \mathbf{w}} \frac{1}{2} \sum_{n=1}^{N} (y_n - \mathbf{w}^T \phi(x_n))^2 = \mathbf{0} $$
+
+Polynomial Curve Fitting: Training Phase
+• Cost function for optimization:
+• Conditions for optimality:
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 = \frac{1}{2} \sum_{n=1}^{N} (y_n - f(x_n, \mathbf{w}))^2 $$
+
+$$ \frac{d E(\mathbf{w})}{d \mathbf{w}} = \mathbf{0} $$
+
+• Application of optimality conditions gives optimal $\hat{\mathbf{w}}$ :
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \Phi = \begin{bmatrix} \phi(x_1)^T \\ \phi(x_2)^T \\ \vdots \\ \phi(x_N)^T \end{bmatrix} = \begin{bmatrix} 1 & x_1 & x_1^2 & ... & x_1^M \\ 1 & x_2 & x_2^2 & ... & x_2^M \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & x_N & x_N^2 & ... & x_N^M \end{bmatrix} $$
+
+Φ in this context also called as Vandermonde matrix
+Φ is Design Matrix
+M : Degree of polynomial;
+N: Number of training samples
+• Assumption: M < N
+
+11
+12
+
+06-03-2026
+7
+• For any test example x, the predicted value is given by:
+
+$$ \hat{y} = f(x, \hat{\mathbf{w}}) = \hat{\mathbf{w}}^T \phi(x) = \sum_{j=0}^{M} \hat{w}_j x^j $$
+
+• The prediction accuracy is measured in terms of squared error:
+
+$$ E = (y - \hat{y})^2 $$
+
+• Let $N_t$ be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error (RMSE):
+
+$$ RMSE = \sqrt{\frac{1}{N_t} \sum_{n=1}^{N_t} (y_n - \hat{y}_n)^2} $$
+
+Polynomial Curve Fitting: Testing
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{\mathbf{w}} = \Phi^+ \mathbf{y} \quad \text{where } \Phi^+ = (\Phi^T \Phi)^{-1} \Phi^T \text{ is the pseudo inverse of matrix } \Phi $$
+
+• This is determined experimentally
+• Starting with M=1, test set is used to estimate the accuracy, in terms of error, of the regression model
+• Note: The polynomial degree M=1 is equivalent to simple linear regression (straight-line regression)
+• This process is repeated each time by incrementing M
+• The regression model with M that gives the minimum error on test set may be selected
+
+Polynomial Curve Fitting: Determining M, Degree of Polynomial
+13
+14
+
+06-03-2026
+8
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Training
+
+| Humidity (y) | Temp (x) |
+| :--- | :--- |
+| 82.19 | 25.47 |
+| 83.15 | 26.19 |
+| 85.34 | 25.17 |
+| 87.69 | 24.30 |
+| 87.65 | 24.07 |
+| 95.95 | 21.21 |
+| 96.17 | 23.49 |
+| 98.59 | 21.79 |
+| 88.33 | 25.09 |
+| 90.43 | 25.39 |
+| 94.54 | 23.89 |
+| 99.00 | 22.51 |
+| 98.00 | 22.90 |
+| 99.00 | 21.72 |
+| 98.97 | 23.18 |
+
+• Degree of polynomial M: 1
+
+Temperature
+Humidity
+
+Φ is 15 x 2 matrix
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{\mathbf{w}}^T = [ 175.27 \quad -3.49 ] $$
+
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Test
+
+| Humidity ( y ) | Temp (x) |
+| :--- | :--- |
+| 98.76 | 22.98 |
+
+• Degree of polynomial M: 1
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{\mathbf{w}}^T = [ 175.27 \quad -3.49 ] $$
+
+$$ \hat{y} = f(x, \hat{\mathbf{w}}) = \hat{\mathbf{w}}^T \phi(x) = \sum_{j=0}^{M} \hat{w}_j x^j $$
+
+$$ \sum_{j=0}^{1} \hat{w}_j x^j $$
+
+$$ \hat{y} = \hat{w}_0 + \hat{w}_1 x = 175.27 + (-3.49 * 22.98) = 95.05 $$
+
+• Actual humidity, y : 98.76
+• Predicted humidity, $\hat{y}$ : 95.05
+• Squared error, $E = (y - \hat{y})^2$ : 13.77
+
+Temperature
+Humidity
+
+15
+16
+
+06-03-2026
+9
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Training
+
+| Humidity (y) | Temp (x) |
+| :--- | :--- |
+| 82.19 | 25.47 |
+| 83.15 | 26.19 |
+| 85.34 | 25.17 |
+| 87.69 | 24.30 |
+| 87.65 | 24.07 |
+| 95.95 | 21.21 |
+| 96.17 | 23.49 |
+| 98.59 | 21.79 |
+| 88.33 | 25.09 |
+| 90.43 | 25.39 |
+| 94.54 | 23.89 |
+| 99.00 | 22.51 |
+| 98.00 | 22.90 |
+| 99.00 | 21.72 |
+| 98.97 | 23.18 |
+
+• Degree of polynomial M: 2
+
+Φ is 15 x 3 matrix
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{\mathbf{w}}^T = [ -197.89 \quad 28.17 \quad -0.67 ] $$
+
+Temperature
+Humidity
+
+Temperature
+Humidity
+
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Test
+
+| Humidity ( y ) | Temp (x) |
+| :--- | :--- |
+| 98.76 | 22.98 |
+
+• Degree of polynomial M: 2
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{y} = f(x, \hat{\mathbf{w}}) = \hat{\mathbf{w}}^T \phi(x) = \sum_{j=0}^{M} \hat{w}_j x^j $$
+
+$$ \sum_{j=0}^{2} \hat{w}_j x^j $$
+
+$$ \hat{y} = \hat{w}_0 + \hat{w}_1 x + \hat{w}_2 x^2 $$
+$$ = -197.89 + (28.17 * 22.98) + (-0.67 * (22.98)^2) = 96.21 $$
+
+• Actual humidity, y : 98.76
+• Predicted humidity, $\hat{y}$ : 96.21
+• Squared error, $E = (y - \hat{y})^2$ : 06.49
+
+$$ \hat{\mathbf{w}}^T = [ -197.89 \quad 28.17 \quad -0.67 ] $$
+
+98.76
+96.21
+
+17
+18
+
+06-03-2026
+10
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Training
+
+| Humidity (y) | Temp (x) |
+| :--- | :--- |
+| 82.19 | 25.47 |
+| 83.15 | 26.19 |
+| 85.34 | 25.17 |
+| 87.69 | 24.30 |
+| 87.65 | 24.07 |
+| 95.95 | 21.21 |
+| 96.17 | 23.49 |
+| 98.59 | 21.79 |
+| 88.33 | 25.09 |
+| 90.43 | 25.39 |
+| 94.54 | 23.89 |
+| 99.00 | 22.51 |
+| 98.00 | 22.90 |
+| 99.00 | 21.72 |
+| 98.97 | 23.18 |
+
+• Degree of polynomial M: 3
+
+Φ is 15 x 4 matrix
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{\mathbf{w}}^T = [ -7399.2 \quad 945.0 \quad -39.5 \quad 0.5 ] $$
+
+Temperature
+Humidity
+
+Temperature
+Humidity
+
+Illustration of Polynomial Curve Fitting: Humidity Prediction- Test
+
+| Humidity ( y ) | Temp (x) |
+| :--- | :--- |
+| 98.76 | 22.98 |
+
+• Degree of polynomial M: 3
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \hat{y} = f(x, \hat{\mathbf{w}}) = \hat{\mathbf{w}}^T \phi(x) = \sum_{j=0}^{M} \hat{w}_j x^j $$
+
+$$ \sum_{j=0}^{3} \hat{w}_j x^j $$
+
+$$ \hat{y} = \hat{w}_0 + \hat{w}_1 x + \hat{w}_2 x^2 + \hat{w}_3 x^3 $$
+$$ = -7399.2 + (945.0 * 22.98) + (-39.5 * (22.98)^2) + (0.5 * (22.98)^3) $$
+
+• Actual humidity, y : 98.76
+• Predicted humidity, $\hat{y}$ : 97.71
+• Squared error, $E = (y - \hat{y})^2$ : 01.11
+
+$$ \hat{\mathbf{w}}^T = [ -7399.2 \quad 945.0 \quad -39.5 \quad 0.5 ] $$
+
+98.76
+97.71
+
+19
+20
+
+06-03-2026
+11
+Complexity of the Model vs Overfitting
+21
+22
+
+06-03-2026
+12
+Illustration: Polynomial Curve Fitting
+
+x
+y
+M= 0
+
+x
+y
+M= 1
+
+x
+y
+M= 9
+
+x
+y
+M= 3
+
+x
+y
+
+• Condition: Less number of training examples (N=10)
+• Effect of increasing the degree of polynomial (M)
+• As degree of polynomial increases, the model become more complex
+– Complex model leads to over-fitting when there is no sufficient training samples
+
+M
+E
+R M S E
+
+Chapter 1, Section 1.1: C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+Over-fit: Error on training set is low, error on test set is high
+• Green Line: True function $f(x)= \sin(2\pi x)$
+• Blue dots: Data points $g(x)=f(x)+\epsilon$ $g(x)= \sin(2\pi x)+\epsilon$
+$\epsilon \sim \mathcal{N}(0, \sigma^2)$
+
+Illustration: Polynomial Curve Fitting
+
+M= 9
+x
+y
+
+• Condition: Less number of training examples (N =10)
+• Effect of increasing the degree of polynomial (M)
+
+M
+E
+R M S E
+
+Chapter 1, Section 1.1: C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+23
+24
+
+06-03-2026
+13
+Illustration: Polynomial Curve Fitting
+• Increasing the size of the data set reduces the over-fitting problem
+
+M= 9
+N= 10
+x
+y
+
+x
+y
+M= 9
+N= 15
+
+M= 9
+N= 100
+x
+y
+
+Chapter 1, Section 1.1: C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+25
+26
+
+06-03-2026
+14
+Regularization and Ridge Regression
+
+Polynomial Curve Fitting: Regularization
+• Regularization is one the approaches to address overfitting
+• Given:- Training data: $\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^{N} \quad x_n \in \mathbb{R}, y_n \in \mathbb{R}$
+• Predicted output: $\hat{y}_n = f(x_n, \mathbf{w}) = w_0 + w_1 x_n + w_2 x_n^2 + ... + w_M x_n^M$
+• New error function:
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 + \frac{\lambda}{2} \|\mathbf{w}\|^2 $$
+
+• $\|\mathbf{w}\|^2$ is called regularization term
+• L2-regularization (Quadratic regularization)
+• $\lambda$ is regularization coefficient, $0 < \lambda \le 1$
+• We need to come up with $\mathbf{w}$ for which error going to be minimum, as well as magnitude of $\mathbf{w}$ are also small
+• Linear model for regression that uses quadratic regularization term is called ridge regression
+
+27
+28
+
+06-03-2026
+15
+Polynomial Curve Fitting: Regularization
+• Cost function for optimization:
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - \hat{y}_n)^2 + \frac{\lambda}{2} \|\mathbf{w}\|^2 $$
+
+• Conditions for optimality:
+• $\lambda$ is regularization coefficient
+• Chosen experimentally
+
+$$ \frac{d E(\mathbf{w})}{d \mathbf{w}} = \mathbf{0} $$
+
+• Application of optimality conditions gives optimal $\hat{\mathbf{w}}$ :
+
+$$ \hat{\mathbf{w}} = (\Phi^T \Phi + \lambda I)^{-1} \Phi^T \mathbf{y} $$
+
+$$ \Phi = \begin{bmatrix} \phi(x_1)^T \\ \phi(x_2)^T \\ \vdots \\ \phi(x_N)^T \end{bmatrix} = \begin{bmatrix} 1 & x_1 & x_1^2 & ... & x_1^M \\ 1 & x_2 & x_2^2 & ... & x_2^M \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & x_N & x_N^2 & ... & x_N^M \end{bmatrix} $$
+
+Φ is Design Matrix
+
+$$ E(\mathbf{w}) = \frac{1}{2} \sum_{n=1}^{N} (y_n - f(x_n, \mathbf{w}))^2 + \frac{\lambda}{2} \|\mathbf{w}\|^2 $$
+
+Illustration: Polynomial Curve Fitting with Regularization
+
+x
+y
+M= 9
+N = 10
+λ= 1.5 x 10^-8
+
+M= 9
+N = 100
+λ= 1
+x
+y
+
+M= 9
+N = 10
+λ= 0
+x
+y
+
+λ= 0
+λ= 1.5 x 10^-8
+λ= 1
+
+Chapter 1, Section 1.1: C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+29
+30
+
+06-03-2026
+16
+Summary: Nonlinear Regression – Polynomial Curve Fitting
+• Regression analysis is used to model the relationship between one or more independent (predictor) variable and a dependent (response) variable
+• Response is some function of one or more input variables
+• Simple nonlinear regression: Response is nonlinear function of one input variables
+• Polynomial curve fitting: Response is nonlinear function approximated using polynomial function up to degree M of one input variables
+• When the degree of polynomial (M) is 1, then it is simple linear regression
+• Linear model for regression: Function that is approximated is a linear function of coefficients $\mathbf{w}$
+• Linear model for regression that uses quadratic regularization term is called ridge regression
+
+Text Books
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+31
+32

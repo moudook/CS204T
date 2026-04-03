@@ -1,0 +1,415 @@
+# Supervised Machine Learning: Pattern Classification
+
+## Classification
+
+Problem of identifying to which of a set of categories a new observation belongs
+
+Predicts categorical labels
+
+Example:
+
+Example:
+- Predicting a person as adult or child (2-class)
+- Identifying an e-mail as spam or not (2-class)
+- Predicting the presence or absence of disease (2-class)
+- Pima Indians Diabetes Database: predict whether a patient has diabetes or not based on diagnostic measurements
+- Categorising the disease according to symptoms (Multi-class)
+- Categorizing the Iris flowers (Multi-class)
+- Handwritten digit recognition (Multi-class)
+- Image recognition (Multi-class)
+
+---
+
+# Performance Evaluation for Classification
+
+# Confusion Matrix - 2-class
+
++---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |
++---------------------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   |                     |
+|     Class           | (Positive)| (Negative)|                     |
++---------------------+----------+----------+---------------------+
+| Class1 (Positive)   | True     | False    |                     |
+|                     | Positive | Positive |                     |
+|                     | (C11)    | (C12)    |                     |
++---------------------+----------+----------+---------------------+
+| Class2 (Negative)   | False    | True     |                     |
+|                     | Negative | Negative |                     |
+|                     | (C21)    | (C22)    |                     |
++---------------------+----------+----------+---------------------+
+
+True Positive: Number of test samples correctly predicted as positive class (Class1).
+True Negative: Number of test samples correctly predicted as negative class (Class2).
+False Positive: Number of test samples predicted as positive class (Class1) but actually belonging to negative class (Class2).
+False Negative: Number of test samples predicted as negative class (Class2) but actually belonging to positive class (Class1).
+
+---
+
+03-02-2026
+
+[Image placeholder]
+
+---
+
+03-02-2026
+
+[Image placeholder]
+
+---
+
+03-02-2026
+
+[Image placeholder]
+
+---
+
+03-02-2026
+
+# Binary (2-class) Classification: Precision, Recall and F-measure
+
++---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |
++---------------------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   |                     |
+|     Class           | (Positive)| (Negative)|                     |
++---------------------+----------+----------+---------------------+
+| Class1 (Positive)   | True     | False    |                     |
+|                     | Positive | Positive |                     |
+|                     | (TP)     | (FP)     |                     |
++---------------------+----------+----------+---------------------+
+| Class2 (Negative)   | False    | True     |                     |
+|                     | Negative | Negative |                     |
+|                     | (FN)     | (TN)     |                     |
++---------------------+----------+----------+---------------------+
+
+Recall:
+
+Total test samples belonging to positive class
+
+- Number of samples correctly classified as positive class, out of all the examples belonging to positive class
+- It is also called as sensitivity or true positive rate (TPR)
+
+\[\mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}\]
+
+Precision = Number of samples correctly classified as positive class / Total number of samples belonging to positive class
+
+Medical image analysis of microscopic image to detect the presence of cancer
+False Negative (Detecting cancerous image as not cancer) should be low
+Some False Positive (Detecting a non-cancerous images as cancer) is OK
+Recall should be high
+
+---
+
+# Binary (2-class) Classification: Precision, Recall and F-measure
+
++---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |
++---------------------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   |                     |
+|     Class           | (Positive)| (Negative)|                     |
++---------------------+----------+----------+---------------------+
+| Class1 (Positive)   | True     | False    |                     |
+|                     | Positive | Positive |                     |
+|                     | (TP)     | (FP)     |                     |
++---------------------+----------+----------+---------------------+
+| Class2 (Negative)   | False    | True     |                     |
+|                     | Negative | Negative |                     |
+|                     | (FN)     | (TN)     |                     |
++---------------------+----------+----------+---------------------+
+
+F-measure or F-score or F1-score:
+
+- Combines precision and recall
+- Recall and precision are evenly weighted.
+- Harmonic mean of precision and recall
+
+\[\mathrm{F-score} = \frac{2*\mathrm{Precision}*\mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}\]
+
+---
+
+03-02-2026
+
+# Confusion Matrix - Multiclass
+
+Illustration: Number of classes is 3. It can be extended to any number of classes
+
++---------------------+---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |                     |
++---------------------+----------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   | Class3   |                     |
+|     Class           |          |          |          |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class1              | C11      | C12      | C13      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class2              | C21      | C22      | C23      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class3              | C31      | C32      | C33      |                     |
++---------------------+----------+----------+----------+---------------------+
+
+C11: Number of test examples predicted as class1 and actually belonging to class1
+C12: Number of test examples predicted as class1, but actually belonging to class2
+C13: Number of test examples predicted as class1, but actually belonging to class3
+Similarly, C21, C22, C23, C31, C32 and C33 are interpreted
+
+# Confusion Matrix - Multiclass
+
+With reference to Class1:
+
++---------------------+---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |                     |
++---------------------+----------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   | Class3   |                     |
+|     Class           |          |          |          |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class1              | C11      | C12      | C13      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class2              | C21      | C22      | C23      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class3              | C31      | C32      | C33      |                     |
++---------------------+----------+----------+----------+---------------------+
+
+True Positive: Number of test samples correctly predicted as positive class (class1) (C11).
+True Negative: Number of test samples predicted as negative classes (class2 and class3) (C22+C23+C32+C33).
+False Positive: Number of test samples predicted as positive class (class1) but actually belonging to negative class (class2 and class3) (C12+C13)
+False Negative: Number of test samples predicted as negative class (class2 and class3) but actually belonging to positive class (class1) (C21+C31)
+
+---
+
+03-02-2026
+
+# Confusion Matrix - Multiclass
+
+With reference to Class2:
+
++---------------------+---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |                     |
++---------------------+----------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   | Class3   |                     |
+|     Class           |          |          |          |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class1              | C11      | C12      | C13      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class2              | C21      | C22      | C23      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class3              | C31      | C32      | C33      |                     |
++---------------------+----------+----------+----------+---------------------+
+
+True Positive: Number of test samples correctly predicted as positive class (class2) (C22).
+
+True Negative: Number of test samples predicted as negative class (class1 and class3) (C11+C13+C31+C33).
+
+False Positive: Number of test samples predicted as positive class (class2) but actually belonging to negative class (class1 and class3) (C21+C23)
+
+False Negative: Number of test samples predicted as negative class (class1 and class3) but actually belonging to positive class (class2) (C12+C32)
+
+# Confusion Matrix - Multiclass
+
+With reference to Class3:
+
++---------------------+---------------------+---------------------+---------------------+
+|                     |     Actual Class    |                     |                     |
++---------------------+----------+----------+----------+---------------------+
+|     Predicted       | Class1   | Class2   | Class3   |                     |
+|     Class           |          |          |          |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class1              | C11      | C12      | C13      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class2              | C21      | C22      | C23      |                     |
++---------------------+----------+----------+----------+---------------------+
+| Class3              | C31      | C32      | C33      |                     |
++---------------------+----------+----------+----------+---------------------+
+
+True Positive: Number of test samples correctly predicted as positive class (class3) (C33).
+
+True Negative: Number of test samples correctly predicted as negative class (class1 and class2) (C11+C12+C21+C22).
+
+False Positive: Number of test samples predicted as positive class (class3) but actually belonging to negative class (class1 and class2) (C31+C32)
+
+False Negative: Number of test samples predicted as negative class (class1 and class2) but actually belonging to positive class (class3) (C13+C23)
+
+---
+
+03-02-2026
+
+[Image placeholder]
+
+[Image placeholder]
+
++---------------------+----------+----------+----------+
+|                     | Actual Class        |          |
++---------------------+----------+----------+----------+
+| Predicted Class     | Class1   | Class2   | Class3   |
++---------------------+----------+----------+----------+
+| Class1              | C11      | C21      | C31      |
++---------------------+----------+----------+----------+
+| Class2              | C12      | C22      | C32      |
++---------------------+----------+----------+----------+
+| Class3              | C13      | C23      | C33      |
++---------------------+----------+----------+----------+
+
+---
+
+03-02-2026
+
+## Multiclass Classification: Precision
+
+Precision of a classifier is the mean precision
+
+Precision:
+
+Precision:
+- Number of samples correctly classified as positive class, out of all the examples classified as positive class
+- Suppose there are \(M\) number of classes
+- Precision for class1: Precision, \(\mathrm{Precision}_1 = \frac{\mathrm{TP\ for\ class1}}{\mathrm{TP\ for\ class1 + FP\ for\ class1}}\)
+- Precision for class2: Precision, \(\mathrm{Precision}_2 = \frac{\mathrm{TP\ for\ class2}}{\mathrm{TP\ for\ class2 + FP\ for\ class2}}\)
+- ...
+- Precision for classM: Precision, \(\mathrm{Precision}_M = \frac{\mathrm{TP\ for\ classM}}{\mathrm{TP\ for\ classM + FP\ for\ classM}}\)
+- Mean precision: Mean Precision = \(\mathrm{Precision}_m = \frac{1}{M}\sum_{m = 1}^{M}\mathrm{Precision}_m\)
+
+## Multiclass Classification: Precision
+
+Precision of a classifier is the mean precision
+
+Precision:
+
+Mean precision: (Macro Precision)
+
+\[\mathrm{Macro\ Precision} = \frac{1}{M}\sum_{m = 1}^{M}\mathrm{Precision}_m\]
+
+Macro precision calculates the precision for each class independently and takes the unweighted mean
+
+It treats all the classes equally regardless of frequency
+
+It is best when the performance on classes with large samples (majority classes) is as important as classes with less samples (minority classes)
+
+As it treats all the classes equally, it is sensitive to poor performance of classes with less samples
+
+---
+
+## Multiclass Classification: Precision
+
+- Precision of a classifier is the mean precision
+- Precision:
+- Mean precision: (Micro Precision)
+  \(\text{Micro Precision} = \frac{\sum_{m=1}^{M} \text{TP for class } m}{\sum_{m=1}^{M} \text{TP for class } m + \sum_{m=1}^{M} \text{FP for class } m}\)
+- Micro precision calculates the total true positives divided by total positive predictions
+- It aggregates total true positives and false positives globally
+- It gives more weight to classes with more samples
+- It is ideal for class imbalance, as it focuses on the total number of correct predictions across the entire dataset, effectively weighing by class size
+
+## Multiclass Classification: Recall
+
+Recall of a classifier is the mean recall
+
+Recall:
+
+Recall:
+- Number of samples correctly classified as positive class, out of all the examples belonging to positive class
+- Suppose there are \(M\) number of classes
+- Recall for class1: \(\text{Recall}_1 = \frac{\text{TP for class1}}{\text{TP for class1} + \text{FN for class1}}\)
+- Recall for class2: \(\text{Recall}_2 = \frac{\text{TP for class2}}{\text{TP for class2} + \text{FN for class2}}\)
+- ...
+- Recall for classM: \(\text{Recall}_M = \frac{\text{TP for classM}}{\text{TP for classM} + \text{FN for classM}}\)
+- Mean Recall: \(\text{Mean Recall} = \frac{1}{M} \sum_{m=1}^{M} \text{Recall}_m\)
+
+---
+
+2026
+
+# Multiclass Classification: Recall
+
+Recall of a classifier is the mean recall
+
+Recall:
+
+Mean Recall: (Macro Recall)
+
+\[\mathrm{Macro~Recall} = \frac{1}{M}\sum_{m = 1}^{M}\mathrm{Recall}_m\]
+
+Macro recall calculates the recall for each class independently and takes the unweighted mean
+
+It treats all the classes equally regardless of frequency
+
+It is best when the performance on classes with large samples (majority classes) is as important as classes with less samples (minority classes)
+
+As it treats all the classes equally, it is sensitive to poor performance of classes with less samples
+
+# Multiclass Classification: Recall
+
+Recall of a classifier is the mean recall
+
+Recall:
+
+Mean Recall: (Micro Recall)
+
+\[\mathrm{Micro~Recall} = \frac{\sum_{m = 1}^{M}\mathrm{TP~for~class~}m}{\sum_{m = 1}^{M}\mathrm{TP~for~class~}m + \sum_{m = 1}^{M}\mathrm{FN~for~class~}m}\]
+
+Micro recall calculates the total true positives divided by total number of samples
+
+It aggregates total true positives and false positives globally
+
+It gives more weight to classes with more samples
+
+It is ideal for class imbalance, as it focuses on the total number of correct predictions across the entire dataset, effectively weighing by class size
+
+---
+
+03-02-2026
+
+## Multiclass Classification: F-measure
+
+F-measure of a classifier is the mean F-measure
+
+F-measure:
+
+Harmonic mean of precision and recall
+Suppose there are \(M\) number of classes
+
+F-measure for class1: F-measure \(= \frac{2*\mathrm{Precision}_1*\mathrm{Recall}_1}{\mathrm{Precision}_1 + \mathrm{Recall}_1}\)
+F-measure for class2: F-measure \(= \frac{2*\mathrm{Precision}_2*\mathrm{Recall}_2}{\mathrm{Precision}_2 + \mathrm{Recall}_2}\)
+...
+F-measure for classM: F-measure \(= \frac{2*\mathrm{Precision}_M*\mathrm{Recall}_M}{\mathrm{Precision}_M + \mathrm{Recall}_M}\)
+Mean F-measure: Mean F-measure \(= \frac{1}{M}\sum_{m = 1}^{M}\mathrm{F~measure}\)
+
+## Multiclass Classification: F-measure
+
+F-measure of a classifier is the mean F-measure
+
+F-measure:
+
+Mean F-measure: (Macro F-measure)
+
+\[\mathrm{Mean~F-measure} = \frac{1}{M}\sum_{m = 1}^{M}\mathrm{F-measure}_{m}\]
+
+Macro F-measure calculates the F-measure for each class independently and takes the unweighted mean
+
+---
+
+03-02-2026
+
+## Multiclass Classification: F-measure
+
+- F-measure of a classifier is the mean F-measure
+- F-measure:
+- Mean F-measure: (Micro F-measure)
+  \(\text{Micro F-measure} = \frac{2*\text{Micro Precision} * \text{Micro Recall}}{\text{Micro Precision} + \text{Micro Recall}}\)
+- Micro F-measure aggregates the global TP, global FP and global FN to compute the score
+
+## Multiclass Classification: F-measure
+
+- F-measure of a classifier is the mean F-measure
+- F-measure:
+- Mean F-measure: (Weighted F-measure)
+  \(\text{Weighted F-measure} = \sum_{m = 1}^{M} \left(\frac{N_m}{N}\right) \text{F-measure}_m\)
+- where, \(N_m\) is number of samples for \(m^{\text{th}}\) class and \(N\) is the total number of samples \(N = \sum_{m = 1}^{M} N_m\)
+
+- Weighted F-measure calculates the F-measure for each class independently and averages them based on the frequency
+
+---
+
+## References
+
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.

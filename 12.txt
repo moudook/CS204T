@@ -1,0 +1,227 @@
+## K-Nearest Neighbors (K-NN) Method
+
+Given:- Training data with \(N\) samples: \(\mathcal{D} = \{\mathbf{x}_n, y_n\}_{n = 1}^N\) \(\mathbf{x}_n\in \mathbb{R}^d\) and \(y_{n}\in \{1,2,\dots,M\}\) d dimension of input example \(\mathbf{x}_n = [x_{n1},x_{n2},\dots,x_{nd}]^{\mathrm{T}}\) M: Number of classes
+
+Consider the class labels of the K training examples nearest to the validation/test example
+
+[Diagram: image[[112, 725, 354, 873]]]
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1,\mathbf{x}_2,\ldots ,\mathbf{x}_n,\ldots ,\mathbf{x}_N\) Step 2: Sort the examples in the training set in the ascending order of the distance to \(\mathbf{x}\) Step 3: Choose the first K examples in the sorted list - K is the number of neighbors for validation/test example Step 4: Validation/test example is assigned the most common class among its K neighbors
+
+===== Page 2 =====
+
+04-02-2026
+
+## Reference Templates Method
+
+Each class is represented by its reference templates
+
+Sample mean of data points of each class as reference template ie, each class is represented using its sample mean
+
+Let the data of class \(i\) be \(\mathcal{D}_i = \{\mathbf{x}_n\}_{n = 1}^N,\mathbf{x}_n\in \mathbb{R}^d\) \(\mathbf{x}_n = [x_{n1},x_{n2},\dots,x_{nd}]^\top\)
+
+\(N_{i}\) Number of examples (data points) in class \(i\)
+
+Mean of data points of a class \(i\) \(\mu_{i}\) is given as:
+
+\[\mu_{i} = \frac{1}{N_{i}}\sum_{n = 1}^{N_{i}}\mathbf{x}_{n}\]
+
+## Reference Templates Method
+
+Each class is represented by its reference templates Sample mean of data points of each class as reference template ie, each class is represented using its sample mean
+
+For a test example, \(\mathbf{x}\) compute a Euclidean distance to all the reference template corresponding to each class, \(ED(\mathbf{x},\mu_{i})\)
+
+\[ED(\mathbf{x},\mu_{i}) = \left\| \mathbf{x} - \mu_{i}\right\| = \sqrt{(\mathbf{x} - \mu_{i})^{\mathrm{T}}(\mathbf{x} - \mu_{i})} = \sqrt{\sum_{j = 1}^{d}(x_{j} - \mu_{ij})^{2}}\]
+
+The class of the nearest reference template (sample mean) is assigned to the test pattern
+
+Class label for \(\mathbf{x} =\) argmin \(ED(\mathbf{x},\mu_{i})\) \(i = 1,2,\ldots ,M\)
+
+\(M =\) Number of classes
+
+Learning: Estimating first order statistics (sample mean) from the data of each class
+
+===== Page 3 =====
+
+04-02-2026
+
+[Diagram: image[[112, 108, 890, 452]]]
+
+===== Page 4 =====
+
+04-02-2026
+
+# Illustration: Reference Templates Method: Adult(1)-Child(0) Classification
+
+Testing Phase - Classification:
+
+| Height | Weight | Class |
+|--------|--------|-------|
+| 103.60 | 30.66  | 0     |
+| 166.60 | 67.12  | 1     |
+
+Compute Euclidian distance of test sample, \(\mathbf{x}\) with mean vector of class 0 (Child), \(\mu_{0}:ED(\mathbf{x},\mu_{0}) = 50.50\)
+
+Compute Euclidian distance of test sample, \(\mathbf{x}\) with mean vector of class 1 (Adult), \(\mu_{1}:ED(\mathbf{x},\mu_{1}) = 23.00\)
+
+Class label of \(\mathbf{x} =\) Adult
+
+[Diagram: image[[558, 276, 883, 447]]]
+
+## Modified Reference Templates Method
+
+Each class is represented by its reference templates Sample mean and sample variance (sample covariance) of data points of each class as reference template i.e., each class is represented using its sample mean and covariance matrix
+
+Let the data of class \(i\) be \(\mathcal{D}_i = \{\mathbf{x}_n\}_{n = 1}^N,\mathbf{x}_n\in \mathbb{R}^d\)
+
+\[\mathbf{x}_n = [x_{n1},x_{n2},\dots ,x_{nd}]^\top\]
+
+\(N_{i}\) Number of examples (data points) in class \(i\)
+
+Sample mean of data points of a class \(i\) \(\mu_{i}\) is given as:
+
+\[\mu_{i} = \frac{1}{N_{i}}\sum_{n = 1}^{N_{i}}\mathbf{x}_{n}\]
+
+Sample covariance matrix of data points of a class \(i\) \(\Sigma_{i}\) is given as: \(\Sigma_{i} = \frac{1}{N_{i} - 1}\sum_{n = 1}^{N_{i}}(\mathbf{x}_{n} - \mu_{i})(\mathbf{x}_{n} - \mu_{i})^{\top}\)
+
+\[\Sigma_{i} = \left[ \begin{array}{llll}\sigma_{1}^{2} & \sigma_{12} & \dots & \sigma_{1d}\\ \sigma_{21} & \sigma_{2}^{2} & \dots & \sigma_{2d}\\ \dots & \dots & \dots & \dots \\ \sigma_{d1} & \sigma_{d2} & \dots & \sigma_{d}^{2} \end{array} \right]\quad \sigma_{j}^{2}\mathrm{~is~sample~variance;}\quad \sigma_{j}^{2} = \frac{1}{N_{i} - 1}\sum_{n = 1}^{N_{i}}\left(x_{nj} - \mu_{j}\right)^{2}\]
+
+===== Page 5 =====
+
+4
+
+## Modified Reference Templates Method
+
+Each class is represented by its reference templates
+
+Sample mean and sample variance (sample covariance) of data points of each class as reference template i.e., each class is represented using its sample mean and covariance matrix
+
+For a test example, compute a Mahalanobis distance to all the reference template corresponding to each class, \(MD(x,\mu_i,\Sigma_i)\)
+
+\[MD(x,\mu_i,\Sigma_i) = \frac{\|x - \mu_i\|}{\Sigma_i} = \sqrt{(x - \mu_i)^T\Sigma_i^{-1}(x - \mu_i)}\]
+
+\(\mu_i\) & \(\Sigma_i\) : Sample mean vector and Sample covariance matrix of class \(i\)
+
+The Mahalanobis distance is a measure of the distance between a point and a distribution
+
+[Diagram: image[[625, 291, 879, 444]]]
+
+[Diagram: image[[131, 337, 229, 447]]]
+
+## Modified Reference Templates Method
+
+Each class is represented by its reference templates
+
+Sample mean and sample variance (sample covariance) of data points of each class as reference template i.e., each class is represented using its sample mean and covariance matrix
+
+For a test example, compute a Mahalanobis distance to all the reference template corresponding to each class, \(MD(x,\mu_i,\Sigma_i)\)
+
+\[MD(x,\mu_i,\Sigma_i) = \frac{\|x - \mu_i\|}{\Sigma_i} = \sqrt{(x - \mu_i)^T\Sigma_i^{-1}(x - \mu_i)}\]
+
+\(\mu_i\) & \(\Sigma_i\) : Sample mean vector and Sample covariance matrix of class \(i\)
+
+The class of the nearest reference templates (sample mean and sample covariance matrix) is assigned to the test pattern
+
+Class label for \(\mathbf{x} =\) argmin \(MD(x,\mu_i,\Sigma_i)\) \(i = 1,2,\ldots ,M\)
+
+===== Page 6 =====
+
+1
+
+## Modified Reference Templates Method
+
+Each class is represented by its reference templates
+
+Sample mean and sample variance (sample covariance) of data points of each class as reference template i.e., each class is represented using its sample mean and covariance matrix
+
+For a test example, compute a Mahalanobis distance to all the reference template corresponding to each class, \(MD(x,\mu_i,\Sigma_i)\)
+
+\[MD(x,\mu_i,\Sigma_i) = \frac{\|x - \mu_i\|}{\Sigma_i} = \sqrt{(x - \mu_i)^T\Sigma_i^{-1}(x - \mu_i)}\]
+
+\(\mu_i\) & \(\Sigma_i\) : Sample mean vector and Sample covariance matrix of class \(i\)
+
+The class of the nearest reference templates (sample mean and sample covariance matrix) is assigned to the test pattern
+
+Learning: Estimating
+
+first order statistics (sample mean) and
+
+second order statistics (sample variance and sample covariance) from the data of each class
+
+[Diagram: image[[613, 289, 888, 446]]]
+
+## Illustration: Reference Templates Method: Adult(1)-Child(0) Classification
+
+| Height | Weight | Class |
+|--------|--------|-------|
+| 90     | 21.50  | 0     |
+| 95     | 23.67  | 0     |
+| 100    | 32.45  | 0     |
+| 116    | 38.21  | 0     |
+| 98     | 28.43  | 0     |
+| 108    | 36.32  | 0     |
+| 104    | 27.38  | 0     |
+| 112    | 39.28  | 0     |
+| 121    | 35.80  | 0     |
+| 92     | 23.56  | 0     |
+| 152    | 46.81  | 1     |
+| 178    | 78.91  | 1     |
+| 163    | 67.45  | 1     |
+| 173    | 82.91  | 1     |
+| 154    | 52.61  | 1     |
+| 168    | 66.21  | 1     |
+| 183    | 90.11  | 1     |
+| 172    | 82.11  | 1     |
+| 156    | 45.31  | 1     |
+| 161    | 59.10  | 1     |
+
+Training Phase:
+
+Compute sample mean vector from training data of class 0 (Child)
+
+\[\mu_0 = [103.60 \quad 30.66]\]
+
+Compute sample covariance matrix from training data of class 0 (Child)
+
+\[\Sigma_0 = \left[ \begin{array}{cc}109.38 & 61.35 \\ 61.35 & 43.54 \end{array} \right]\]
+
+===== Page 7 =====
+
+Illustration: Reference Templates Method: Adult(1)-Child(0) Classification
+
+[Diagram: image[[127, 179, 277, 451]]]
+
+Training Phase:
+
+Compute sample mean vector from training data of class 0 (Child)
+
+\[\mu_{0} = [103.60 \quad 30.66]\]
+
+Compute sample covariance matrix from training data of class 0 (Child)
+
+[Equation: image[[360, 268, 519, 305]]]
+
+Compute sample mean vector from training data of class 1 (Adult)
+
+\[\mu_{1} = [166.00 \quad 67.12]\]
+
+Compute sample covariance matrix from training data of class 1 (Adult)
+
+[Equation: image[[360, 391, 531, 430]]]
+
+===== Page 8 =====
+
+4
+
+## Classification using Statistical Models (Reference Templates Method)
+
+For a test example, a distance measure is computed with the reference template (statistics) of each class The class of the reference template with least distance is assigned to the test pattern When mean vector and covariance matrix is used as reference template for each class, Mahalanobis distance is used When Mahalanobis distance is used, it gives the notion that distance measure is computed between a test example and the distribution (density) of a class Distribution (density) of class: All the training examples are drawn from that distribution Density here is normal (Gaussian) density In other way, we are interested to estimate probability of class, \(P(C_i | \mathbf{x})\) Given the test example \(\mathbf{x}\) , what is the probability that it belongs to \(i^{\text{th}}\) class \((C_i)\) Solution: Bayes classifier Data of each class is represented using a probability distribution
+
+## Text Books
+
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.

@@ -1,0 +1,623 @@
+03-03-2026
+1
+Supervised Machine Learning: Regression Methods
+1
+
+2
+03-03-2026
+2
+Numeric Prediction(Regression)
+Numeric Prediction(Regression)
+• Numeric prediction: Task of predicting continuous values for given input
+• Example:
+– Predicting salary given its year of experience – Predicting amount of rain fall given the temperature and humidity in the atmosphere
+
+x₁ (humidity)
+x₂ (temperature)
+y (rainfall)
+
+y = f(x)
+x=[x₁, x₂]ᵀ
+
+[Graph Description: Scatter plot with axes labeled. X-axis has two dimensions: Humidity (60, 70, 80, 90, 100) and Temperature (20, 22, 24, 26, 28). Y-axis is Rainfall (50, 70, 90, 110). Points are scattered showing a relationship.]
+– Fitting a line/curve – Fitting a surface
+
+y = f(x)
+
+[Graph Description: Scatter plot with X-axis as Years of experience (x) and Y-axis as Salary (y). A straight line is fitted through the data points.]
+
+Years of experience(x)
+Salary(y)
+
+3
+
+4
+03-03-2026
+3
+Numeric Prediction(Regression)
+• Regression analysis is used to model the relationship between one or more independent(input) variable and a dependent(output) variable
+• Dependent variable is always continuous valued or ordered valued
+• Example: Predicting amount of rain fall given the temperature and humidity in the atmosphere
+• Dependent variable: amount of rain fall
+• Independent variable(s): temperature, humidity
+• The values of independent variables are known
+• The dependent variable is what we want to predict
+• Regression analysis can be viewed as mapping function:
+• Single independent variable(x)
+• Single dependent variable(y)
+• Multiple independent variable(x)
+• Single dependent variable(y)
+
+f(.) : Rᵈ → R
+y = f(x)
+
+5
+
+6
+03-03-2026
+4
+Illustration of Training Set: Salary Prediction
+• Independent variable: Years of experience(x)
+• Dependent variable: Salary(y)
+
+| Salary(in Rs 1000) (y) | Years of experience (x) |
+| :--- | :--- |
+| 30 | 3 |
+| 57 | 8 |
+| 64 | 9 |
+| 72 | 13 |
+| 36 | 3 |
+| 43 | 6 |
+| 59 | 11 |
+| 90 | 21 |
+| 20 | 1 |
+| 83 | 16 |
+
+[Graph Description: Scatter plot showing Years of experience on X-axis and Salary on Y-axis with data points plotted.]
+
+Years of experience
+Salary
+
+Illustration of Training Set: Temperature Prediction
+• Independent variables: Humidity , Pressure
+• Dependent variable, y : Temperature(Temp)
+
+| Temp (y) | Pressure (x₂) | Humidity (x₁) |
+| :--- | :--- | :--- |
+| 25.47 | 1036.35 | 82.19 |
+| 26.19 | 1037.60 | 83.15 |
+| 25.17 | 1037.89 | 85.34 |
+| 24.30 | 1036.86 | 87.69 |
+| 24.07 | 1027.83 | 87.65 |
+| 21.21 | 1006.92 | 95.95 |
+| 23.49 | 1006.57 | 96.17 |
+| 21.79 | 1009.42 | 98.59 |
+| 25.09 | 991.65 | 88.33 |
+| 25.39 | 1009.66 | 90.43 |
+| 23.89 | 1009.27 | 94.54 |
+| 22.51 | 1009.80 | 99.00 |
+| 22.90 | 1009.90 | 98.00 |
+| 21.72 | 996.29 | 99.00 |
+| 23.18 | 800.00 | 98.97 |
+
+x=[x₁ x₂]ᵀ
+
+7
+
+8
+03-03-2026
+5
+Illustration of Training Set: Wine Quality Prediction[1]
+
+| Quality (y) | Alcohol (x₁₀) | Sulphates (x₉) | pH (x₈) | Density (x₇) | Total SO₂ (x₆) | Free SO₂ (x₅) | Chlorides (x₄) | Residual Sugar (x₃) | Citric acid (x₂) | Volatile Acidity (x₁) | Fixed Acidity (x₀) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 5.42 | 9.4 | 0.56 | 3.51 | 0.9978 | 34 | 11 | 0.076 | 1.9 | 0 | 0.7 | 7.4 |
+| 5.57 | 9.8 | 0.68 | 3.2 | 0.9968 | 67 | 25 | 0.098 | 2.6 | 0 | 0.88 | 7.8 |
+| 5.17 | 9.8 | 0.65 | 3.26 | 0.997 | 54 | 15 | 0.092 | 2.3 | 0.04 | 0.76 | 7.8 |
+| 6.65 | 9.8 | 0.58 | 3.16 | 0.998 | 60 | 17 | 0.075 | 1.9 | 0.56 | 0.28 | 11.2 |
+| 5.68 | 9.4 | 0.56 | 3.51 | 0.9978 | 34 | 11 | 0.076 | 1.9 | 0 | 0.7 | 7.4 |
+| 5.63 | 9.4 | 0.56 | 3.51 | 0.9978 | 40 | 13 | 0.075 | 1.8 | 0 | 0.66 | 7.4 |
+| 5.32 | 9.4 | 0.46 | 3.3 | 0.9964 | 59 | 15 | 0.069 | 1.6 | 0.06 | 0.6 | 7.9 |
+| 7.16 | 10 | 0.47 | 3.39 | 0.9946 | 21 | 15 | 0.065 | 1.2 | 0 | 0.65 | 7.3 |
+| 7.2 | 9.5 | 0.57 | 3.36 | 0.9968 | 18 | 9 | 0.073 | 2 | 0.02 | 0.58 | 7.8 |
+| 5.18 | 10.5 | 0.8 | 3.35 | 0.9978 | 102 | 17 | 0.071 | 6.1 | 0.36 | 0.5 | 7.5 |
+
+• Independent variables: x=[x₁ , x₂ , x₃ , x₄ , x₅ , x₆ , x₇ , x₈ , x₉ , x₁₀] ᵀ
+• Dependent variable, y: Quality
+
+[1] P. Cortez, A. Cerdeira, F. Almeida, T. Matos and J. Reis. “Modeling wine preferences by data mining from physicochemical properties,” In Decision Support Systems, Elsevier, vol. 47, issue 4, pp. 547-553, 2009..
+
+Linear Regression
+
+9
+
+10
+03-03-2026
+6
+Linear Regression
+• Linear approach to model the relationship between a scalar response,(y)(or dependent variable) and one or more predictor variables,(x or x)(or independent variables)
+• The output is going to be the linear function of input(one or more independent variables)
+• Simple linear regression(straight-line regression):
+• Single independent variable(x)
+• Single dependent variable(y)
+• Fitting a straight-line
+• Multiple linear regression:
+• Two or more independent variable(x)
+• Single dependent variable(y)
+• Fitting a hyperplane(linear surface)
+
+f(.) : R → R
+y = f(x)
+
+f(.) : Rᵈ → R
+y = f(x)
+
+Straight-Line(Simple Linear) Regression
+• Given:- Training data:
+• xₙ : n th input example(independent variable)
+• yₙ : Dependent variable(output) corresponding to n th
+• Example: Predicting the salary given the year of experience
+• Independent variable:
+– Years of experience
+• Dependent variable:
+– Salary
+
+D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+
+| Salary(in Rs 1000) (y) | Years of experience (x) |
+| :--- | :--- |
+| 30 | 3 |
+| 57 | 8 |
+| 64 | 9 |
+| 72 | 13 |
+| 36 | 3 |
+| 43 | 6 |
+| 59 | 11 |
+| 90 | 21 |
+| 20 | 1 |
+| 83 | 16 |
+
+11
+
+12
+03-03-2026
+7
+Straight-Line(Simple Linear) Regression
+• Given:- Training data:
+• xₙ: nth input example(independent variable)
+• yₙ: Dependent variable(output) corresponding to nth independent variable
+• Function governing the relationship between input and output:
+
+yₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+• The coefficients w₀ and w are parameters of straight-line (regression coefficients) - Unknown
+
+• Function f(xₙ,w,w₀) is a linear function of xₙ and it is a linear function of coefficients w and w₀
+– Linear model for regression
+• The values for the coefficients will be determined by fitting the linear function(straight-line) to the training data
+
+[Graph Description: Scatter plot with Years of experience on X-axis and Salary on Y-axis. A straight line is drawn through the points.]
+
+Years of experience, x
+Salary, y
+
+Straight-Line(Simple Linear) Regression: Training Phase
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data(yₙ ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f( xₙ , w , w₀ ), in the training set for any given value of w and w₀
+
+ŷₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+∀n=1,2,...,N (yₙ - ŷₙ)²
+
+[Graph Description: Scatter plot showing vertical distances (errors) between data points and the regression line.]
+
+Years of experience, x
+Salary y,
+
+13
+
+14
+03-03-2026
+8
+Straight-Line(Simple Linear) Regression: Training Phase
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+
+E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - ŷₙ)²
+
+ŷₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data(yₙ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f(xₙ ,w,w₀) , in the training set for any given value of w and w₀
+
+Straight-Line(Simple Linear) Regression: Training Phase
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+
+E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))²
+
+ŷₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data(yₙ ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f( xₙ , w , w₀ ), in the training set for any given value of w and w₀
+
+15
+
+16
+03-03-2026
+9
+Straight-Line(Simple Linear) Regression: Training Phase
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+• Minimize the error such that the coefficients w₀ and w represent the parameter of line that best fit the training data
+
+minimize_{w, w₀} E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))²
+
+ŷₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data(yₙ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f(xₙ ,w,w₀) , in the training set for any given value of w and w₀
+
+Straight-Line(Simple Linear) Regression: Training Phase
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ R¹, yₙ ∈ R¹
+• The derivatives of error function with respect to the coefficients will be linear in the elements of w and w₀
+• Hence the minimization of the error function has unique solution and found in closed form
+
+minimize_{w, w₀} E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))²
+
+ŷₙ = f(xₙ, w, w₀) = wxₙ + w₀
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data(yₙ ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f( xₙ , w , w₀ ), in the training set for any given value of w and w₀
+
+17
+
+18
+03-03-2026
+10
+| Straight-Line(Simple Linear) Regression: Training Phase | | |
+| :--- | :--- | :--- |
+| • Cost function for optimization: | E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))² | |
+| • Conditions for optimality: | ∂E(w, w₀)/∂w = 0 | ∂E(w, w₀)/∂w₀ = 0 |
+| | ∂/∂w [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 | ∂/∂w₀ [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 |
+| • Solving this give optimal as ŵ and ŵ₀ | | |
+
+| Straight-Line(Simple Linear) Regression: Training Phase | | |
+| :--- | :--- | :--- |
+| • Cost function for optimization: | E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))² | |
+| • Conditions for optimality: | ∂E(w, w₀)/∂w = 0 | ∂E(w, w₀)/∂w₀ = 0 |
+| | ∂/∂w [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 | ∂/∂w₀ [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 |
+| • Solving this give optimal as ŵ and ŵ₀ | | |
+
+| Straight-Line(Simple Linear) Regression: Training Phase | | |
+| :--- | :--- | :--- |
+| • Cost function for optimization: | E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))² | |
+| • Conditions for optimality: | ∂E(w, w₀)/∂w = 0 | ∂E(w, w₀)/∂w₀ = 0 |
+| | ∂/∂w [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 | ∂/∂w₀ [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0 |
+| • Solving this give optimal as ŵ and ŵ₀ | | |
+
+| | ŵ = [∑ₙ₌₁ᴺ (xₙ - μₓ)(yₙ - μᵧ)] / [∑ₙ₌₁ᴺ (xₙ - μₓ)²] | • μₓ : sample mean of independent variable x |
+| :--- | :--- | :--- |
+| | | • μᵧ : sample mean of dependent variable y |
+
+| | | • μₓ : sample mean of independent variable x |
+| :--- | :--- | :--- |
+| | | • μᵧ : sample mean of dependent variable y |
+
+Straight-Line(Simple Linear) Regression: Training Phase
+• Cost function for optimization: E(w, w₀) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w, w₀))²
+• Conditions for optimality:
+∂E(w, w₀)/∂w = 0
+∂/∂w [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0
+
+∂E(w, w₀)/∂w₀ = 0
+∂/∂w₀ [ ½ ∑ₙ₌₁ᴺ (yₙ - wxₙ - w₀)² ] = 0
+
+• Solving this give optimal as ŵ₀ and ŵ
+
+ŵ₀ = μᵧ - ŵμₓ
+
+ŵ = [∑ₙ₌₁ᴺ (xₙ - μₓ)(yₙ - μᵧ)] / [∑ₙ₌₁ᴺ (xₙ - μₓ)²] = COV(x,y) / σₓ²
+
+• μₓ : sample mean of independent variable x
+• μᵧ : sample mean of dependent variable y
+
+19
+
+20
+03-03-2026
+11
+Straight-Line(Simple Linear) Regression: Testing Phase
+• For any test example x, the predicted value is given by:
+
+ŷ = f(x, ŵ, ŵ₀) = ŵx + ŵ₀
+
+• For any x, ŵ and ŵ₀ are the optimal parameters of the line learnt during training
+
+Evaluation Metrics for Regression: Squared Error and Mean Squared Error
+• The prediction accuracy is measured in terms of squared error:
+• y : actual value
+• ŷ : predicted value
+
+E = (y - ŷ)²
+
+• Let Nt be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error(RMSE):
+
+RMSE = √[ (1/Nt) ∑ₙ₌₁ᴺᵗ (yₙ - ŷₙ)² ]
+
+• RMSE expressed in% as:
+
+RMSE (%) = 100 × [ √( (1/Nt) ∑ₙ₌₁ᴺᵗ (yₙ - ŷₙ)² ) ] / [ (1/Nt) ∑ₙ₌₁ᴺᵗ yₙ ]
+
+21
+
+22
+03-03-2026
+12
+Illustration of Simple Linear Regression: Salary Prediction – Training
+
+| Salary(in Rs 1000) (y) | Years of experience (x) |
+| :--- | :--- |
+| 30 | 3 |
+| 57 | 8 |
+| 64 | 9 |
+| 72 | 13 |
+| 36 | 3 |
+| 43 | 6 |
+| 59 | 11 |
+| 90 | 21 |
+| 20 | 1 |
+| 83 | 16 |
+
+ŵ = [∑ₙ₌₁ᴺ (xₙ - μₓ)(yₙ - μᵧ)] / [∑ₙ₌₁ᴺ (xₙ - μₓ)²]
+ŵ₀ = μᵧ - ŵμₓ
+
+• μₓ : 9.1
+• μᵧ : 55.4
+• ŵ : 3.54
+• ŵ₀ : 23.21
+
+[Graph Description: Scatter plot of Years of experience vs Salary with the regression line plotted.]
+
+Years of experience
+Salary
+
+Illustration of Simple Linear Regression: Salary Prediction – Test
+
+| Salary(in Rs 1000) (y) | Years of experience (x) |
+| :--- | :--- |
+| - | 10 |
+
+• Actual salary, y : 58.000
+
+ŷ = ŵx + ŵ₀
+
+• Predicted salary, ŷ : 58.584
+
+ŷ = 3.54 * 10 + 23.21
+
+• Squared error, E = (y - ŷ)² : 0.34
+
+• ŵ : 3.54
+• ŵ₀ : 23.21
+
+[Graph Description: Scatter plot showing the point x=10 on the regression line.]
+
+Years of experience
+Salary
+
+10
+
+23
+
+24
+03-03-2026
+13
+Multiple Linear Regression
+
+Multiple Linear Regression
+• Multiple linear regression:
+• Two or more independent variable(x)
+• Single dependent variable(y)
+• Given:- Training data:
+• d: dimension of input example(number of independent variables)
+• xₙ : n th input example(d independent variables)
+• yₙ : Dependent variable(output) corresponding to n th input example
+• Function governing the relationship between input and output:
+
+yₙ = f(xₙ, w)
+
+• The coefficients w₀ , w₁ ,..., w_d are collectively denoted by the vector w
+• Function f (xₙ , w) is a linear function of xₙ and it is a linear function of coefficients w
+• Linear model for regression
+
+f(.) : Rᵈ → R
+y = f(x)
+
+yₙ = wᵀxₙ = w₀ + w₁xₙ₁ + w₂xₙ₂ + ... + w_d xₙ_d = ∑ᵢ₌₀ᵈ wᵢ xₙᵢ
+
+xₙ = [xₙ₁, xₙ₂, ..., xₙ_d]ᵀ
+
+D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ Rᵈ, yₙ ∈ R¹
+
+25
+
+26
+03-03-2026
+14
+Linear Regression: Linear Function Approximation
+• Linear function:
+• 2 input variable case(3-dimensional space): The mapping function is a plane specified by
+
+y = f(x, w) = w₀ + w₁x₁ + w₂x₂ = wᵀx̃
+where x̃ = [1, x₁, x₂]ᵀ and w = [w₀, w₁, w₂]ᵀ
+
+• d input variable case(d+1 – dimensional space): The mapping function is a hyperplane specified by
+
+y = f(x, w) = w₀ + w₁x₁ + w₂x₂ + ... + w_d x_d = ∑ᵢ₌₀ᵈ wᵢ xᵢ = wᵀx̃
+where x̃ = [1, x₁, ..., x_d]ᵀ and w = [w₀, w₁, ..., w_d]ᵀ
+
+Multiple Linear Regression: Training Phase
+• The values for the coefficients will be determined by fitting the linear function to the training data
+• Given:- Training data: D = {(xₙ, yₙ)}ₙ₌₁ᴺ, xₙ ∈ Rᵈ, yₙ ∈ R¹
+• The error function is a
+
+E(w) = ½ ∑ₙ₌₁ᴺ (yₙ - ŷₙ)²
+
+ŷₙ = f(xₙ, w) = wᵀx̃ₙ = ∑ᵢ₌₀ᵈ wᵢ xₙᵢ
+
+• Method of least squares: Minimizes the sum of the squared error between
+– all the actual data( yₙ ) i.e. actual dependent variable and
+– the estimate of line(predicted dependent variable(ŷₙ)) i.e. the function f (xₙ , w), in the training set for any given value of w
+
+• The derivatives of error function with respect to the coefficients will be linear in the elements of w
+• Hence the minimization of the error function has unique solution and found in closed form
+
+27
+
+28
+03-03-2026
+15
+• Application of optimality conditions gives optimal ŵ :
+
+Multiple Linear Regression: Training Phase
+• Cost function for optimization:
+
+E(w) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w))²
+
+• Conditions for optimality:
+
+dE(w)/dw = 0
+
+[∂E/∂w₀, ∂E/∂w₁, ..., ∂E/∂w_d]ᵀ = 0
+
+∂/∂wᵢ [ ½ ∑ₙ₌₁ᴺ (yₙ - ∑ⱼ₌₀ᵈ wⱼ xₙⱼ)² ] = 0
+
+• Application of optimality conditions gives optimal ŵ :
+
+Multiple Linear Regression: Training Phase
+• Cost function for optimization:
+
+E(w) = ½ ∑ₙ₌₁ᴺ (yₙ - f(xₙ, w))²
+
+• Conditions for optimality:
+
+dE(w)/dw = 0
+
+∂/∂w [ ½ ∑ₙ₌₁ᴺ (yₙ - wᵀx̃ₙ)² ] = 0
+
+ŵ = (XᵀX)⁻¹ Xᵀy
+
+X is data matrix
+
+X = [ [1, x₁₁, ..., x₁_d],
+      [1, x₂₁, ..., x₂_d],
+      ...,
+      [1, x_N₁, ..., x_N_d] ]
+
+y = [y₁, y₂, ..., y_N]ᵀ
+
+• Assumption: d < N
+d : Number of input variables;
+N: Number of training samples
+
+29
+
+30
+03-03-2026
+16
+Multiple Linear Regression: Testing Phase
+• For any test example x, the predicted value is given by:
+
+ŷ = f(x, ŵ) = ŵᵀx̃ = ∑ᵢ₌₀ᵈ ŵᵢ xᵢ
+
+• The prediction accuracy is measured in terms of squared error:
+
+E = (y - ŷ)²
+
+• Let Nt be the total number of test samples
+• The prediction accuracy of regression model is measured in terms of root mean squared error(RMSE):
+
+RMSE = √[ (1/Nt) ∑ₙ₌₁ᴺᵗ (yₙ - ŷₙ)² ]
+
+• Optimal coefficient vector is given by ŵ
+
+ŵ = (XᵀX)⁻¹ Xᵀy
+where (XᵀX)⁻¹ Xᵀ is the pseudo inverse of X
+
+Illustration of Multiple Linear Regression: Temperature Prediction- Training
+
+| Temp (y) | Pressure (x₂) | Humidity (x₁) |
+| :--- | :--- | :--- |
+| 25.47 | 1036.35 | 82.19 |
+| 26.19 | 1037.60 | 83.15 |
+| 25.17 | 1037.89 | 85.34 |
+| 24.30 | 1036.86 | 87.69 |
+| 24.07 | 1027.83 | 87.65 |
+| 21.21 | 1006.92 | 95.95 |
+| 23.49 | 1006.57 | 96.17 |
+| 21.79 | 1009.42 | 98.59 |
+| 25.09 | 991.65 | 88.33 |
+| 25.39 | 1009.66 | 90.43 |
+| 23.89 | 1009.27 | 94.54 |
+| 22.51 | 1009.80 | 99.00 |
+| 22.90 | 1009.90 | 98.00 |
+| 21.72 | 996.29 | 99.00 |
+| 23.18 | 800.00 | 98.97 |
+
+ŵ = (XᵀX)⁻¹ Xᵀy
+
+ŵᵀ = [51.3, -0.2386, -0.0055]
+
+Pressure
+Humidity
+Temp.
+
+31
+
+32
+03-03-2026
+17
+Illustration of Multiple Linear Regression: Temperature Prediction- Test
+
+| Temp (y) | Pressure (x₂) | Humidity (x₁) |
+| :--- | :--- | :--- |
+| - | 1009.21 | 99.00 |
+
+ŷ = f(x, ŵ) = ŵᵀx̃
+
+ŷ = ŵ₀ + ŵ₁x₁ + ŵ₂x₂
+
+ŷ = 51.3 + (-0.2386 * 99) + (-0.0055 * 1009.21)
+
+ŵᵀ = [51.3, -0.2386, -0.0055]
+
+• Actual temperature, y: 21.24
+• Predicted temperature, ŷ: 21.72
+• Squared error, E = (y - ŷ)² : 0.2347
+
+Pressure
+Humidity
+Temp.
+
+Summary: Linear Regression
+• Regression analysis is used to model the relationship between one or more independent(predictor) variable and a dependent(response) variable
+• Response is some function of one or more input variables
+• Linear regression: Response is linear function of one or more input variables
+• If the response is linear function of one input variable, then it is simple linear regression(straight-line fitting)
+• If the response is linear function of two or more input variables, then it is multiple linear regression(linear surface fitting or hyperplane fitting)
+
+33
+
+34
+03-03-2026
+18
+Text Books
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+
+35

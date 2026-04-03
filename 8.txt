@@ -1,0 +1,332 @@
+30-01-2026
+
+# Supervised Machine Learning: Pattern Classification
+
+## Classification
+
+Problem of identifying to which of a set of categories a new observation belongs
+
+Predicts categorical labels
+
+Example:
+
+- Predicting a person as adult or child (2-class)
+- Identifying an e-mail as spam or not (2-class)
+- Predicting the presence or absence of disease (2-class)
+- Pima Indians Diabetes Database: predict whether a patient has diabetes or not based on diagnostic measurements
+- Categorising the disease according to symptoms (Multi-class)
+- Categorizing the Iris flowers (Multi-class)
+- Handwritten digit recognition (Multi-class)
+- Image recognition (Multi-class)
+
+---
+
+## Classification
+
+Classification is a two step process
+
+Step1: Building a classifier (data modeling)
+
+Learning from data (training phase)
+
+Supervised learning: In supervised learning, each example is a pair consisting of an input example and a desired output value (class label)
+
+Training phase or learning phase is viewed as the learning of a mapping or function that can predict the associated class label of a given training example
+
+\[y_{n} = f(\mathbf{x}_{n})\]
+
+- \(\mathbf{x}_{n}\) is the \(n^{\mathrm{th}}\) training example and \(y_{n}\) is the associated class label
+
+Step2: Using classification model for prediction
+
+Testing phase - Predicting class label for the unseen data
+
+Accuracy of a classifier: Percentage of test examples that are correctly classified by the classifier
+
+Target of learning techniques: Good generalization ability
+
+## 2-class Classification
+
+Example: Classifying a person as child or adult
+
+---
+
+image[[202, 108, 793, 454]]
+
+---
+
+image[[202, 108, 793, 452]]
+
+---
+
+## Data Preparation for Classification Task
+
+Divide the data into training set and test set
+Training set will further divide into learning set and validation set
+- Learning set: Use to learn the parameters of the machine learning models. It is used to build the model
+- Validation set: Used to validate the learnt model and tune the hyper-parameters of the model
+Test set is like a real time data and used for real time prediction
+
+## Data Preparation for Classification Task
+
+Divide the data into training set and test set
+Approach 1: When the number samples from each class are almost equal (Balanced data)
+- Most common train-test split is 70-30 split: Training data contain \(70\%\) of samples from each class
+Training set will further divide into learning set and validation set
+Learning data contain \(60\%\) of samples from each class
+Validation data contain \(10\%\) of samples from each class
+Total training data \(70\% (60\% +10\%)\)
+Test data contain remaining \(30\%\) of samples from each class
+One can use other train-test splits like 50-50 or 60-40 or 80-20 or 90-10
+Usually \(10\%\) of the data used for validation
+
+---
+
+## Data Preparation for Classification Task: Approach 1
+
+Suppose that we are doing 70-30 split
+
+Suppose the data set has 3000 samples
+
+Each sample is belonging to one of the 3 classes
+
+Suppose each class has 1000 samples
+
+Step1: From class1, \(70\%\) i.e. 700 samples considered as training samples and remaining \(30\%\) i.e. 300 samples are considered as test samples
+
+Step2: From class2, \(70\%\) i.e. 700 samples considered as training samples and remaining \(30\%\) i.e. 300 samples are considered as test samples
+
+Step3: From class3, \(70\%\) i.e. 700 samples considered as training samples and remaining \(30\%\) i.e. 300 samples are considered as test samples
+
+Step4: Combine training examples from each class
+Training set now contain \(700 + 700 + 700 = 2100\) samples
+
+Step5: Combine test examples from each class
+Test set now contain \(300 + 300 + 300 = 900\) samples
+
+## Data Preparation for Classification Task
+
+Divide the data into training set and test set
+
+Approach 1: When the number samples from each class are almost equal (Balanced data)
+
+Example: Training data contain \(70\%\) of samples from each class
+Test data contain remaining \(30\%\) of samples from each class
+
+Approach 2: When the number samples from each class are not equal (Imbalanced data)
+
+One class may have large number of samples and another has small number of samples
+\(70\% - 30\%\) division may cause learnt model to be bias to class with larger number of training samples
+
+Solution:
+
+Consider \(70\%\) or \(80\%\) of the samples from the class with least number of samples as training data from that class
+Consider the same number of samples from other class as training examples
+Each class will have same number of training examples
+
+---
+
+## Data Preparation for Classification Task: Approach 2
+
+Suppose the data set has 3000 samples
+Each sample is belonging to one of the 3 classes
+Suppose class1 has 700 samples, class2 has 300 samples and class3 has 2000 samples
+
+Step1: From class2, \(70\%\) i.e. 210 samples considered as training samples and remaining \(30\%\) i.e. 90 samples are considered as test samples
+
+Step2: From class1, 210 samples considered as training samples and remaining 490 samples are considered as test samples
+
+Step3: From class3, 210 samples considered as training samples and remaining 1790 samples are considered as test samples
+
+Step4: Combine training examples from each class
+Training set now contain \(210 + 210 + 210 = 630\) samples
+
+Step5: Combine test examples from each class
+Test set now contain \(490 + 90 + 1790 = 2370\) samples
+
+## Data Normalization for Classification
+
+Normalization is done only on input variables (not for the target variable)
+
+## Min-Max normalization:
+
+Normalizing the training data:
+Compute the minimum and maximum values of each of the attributes in the training data of all the classes
+Store the minimum and maximum values of each of the attributes
+Perform the min-max normalization on training data set of each class
+
+Normalizing the validation and test data:
+Use the stored minimum and maximum values of each of the attributes from training set to normalise the validation and test examples
+
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+X_train = scaler.fit_transform(X_train)
+X_val = scaler.transform(X_val)
+X_test = scaler.transform(X_test)
+
+NOTE: Ensure that validation/test examples are not causing out-of-bound error
+
+---
+
+## Data Normalization for Classification
+
+Normalization is done only on input variables (not for the target variable)
+
+## z-score normalization (Standardization):
+
+Normalising the training data:
+
+Compute the mean and standard deviation of each of the attributes in the training data of all the classes
+Store the mean and standard deviation values of each of the attributes
+Perform the z-score normalization on training data set of each class
+
+Normalizing the validation and test data:
+
+Use the stored mean and standard deviation values of each of the attributes from training set to normalise the validation and test examples
+
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+
+X_val = scaler.transform(X_val)
+
+X_test = scaler.transform(X_test)
+
+## Dimension Reduction using PCA for Classification
+
+Dimension reduction is done only on input variables (not for the target variable)
+
+Reduced dimension representation for the training data:
+
+Compute the covariance matrix from the training data of all the classes together
+Perform eigen analysis of covariance matrix and obtain eigenvalues and eigenvectors
+Store the eigenvalues and their corresponding eigenvectors
+Obtain the reduced dimension representation by projecting the training data of each of the classes on to the / eigenvectors corresponding to / leading eigenvalues
+
+Reduced dimension representation for the validation and test data:
+
+Use the stored eigenvalues and their corresponding eigenvectors from training set to obtain /-dimensional reduced representation for the validation and test examples
+
+---
+
+# Dimension Reduction using PCA for Classification
+
+Dimension reduction is done only on input variables (not for the target variable)
+
+from sklearn.decomposition import PCA
+pca = PCA(n_components=50)
+X_train_pca = pca.fit_transform(X_train)
+X_val_pca = pca.transform(X_val)
+X_test_pca = pca.transform(X_test)
+
+---
+
+## Nearest-Neighbour Method
+
+Training data with \(N\) samples: \(\mathcal{D} = \{\mathbf{x}_n,y_n\}_{n = 1}^N\)
+\(\mathbf{x}_n\in \mathbb{R}^d\) and \(y_{n}\in \{1,2,\ldots ,M\}\)
+- \(d\) : dimension of input example
+- \(M\) : Number of classes
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1,\mathbf{x}_2,\ldots ,\mathbf{x}_n,\ldots ,\mathbf{x}_N\)
+
+image[[206, 280, 796, 438]]
+
+## Nearest-Neighbour Method
+
+Training data with \(N\) samples: \(\mathcal{D} = \{\mathbf{x}_n,y_n\}_{n = 1}^N\)
+\(\mathbf{x}_n\in \mathbb{R}^d\) and \(y_{n}\in \{1,2,\ldots ,M\}\)
+- \(d\) : dimension of input example
+- \(M\) : Number of classes
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1,\mathbf{x}_2,\ldots ,\mathbf{x}_n,\ldots ,\mathbf{x}_N\)
+
+---
+
+image[[251, 152, 781, 451]]
+
+---
+
+image[[208, 108, 790, 453]]
+
+## Nearest-Neighbour Method
+
+Training data with \(N\) samples: \(\mathcal{D} = \{\mathbf{x}_n,y_n\}_{n = 1}^N\)
+\(\mathbf{x}_n\in \mathbb{R}^d\) and \(y_{n}\in \{1,2,\ldots ,M\}\)
+
+- \(d\) : dimension of input example
+- \(M\) : Number of classes
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1,\mathbf{x}_2,\ldots ,\mathbf{x}_n,\ldots ,\mathbf{x}_N\)
+
+image[[202, 718, 453, 870]]
+
+Step 2: Sort the examples in the training set in the ascending order of the distance to validation/test example \(\mathbf{x}\)
+
+Step 3: Assign the class of the training example with the minimum distance to the validation/test example, \(\mathbf{x}\)
+
+---
+
+image[[258, 152, 775, 451]]
+
+---
+
+image[[208, 108, 793, 453]]
+
+# K-Nearest Neighbor (K-NN) Classifier
+
+---
+
+## K-Nearest Neighbours (K-NN) Method
+
+Consider the class labels of the K training examples nearest to the validation/test example
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1, \mathbf{x}_2, \ldots , \mathbf{x}_n, \ldots , \mathbf{x}_N\)
+
+image[[211, 252, 785, 409]]
+
+## K-Nearest Neighbours (K-NN) Method
+
+Consider the class labels of the K training examples nearest to the validation/test example
+
+Step 1: Compute Euclidian distance for a validation/test example \(\mathbf{x}\) with every training examples, \(\mathbf{x}_1, \mathbf{x}_2, \ldots , \mathbf{x}_n, \ldots , \mathbf{x}_N\)
+
+image[[215, 687, 783, 843]]
+
+Step 4: Validation/test example is assigned the most common class among its K neighbours
+
+---
+
+31
+
+image[[208, 108, 793, 451]]
+
+---
+
+## Determining K, Number of Neighbours
+
+This is determined experimentally
+- Starting with \(K = 1\), test set is used to estimate the accuracy of the classifier
+- This process is repeated each time by incrementing K to allow for more neighbour
+- The K value that gives the maximum accuracy may be selected
+- Preferably the value of K should be an odd number and prime number
+- Note: Here, K is an hyperparameter. It is tuned using validation data
+
+## Lazy Learning : Learning from Neighbours
+
+The K nearest neighbour classifier is an example of lazy learner
+- Lazy learning waits until the last minute before doing any model construction to classify validation/test example
+- When the training examples are given, a lazy learner simply stores them and waits until it is given a validation/test example
+- When it sees the validation/test example, then it classify based on its similarity to the stored training examples
+- Since the lazy learning stores the training examples or instances, they also called instance-based learners
+- Disadvantages:
+    - Making classification or prediction is computationally intensive
+    - Require efficient huge storage techniques when the training samples are huge
+
+---
+
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.

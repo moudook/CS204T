@@ -1,0 +1,351 @@
+13-02-2026
+1
+Supervised Machine Learning: Pattern Classification
+Discriminative Learning Methods for Classification
+
+**Discriminative Learning Methods for Classification**
+• Learn the surface that better separates the region of classes, directly from the training data
+• Learns a function that maps input data to output
+
+```
+      x2
+      |
+      |   C1       C2
+      |  /         /
+      | /         /
+      |/_________/______ x1
+```
+Linearly separable classes
+
+```
+      x2
+      |
+      |   C1   C2
+      |    \  /
+      |     \/
+      |     /\
+      |    /  \
+      |___/____\_____ x1
+```
+Linearly nonseparable classes
+
+```
+      x2
+      |
+      |  C1  C2
+      |   ** **
+      |  *  *  *
+      |   ** **
+      |___________ x1
+```
+Nonlinearly separable (Overlapping) classes
+
+Example: 1. Perceptron 2. Support Vector Machine(SVM)
+Learn a linear function as a discriminant function
+
+---
+
+13-02-2026
+2
+
+**Discriminative Learning Methods for Classification**
+• Learn the surface that better separates the region of classes, directly from the training data
+• Learns a function that maps input data to output
+
+```
+      x2
+      |
+      |  C1  C2
+      |   ** **
+      |  *  *  *
+      |   ** **
+      |___________ x1
+```
+Nonlinearly separable (Overlapping) classes
+
+```
+      x2
+      |
+      |   C1   C2
+      |    \  /
+      |     \/
+      |     /\
+      |    /  \
+      |___/____\_____ x1
+```
+Linearly nonseparable classes
+
+```
+      x2
+      |
+      |   C1       C2
+      |  /         /
+      | /         /
+      |/_________/______ x1
+```
+Linearly separable classes
+
+Example: 1. Support Vector Machine(SVM) with kernel method 2. Neural Networks
+Learn/approximate a nonlinear function as a discriminant function
+
+Supervised Machine Learning: Pattern Classification
+Perceptron Learning based Classifier
+
+---
+
+13-02-2026
+3
+
+**Perceptron Learning based Classifier**
+• Directly learn the linear surface(linear discriminant function) that better separates the region of two classes, from the training data
+• Learns a linear function that maps input data to output
+• Perceptron learning based classifier is a binary classifier (2-class classifier)
+• Assumption: Data of two classes are linearly separable
+
+```
+      x2
+      |
+      |   C1       C2
+      |  /         /
+      | /         /
+      |/_________/______ x1
+```
+
+**Linear Discriminant Function**
+• Regions of two classes are separable by a linear surface(line, plane or hyperplane)
+• 2-dimensional space: The decision boundary is a line specified by
+$$w_1 x_1 + w_2 x_2 + w_0 = 0$$
+
+• d-dimensional space: The decision surface is a hyperplane specified by
+$$w_1 x_1 + w_2 x_2 + ... + w_d x_d + w_0 = \sum_{i=1}^{d} w_i x_i + w_0 = 0$$
+
+where $\hat{w} = [w_0, w_1, ..., w_d]^T$ and $\hat{x} = [1, x_1, ..., x_d]^T$
+$$\hat{w}^T \hat{x} = 0$$
+
+---
+
+13-02-2026
+4
+
+**Discriminant Function of a Hyperplane**
+• The discriminant function of a hyperplane:
+$$g(x) = w_0 + \sum_{i=1}^{d} w_i x_i = \hat{w}^T \hat{x}$$
+
+• For any point that lies on the hyperplane
+$$g(x) = \hat{w}^T \hat{x} = w_0 + \sum_{i=1}^{d} w_i x_i = 0$$
+
+• Example:
+• Consider a straight line with its equation as $x_2 + x_1 - 1 = 0$
+• Discriminant function of the straight line is $g(x) = x_2 + x_1 - 1$
+• For points $(1,0)$ and $(0,1)$ that lie on this straight-line $g(x)=0$
+• For the point $(0,0)$, $g(x)=-1$ i.e. the value of $g(x)$ is negative
+• For the point $(1,1)$, $g(x)=+1$ i.e. the value of $g(x)$ is positive
+
+```
+      x2
+      |
+  (0,1)*-------*(1,1)  g(x) > 0 (Positive side)
+      |      /
+      |     /
+      |    /
+      |   /
+  (0,0)*--*------------ x1
+        (1,0)
+           g(x) < 0 (Negative side)
+```
+
+---
+
+13-02-2026
+5
+
+**Discriminant Function of a Hyperplane**
+• A hyperplane has a positive side and a negative side
+• For any point on the positive side, the value of discriminant function, $g(x)$, is positive
+• For any point on the negative side, the value of discriminant function, $g(x)$, is negative
+
+```
+      x2
+      |
+      |          * (1,1)  Positive side
+      |         /
+      |        /
+      |       /
+      |      /
+      |     /
+      |    * (0,0)  Negative side
+      |___/_________ x1
+         /
+        /
+```
+$g(x) = x_1 + x_2 - 1$
+
+---
+
+13-02-2026
+6
+
+**Perceptron Model**
+• Perceptron model is a 2-class classification model that uses perceptron learning algorithm[2]
+• Given- training data:
+• $N$: number of training examples
+• $x_n$: nth training example
+• $y_n$: Class label of nth training example
+• Goal: To estimate parameter vector $w=[w_0 , w_1 ,..., w_d]^T$
+• such that linear function(hyperplane) is placed between the training data of two classes so that training error(classification error) is zero
+• Learning by adaptation
+
+[2] A.G. Ivakhnenko and V.G. Lapa. Cybernetic predicting devices. 1965.
+
+```
+      x2
+      |
+      |   C1 (yn =+1)
+      |  /
+      | /  Decision Boundary
+      |/________________ x1
+      |\
+      | \  C2 (yn =-1)
+      |
+```
+$\hat{w}^T \hat{x}_n > 0$
+$\hat{w}^T \hat{x}_n \le 0$
+
+$\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^N, x_n \in \mathbb{R}^d, y_n \in \{ +1, -1 \}$
+
+$\hat{x}_n = [x_{n1}, x_{n2}, ..., x_{nd}]^T$
+$\hat{x}_n = [1, x_{n1}, x_{n2}, ..., x_{nd}]^T$
+
+---
+
+13-02-2026
+7
+
+**Perceptron Learning[2]**
+• Given- training data:
+1. Initialize the $w$ with random values
+2. Choose a training example $x_n$
+3. Update the $w$, if $x_n$ is misclassified
+   • Here $0 < \eta \le 1$ is a positive, learning rate parameter
+   • Increment the misclassification count by 1
+
+   $\hat{w} \leftarrow \hat{w} + \eta \hat{x}_n$, for $\hat{w}^T \hat{x}_n \le 0$ and class with label +1 ($y_n = +1$)
+   $\hat{w} \leftarrow \hat{w} - \eta \hat{x}_n$, for $\hat{w}^T \hat{x}_n > 0$ and class with label -1 ($y_n = -1$)
+
+4. Repeat steps 2 and 3 till all the training examples are presented
+5. Repeat steps 2 to 4 by setting misclassification count to 0, till the convergence criterion is satisfied
+   • Convergence criterion:
+   • Total misclassification count is 0
+
+[2] A.G. Ivakhnenko and V.G. Lapa . Cybernetic predicting devices. 1965.
+
+```
+      x2
+      |
+      |   C1
+      |  /
+      | /
+      |/________________ x1
+      |\
+      | \  C2
+      |
+```
+$\hat{w}^T \hat{x}_n > 0$
+$\hat{w}^T \hat{x}_n \le 0$
+($y_n =+1$) ($y_n =-1$)
+
+$\mathcal{D} = \{ (x_n, y_n) \}_{n=1}^N, x_n \in \mathbb{R}^d, y_n \in \{ +1, -1 \}$
+
+---
+
+13-02-2026
+8
+
+**Perceptron Learning**
+• Training:
+• Error correction law
+• Learning rate parameter:
+• Should be wisely chosen
+• Larger value:
+• Error goes down faster
+• Oscillation before converging
+• Smaller value:
+• Slow convergence
+• Guideline to choose the value of $\eta$:
+1. Typically use large values of $\eta$ at the beginning. Decrease the value of $\eta$ if the error is fluctuating OR
+2. Gradual reduction: Start with a large value for $\eta$. Reduce the value of $\eta$ at every epoch
+• Care should be taken that $\eta$ should not go 0
+
+Learning rate at any epoch $m$, $\eta_m = \frac{1}{m}$
+
+```
+      x2
+      |
+      |   C1
+      |  /
+      | /
+      |/________________ x1
+      |\
+      | \  C2
+      |
+```
+
+---
+
+13-02-2026
+9
+
+**Perceptron-based Classifier**
+• Test phase:
+• Classification of a test pattern $x$ using the weights $w$ obtained by training the model:
+
+if $\hat{w}^T \hat{x}_n > 0$ then $x$ is assigned to class with label +1 ($C_1$)
+if $\hat{w}^T \hat{x}_n \le 0$ then $x$ is assigned to class with label -1 ($C_2$)
+
+```
+      x2
+      |
+      |   C1
+      |  /
+      | /
+      |/________________ x1
+      |\
+      | \  C2
+      |
+```
+
+---
+
+13-02-2026
+10
+
+**Summary: Perceptron Learning**
+• Perceptron model is a 2-class classification model that uses perceptron learning algorithm
+• Perceptron learning algorithm: Learns linear discriminant function
+• Perceptron convergence theorem[3]:
+• Perceptron learning law converges to a finite set of weight values in finite number of steps if the classes are linearly separable
+• Limitation:
+• Not suitable when the data not linearly separable
+• This limitation is addressed in support vector machine(SVM) and neural network(single neuron model)
+• The learnt linear discriminant function is not optimal
+• This limitation is addressed in SVM
+
+[3] Chapter 2: B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999..
+
+---
+
+13-02-2026
+11
+
+**Text Books**
+1. J. Han and M. Kamber, Data Mining: Concepts and Techniques, Third Edition, Morgan Kaufmann Publishers, 2011.
+2. S. Theodoridis and K. Koutroumbas, Pattern Recognition, Academic Press, 2009.
+3. C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006.
+4. B. Yegnanarayana, Artificial Neural Networks, Prentice-Hall of India, 1999.
+5. Satish Kumar, Neural Networks- A Class Room Approach, Second Edition, Tata McGraw-Hill, 2013.
+6. S. Haykin, Neural Networks and Learning Machines, Prentice Hall of India, 2010.
+
+---
+
+13-02-2026
+12
