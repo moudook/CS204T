@@ -1,0 +1,640 @@
+# Class07-08_DataPreprocessing_DataReduction_PCA_21-23Jan2026.pdf
+
+===== Page 1 =====
+
+1
+
+## Data Reduction
+
+Data Reduction
+- Data reduction techniques are applied to obtain a reduced representation of the dataset that is much smaller in volume, yet closely maintain the integrity of the original data
+- The pattern mining on the reduced dataset should produce the same or almost same analytical results
+- Reducing dimension is a kind of data transformation
+- Different strategies:
+
+The pattern mining on the reduced dataset should produce the same or almost same analytical results
+
+Reducing dimension is a kind of data transformation
+
+Different strategies:
+
+Attribute subset selection (feature selection): Irrelevant, weekly relevant or redundant attributes (dimensions) are detected and removed
+
+Dimensionality reduction:
+
+Encoding mechanisms are used to reduce the dataset size
+
+===== Page 2 =====
+
+3
+
+===== Page 3 =====
+
+23-01-2026
+
+## Data Reduction: Dimensionality Reduction
+
+Data encoding or transformations are applied so as to obtain a reduced or compressed representation of the original data
+
+[Diagram: image placeholder]
+
+## Data Reduction: Dimensionality Reduction
+
+Data encoding or transformations are applied so as to obtain a reduced or compressed representation of the original data
+
+[Diagram: image placeholder]
+
+If the original data can be reconstructed from compressed data without any loss of information, the data reduction is called lossless
+
+If only an approximation of the original data can be reconstructed from compressed data, then the data reduction is called lossy
+
+One of the popular and effective methods used to perform lossy dimensionality reduction is principal component analysis (PCA)
+
+Note: PCA is not dimensionality reduction technique. It is a data transformation technique. One of the applications of the PCA is dimensionality reduction
+
+===== Page 4 =====
+
+7
+
+## Principal Component Analysis (PCA)
+
+Suppose data set consist of \(N\) examples (training data) described by \(d\) - attributes ( \(d\) - dimensional vector)
+
+\[\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N,\mathbf{x}_n\in \mathbb{R}^d\qquad \mathbf{x}_n = [x_{n1}x_{n2}\dots x_{nd}]^\top\]
+
+Let \(\mathbf{q}_i\) where \(i = 1,2,\ldots ,d\) be the \(d\) orthonormal vectors in the \(d\) - dimensional space, \(\mathbf{q}_i\in \mathbb{R}^d\)
+
+These are unit vectors that each point in a direction perpendicular to the others
+
+\[\mathbf{q}_i^\top \mathbf{q}_j = 0 \quad \forall i\neq j\] \[\mathbf{q}_i^\top \mathbf{q}_i = 1\]
+
+## Principal Component Analysis (PCA)
+
+Suppose data set consist of \(N\) examples (training data) described by \(d\) - attributes ( \(d\) - dimensional vector)
+
+\[\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N,\mathbf{x}_n\in \mathbb{R}^d\qquad \mathbf{x}_n = [x_{n1}x_{n2}\dots x_{nd}]^\top\]
+
+Let \(\mathbf{q}_i\) where \(i = 1,2,\ldots ,d\) be the \(d\) orthonormal vectors in the \(d\) - dimensional space, \(\mathbf{q}_i\in \mathbb{R}^d\)
+
+These are unit vectors that each point in a direction perpendicular to the others
+
+\[\mathbf{q}_i^\top \mathbf{q}_j = 0 \quad \forall i\neq j\]
+
+\[\mathbf{q}_i^\top \mathbf{q}_i = 1\]
+
+These orthonormal vectors are also called as direction of projection
+
+The data vector, \(\mathbf{x}_n\) is then projected onto each of the \(d\) orthonormal vectors get the principal components
+
+\[a_{ni} = \mathbf{q}_i^\top \mathbf{x}_n \quad \forall i = 1,2,\ldots ,d\]
+
+\(a_{ni}\) is an \(i^{\text{th}}\) principal component of \(\mathbf{x}_n\)
+
+===== Page 5 =====
+
+9
+
+## Principal Component Analysis (PCA)
+
+Thus, \(\mathbf{a}_n = \mathbf{Q}^\top \mathbf{x}_n\) where \(\mathbf{Q}\) is the matrix of \(d\) orthonormal vectors i.e.,
+
+\[\mathbf{Q} = [\mathbf{q}_1,\mathbf{q}_2,\dots,\mathbf{q}_d];\mathbf{Q}\in \mathbb{R}^{d\times d}\]
+
+## Principal Component Analysis (PCA)
+
+This transform each of the \(d-\) dimensional original data vectors into \(d-\) dimensional encoded data vectors
+
+[Equation placeholder]
+
+If the direction of projection and values of principal components are known, then the data point can be reconstructed
+
+An original data vector, \(\mathbf{x}_n\) , is obtained as linear combination of the direction of projection \(\mathbf{q}_i\) , and the principal components, \(a_i\)
+
+\[\mathbf{x}_n = \sum_{i = 1}^{d}a_{ni}\mathbf{q}_i\quad \mathbf{x}_n = \mathbf{Q}\mathbf{a}_n\]
+
+This reconstruction is a perfect reconstruction as we have considered all the \(d\) projection vectors
+
+Hence, \(\mathbf{a}_n\) is a loss- free encoding of \(\mathbf{x}_n\)
+
+===== Page 6 =====
+
+1
+
+## Principal Component Analysis (PCA)
+
+## Task:
+
+- To obtain the desired orthonormal vectors
+
+What is the nature of relationship between original representation \((\mathbf{x}_n)\) and encoded representation \((\mathbf{a}_n)\) ?
+
+We know that, \(a_{ni} = \mathbf{q}_i^{\top}\mathbf{x}_n \quad \forall i = 1,2,\dots,d\)
+
+\[a_{ni} = \sum_{j = 1}^{d}q_{ij}x_{nj}\]
+
+The elements of encoded representation is related linearly with the elements of original representation
+
+Thus, data transformation using PCA is a linear transformation technique
+
+## PCA for Dimension Reduction
+
+Let \(\mathbf{q}_i\) where \(i = 1,2,\dots,d\) be the \(d\) orthonormal vectors in the \(d\) - dimensional space, \(\mathbf{q}_i \in \mathbb{R}^d\)
+
+These are unit vectors that each point in a direction perpendicular to the others
+
+\[\mathbf{q}_i^{\top}\mathbf{q}_j = 0 \quad \forall i \neq j\]
+
+\[\mathbf{q}_i^{\top}\mathbf{q}_i = 1\]
+
+These orthonormal vectors are also called as direction of projection
+
+PCA searches for / orthonormal vectors that can best be used to represent the data, where \(l< d\)
+
+The data vector, \(\mathbf{x}_n\) is then projected onto each of the / orthonormal vectors to get the principal components
+
+\[a_{ni} = \mathbf{q}_i^{\top}\mathbf{x}_n \quad \forall i = 1,2,\dots,l\]
+
+\(a_{ni}\) is an \(i^{\text{th}}\) principal component of \(\mathbf{x}_n\)
+
+Thus, \(\mathbf{a}_n = \mathbf{Q}^{\top}\mathbf{x}_n\) where \(\mathbf{Q}\) is the matrix of / orthonormal vectors i.e., \(\mathbf{Q} = [\mathbf{q}_1 \mathbf{q}_2 \dots \mathbf{q}_l]\) ; \(\mathbf{Q} \in \mathbb{R}^{d \times l}\)
+
+===== Page 7 =====
+
+23-01-2026
+
+## PCA for Dimension Reduction
+
+This transform each of the \(d\) - dimensional original data vectors into \(l\) - dimensional encoded (reduced dimensional) data vectors
+
+[Equation placeholder]
+
+An approximation of original data, \(\hat{\mathbf{x}}_{n}\) is obtained as linear combination of the direction of projection \(\mathbf{q}_{i}\) , and the principal components, \(a_{nl}\)
+
+\[\hat{\mathbf{x}}_n = \sum_{i = 1}^l a_{ni}\mathbf{q}_i\Rightarrow \hat{\mathbf{x}}_n = \mathbf{Q}\mathbf{a}_n\]
+
+The Euclidian distance between the original and approximated Error \(\mathbf{\Sigma} = \left\| \mathbf{x}_n - \hat{\mathbf{x}}_n\right\| = \sqrt{\sum_{i = 1}^d\left(\mathbf{x}_{ni} - \hat{\mathbf{x}}_{ni}\right)^2}\) tuples give the error in reconstruction
+
+## PCA for Dimension Reduction
+
+This transform each of the \(d\) - dimensional original data vectors into \(l\) - dimensional encoded (reduced dimensional) data vectors
+
+[Equation placeholder]
+
+An approximation of original data, \(\hat{\mathbf{x}}_{n}\) is obtained as linear combination of the direction of projection \(\mathbf{q}_{i}\) , and the principal components, \(a_{nl}\)
+
+\[\hat{\mathbf{x}}_n = \sum_{i = 1}^l a_{ni}\mathbf{q}_i\Rightarrow \hat{\mathbf{x}}_n = \mathbf{Q}\mathbf{a}_n\]
+
+Task:
+
+How to obtain the orthonormal vectors? Which / orthonormal vectors to choose from \(d\) orthonormal vectors?
+
+===== Page 8 =====
+
+23-01-2026
+
+## PCA for Dimension Reduction
+
+What is the nature of relationship between original representation \(\left(\mathbf{x}_n\right)\) and encoded representation \(\left(\mathbf{a}_n\right)\) ?
+
+We know that, \(a_{ni} = \mathbf{q}_i^{\mathrm{T}}\mathbf{x}_n\) \(\forall i = 1,2,\ldots ,d\)
+
+\[a_{ni} = \sum_{j = 1}^{d}q_{ij}x_{nj}\]
+
+The elements of encoded representation is related linearly with the elements of original representation
+
+Thus, dimension reduction using PCA is a linear dimension reduction
+
+===== Page 9 =====
+
+1. Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\) 1. Construct a data matrix \(\mathbf{X}\) such that \(\mathbf{X} \in \mathbb{R}^{d \times N}\) - Each column of the matrix \(\mathbf{X}\) corresponds to a sample 2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1} \sum_{n = 1}^N (\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^T\)
+
+[Table: A1 x11 x21 ... xN1; A2 x12 x22 ... xN2; ...; A4 x1d x2d ... xNd]
+
+## PCA: Basic Procedure
+
+Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\)
+
+Construct a data matrix \(\mathbf{X}\) such that \(\mathbf{X} \in \mathbb{R}^{d \times N}\)
+
+Each column of the matrix \(\mathbf{X}\) corresponds to 1 sample
+
+2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1} \sum_{n = 1}^{N} (\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^T\)
+
+[Table: A1 x1-μ x2-μ xN-μ d; A2 x11-μ1 x21-μ1 ...; A2 x12-μ2 x22-μ2 ...; ...; A4 x1d-μd x2d-μd ...]
+
+===== Page 10 =====
+
+23-01-2026
+
+## PCA: Basic Procedure
+
+Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N\) \(\mathbf{x}_n\in \mathbb{R}^d\)
+
+1. Construct a data matrix X such that \(\mathbf{X}\in \mathbb{R}^{d\times N}\)
+
+Each column of the matrix X corresponds to 1 sample
+
+2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1}\sum_{n = 1}^{N}(\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^\mathrm{T}\)
+
+[Table: x1-μ x2-μ xN-μ d; x11-μ1 x21-μ1 ...; x12-μ2 x22-μ2 ...; ...; x1d-μd ...]
+
+[Table: x11-μ1 x12-μ2 ... x1d-μd (x1-μ)T; x21-μ1 x22-μ2 ... x2d-μd (x2-μ)T; ...]
+
+2. Compute a covariance matrix
+
+[Table: x11-μ1 x21-μ1 ... xN1-μ1; x12-μ2 x22-μ2 ... xN2-μ2; ...; x1d-μd x2d-μd ...]
+
+[Table: x11-μ1 x12-μ2 ... x1d-μd (x1-μ)T; x21-μ1 x22-μ2 ... x2d-μd (x2-μ)T; ...]
+
+[Table: 1/N-1 ∑(x1-μ1)2 ...]
+
+===== Page 11 =====
+
+2. Compute a covariance matrix
+
+[Diagram: image placeholder]
+
+===== Page 12 =====
+
+2. Compute a covariance matrix
+
+[Diagram: image placeholder]
+
+===== Page 13 =====
+
+2. Compute a covariance matrix
+
+[Diagram: image placeholder]
+
+===== Page 14 =====
+
+1. Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\) 1. Construct a data matrix \(\mathbf{X}\) such that \(\mathbf{X} \in \mathbb{R}^{d \times N}\) - Each column of the matrix \(\mathbf{X}\) corresponds to 1 sample 2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1} \sum_{n = 1}^N (\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^T\)
+
+[Table: Var(A1) COV(A1,A2) ... COV(A1,A2); COV(A2,A1) Var(A2) ... COV(A2,A2); ...; COV(A3,A1) COV(A3,A2) ... Var(A3)]
+
+## PCA: Basic Procedure
+
+Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N, \mathbf{x}_n \in \mathbb{R}^d\)
+
+1. Construct a data matrix \(\mathbf{X}\) such that \(\mathbf{X} \in \mathbb{R}^{d \times N}\)
+
+Each column of the matrix \(\mathbf{X}\) corresponds to 1 sample
+
+2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1} \sum_{n = 1}^N (\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^T\)
+
+3. Perform the eigen analysis of covariance matrix \(\Sigma\)
+
+\[\Sigma \mathbf{q}_i = \lambda_i \mathbf{q}_i \quad \forall i = 1, 2, \ldots , d\]
+
+As covariance matrix is symmetric matrix,
+
+Each eigenvalues \(\lambda_i\) are distinct and non- negative
+
+Theorem 1: The eigenvectors of a matrix \(\Sigma \in \mathbb{R}^{d \times d}\) having distinct eigenvalues are linearly independent
+
+Eigenvectors \(\mathbf{q}_i\) corresponding to each eigenvalues are orthonormal vectors
+
+Eigenvalues indicate the strength of eigenvectors or variance of projected data in the direction of eigen vector
+
+===== Page 15 =====
+
+4. Project the \(\mathbf{x}_n\) onto each of the \(d\) directions (eigenvectors) to get \(d\) -dimensional encoded representation in terms of principal components
+
+\[a_{ni} = \mathbf{q}_i^\mathrm{T}\mathbf{x}_n\quad \forall i = 1,2,\dots,d\]
+
+\(a_{ni}\) is an \(i^{\text{th}}\) principal component of \(\mathbf{x}_n\)
+
+5. Thus, each example \(\mathbf{x}_n\) is transformed to a new encoded representation \(\mathbf{a}_n\) by projecting on to \(d\) -orthonormal basis
+
+[Equation placeholder]
+
+Observations:
+
+The new encoded representation \(\mathbf{a}_n\) is uncorrelated The eigenvalue \(\lambda_i\) correspond to the variance of projected data on to \(i^{\text{th}}\) eigenvector (vector of principal components)
+
+## PCA: Basic Procedure
+
+4. Project the \(\mathbf{x}_n\) onto each of the \(d\) directions (eigenvectors) to get \(d\) -dimensional encoded representation in terms of principal components
+
+\[a_{ni} = \mathbf{q}_i^\mathrm{T}\mathbf{x}_n\quad \forall i = 1,2,\dots,d\]
+
+\(a_{ni}\) is an \(i^{\text{th}}\) principal component of \(\mathbf{x}_n\)
+
+5. Thus, each example \(\mathbf{x}_n\) is transformed to a new encoded representation \(\mathbf{a}_n\) by projecting on to \(d\) -orthonormal basis
+
+[Equation placeholder]
+
+It is possible to reconstruct the original data, \(\mathbf{x}_n\) , without error as linear combination of the direction of projection, \(\mathbf{q}_n\) and the principal components, \(a_{ni}\)
+
+\[\mathbf{x}_n = \sum_{i = 1}^{d}a_{ni}\mathbf{q}_i\]
+
+===== Page 16 =====
+
+23-01-2026
+
+## PCA: Basic Procedure
+
+[Diagram: image placeholder]
+
+Each point (vector) here is represented using a linear combination of the \(x_{1}\) and \(x_{2}\) axes- In other words we are using \(\mathbf{p}_{1}\) and \(\mathbf{p}_{2}\) as the basis
+
+## PCA: Basic Procedure
+
+[Diagram: image placeholder]
+
+- Lets consider orthonormal vectors \(\mathbf{q}_{1}\) and \(\mathbf{q}_{2}\) as a basis instead of \(\mathbf{p}_{1}\) and \(\mathbf{p}_{2}\) as the basis
+
+===== Page 17 =====
+
+23-01-2026
+
+## PCA: Basic Procedure
+
+[Diagram: image placeholder]
+
+- Lets consider orthonormal vectors \(\mathbf{q}_1\) and \(\mathbf{q}_2\) as a basis instead of \(\mathbf{p}_1\) and \(\mathbf{p}_2\) as the basis
+- Now the same data can be represented in 1-dimension in the direction of \(\mathbf{q}_1\) by making a smarter choice for the basis
+
+- We observe that all the points have a very small component in the direction of \(\mathbf{q}_2\) (almost noise)
+
+- Why do we not care about \(\mathbf{q}_2\) ?
+
+- Variance of the data in this direction is very small- All data points have almost the same value in the \(\mathbf{q}_2\) direction
+
+[Diagram: image placeholder]
+
+- Lets consider orthonormal vectors \(\mathbf{q}_1\) and \(\mathbf{q}_2\) as a basis instead of \(\mathbf{p}_1\) and \(\mathbf{p}_2\) as the basis
+
+- We observe that all the points have a very small component in the direction of \(\mathbf{q}_2\) (almost noise)
+
+- In general, we are interested in representing the data using fewer dimensions such that
+
+- the data has high variance along these dimensions
+- the dimensions are linearly independent (uncorrelated)
+
+- PCA preserves the geometrical locality of the transformed data with respect to original data
+
+===== Page 18 =====
+
+35
+
+## PCA for Dimension Reduction
+
+Given: Data with \(N\) samples, \(\mathcal{D} = \{\mathbf{x}_n\}_{n = 1}^N,\mathbf{x}_n\in \mathbb{R}^d\)
+
+1. Construct a data matrix \(\mathbf{X}\) such that \(\mathbf{X}\in \mathbb{R}^{d\times N}\)
+
+Each column of the matrix \(\mathbf{X}\) corresponds to 1 sample
+
+2. Compute a covariance matrix \(\Sigma = \mathrm{COV}(\mathbf{X}) = \frac{1}{N - 1}\sum_{n = 1}^{N}(\mathbf{x}_n - \mu)(\mathbf{x}_n - \mu)^T\)
+
+3. Perform the eigen analysis of covariance matrix \(\Sigma\)
+
+\[\Sigma \mathbf{q}_i = \lambda_i\mathbf{q}_i\quad \forall i = 1,2,\dots,d\]
+
+As covariance matrix is symmetric matrix,
+
+Each eigenvalues \(\lambda_{i}\) are distinct and non- negative
+
+Theorem 1: The eigenvectors of a matrix \(\Sigma \in \mathbb{R}^{d\times d}\) having distinct eigenvalues are linearly independent
+
+Eigenvectors \(\mathbf{q}_i\) corresponding to each eigenvalues are orthonormal vectors
+
+Eigenvalues indicate the strength of eigenvectors or variance of projected data in the direction of eigen vector
+
+===== Page 19 =====
+
+23-01-2026
+
+## PCA for Dimension Reduction
+
+In general, we are interested in representing the data using fewer dimensions such that the data has high variance along these dimensions
+
+Idea: Select \(l\) out of \(d\) orthonormal basis vectors (eigenvectors) that contain high variance of data (i.e. more information content)
+
+4. Rank order the eigenvalues \((\lambda_{i}^{\prime}s)\) such that \(\lambda_{1}\geq \lambda_{2}\geq \ldots \geq \lambda_{d}\)
+
+Based on the Definition 1, consider the \(l\) \((l< < d)\) eigenvectors corresponding to \(l\) significant eigenvalues
+
+Definition 1: Let \(\lambda_{1},\lambda_{2},\ldots ,\lambda_{d}\) be the eigenvalues of an \(d\times d\) matrix A. \(\lambda_{1}\) is called the dominant (significant) eigenvalue of A if \(|\lambda_{i}|\geq |\lambda_{i}|\) \(i = 1,2,\ldots ,d\)
+
+## PCA for Dimension Reduction
+
+In general, we are interested in representing the data using fewer dimensions such that the data has high variance along these dimensions
+
+4. Rank order the eigenvalues \((\lambda_{i}^{\prime}s)\) (descending order of \(\lambda_{i}^{\prime}s)\) such that \(\lambda_{1}\geq \lambda_{2}\geq \ldots \geq \lambda_{d}\)
+
+5. Consider the \(l\) \((l< < d)\) eigenvectors corresponding to \(l\) significant eigenvalues
+
+6. Project the \(\mathbf{x}_{n}\) onto each of the \(l\) directions (eigenvectors) to get reduced dimensional representation in terms of principal components
+
+\[a_{ni} = \mathbf{q}_i^\top \mathbf{x}_n \quad \forall i = 1,2,\ldots ,l\]
+
+\(a_{ni}\) is an \(i^{\text{th}}\) principal component of \(\mathbf{x}_{n}\)
+
+7. Thus, each training example \(\mathbf{x}_{n}\) is transformed to a new reduced dimensional representation \(\mathbf{a}_{n}\) by projecting on to \(l\) -orthonormal basis
+
+===== Page 20 =====
+
+23-01-2026
+
+## PCA for Dimension Reduction
+
+## Observations:
+
+The new reduced representation \(\mathbf{a}_n\) is uncorrelated The eigenvalue \(\lambda_{i}\) correspond to the variance of projected data on to \(i^{\text{th}}\) eigenvector (reduced representation or principal components)
+
+\[\sigma_{a_{i}}^{2} = \lambda_{i}\quad \forall i = 1,2,\dots,l\]
+
+## How to choose the number \(l\)
+
+Total variance \(\sigma_{i}^{2}\) : Sum of the variances of the projected data on all the directions
+
+\[\sigma_{i}^{2} = \sum_{i = 1}^{d}\sigma_{a_{i}}^{2} = \sum_{i = 1}^{d}\lambda_{i}\]
+
+Cumulative variance \(\sigma_{i}^{2}\) associated with \(l\) direction of projection: \(\sigma_{i}^{2} = \sum_{i = 1}^{l}\lambda_{i}\)
+
+\(95\%\) variance criterion: Choose \(l\) such that \(\sigma_{i}^{2}\geq 0.95\sigma_{i}^{2}\)
+
+Choose \(l\) such that \(\sigma_{i}^{2}\) should be minimum of 0.95 times \(\sigma_{i}^{2}\)
+
+## PCA for Dimension Reduction
+
+## Observations:
+
+The new reduced representation \(\mathbf{a}_n\) is uncorrelated The eigenvalue \(\lambda_{i}\) correspond to the variance of projected data on to \(i^{\text{th}}\) eigenvector (reduced representation or principal components) \(\sigma_{a_{i}}^{2} = \lambda_{i}\quad \forall i = 1,2,\dots,l\)
+
+## \(95\%\) variance criterion to choose the number \(l\)
+
+Compute total variance \(\sigma_{i}^{2}\) as sum of all the \(l\) eigen values Compute cumulative variance \(\sigma_{i}^{2}\) as sum of largest the \(l\) eigen values For the different values of \(l\) \((l = 1,2,\ldots)\) look at the value for \(\sigma_{i}^{2}\) Choose the first \(l\) for which the value of \(\sigma_{i}^{2}\) crosses 0.95 times the \(\sigma_{i}^{2}\)
+
+===== Page 21 =====
+
+23-01-2026
+
+## PCA for Dimension Reduction
+
+Since the strongest \(l\) directions are considered for obtaining reduced dimensional representation, it should be possible to reconstruct a good approximation of the original data
+- An approximation of original data, \(\hat{\mathbf{x}}_{n}\) is obtained as linear combination of the direction of projection \(\mathbf{q}_i\) , and the principal components, \(a_{nl}\)
+
+\[\hat{\mathbf{x}}_n = \sum_{i = 1}^{l}a_{ni}\mathbf{q}_i\]
+
+Note:
+
+If the data is projected onto all the eigenvectors, \(\mathbf{x}_n\) is transformed to a new representation \(\mathbf{a}_n\) with \(d\) - dimension
+- The new representation is uncorrelated
+
+===== Page 22 =====
+
+23.01-2026
+
+[Table]
+| Temperature | Humidity | Pressure | Rain | Moisture |
+|-------------|----------|----------|------|-----------|
+| 25.47 | 82.19 | 1036.35 | 6.75 | 0.00 |
+| 26.19 | 83.15 | 1037.60 | 1761.75 | 5.69 |
+| 25.17 | 85.34 | 1037.89 | 652.50 | 6.85 |
+| 24.30 | 87.69 | 1036.86 | 963.00 | 6.04 |
+| 24.07 | 87.65 | 1027.83 | 254.25 | 31.24 |
+| 21.21 | 95.95 | 1006.92 | 339.75 | 100.00 |
+| 23.49 | 96.17 | 1006.57 | 38.25 | 93.20 |
+| 21.79 | 98.59 | 1009.42 | 29.25 | 5.77 |
+| 25.09 | 88.33 | 991.65 | 4.50 | 4.29 |
+| 25.39 | 90.43 | 1009.66 | 112.50 | 3.62 |
+| 23.89 | 94.54 | 1009.27 | 735.75 | 3.76 |
+| 22.51 | 99.00 | 1009.80 | 607.50 | 4.03 |
+| 22.90 | 98.00 | 1009.90 | 717.75 | 3.83 |
+| 21.72 | 99.00 | 996.29 | 513.00 | 3.04 |
+| 23.18 | 98.97 | 800.00 | 195.75 | 3.00 |
+| 21.24 | 99.00 | 1009.21 | 474.75 | 3.05 |
+| 21.63 | 99.00 | 1008.89 | 409.50 | 3.00 |
+| 20.91 | 99.00 | 1008.89 | 1161.00 | 3.20 |
+| 23.67 | 97.80 | 1009.38 | 0.00 | 2.04 |
+| 24.53 | 92.90 | 1008.66 | 0.00 | 1.80 |
+
+Atmospheric Data:
+
+- \(N\) = Number tuples (data vectors) \(= 20\)
+- \(d\) = Number of attributes (dimension) \(= 5\)
+
+- Mean of each dimension:
+
+| Temperature | Humidity | Pressure | Rain | Moisture |
+|-------------|----------|----------|------|-----------|
+| 23.42 | 93.64 | 1003.55 | 448.88 | 14.4 |
+
+[Table repeated]
+
+Step1: Compute covariance matrix from original data matrix
+
+Covariance Matrix
+
+[Table]
+| 2.64 | -8.21 | 14.13 | 16.98 | -9.66 |
+| -8.21 | 35.05 | -117.00 | -459.95 | 13.34 |
+| 14.13 | -117.00 | 2478.61 | 5420.36 | 80.09 |
+| 16.98 | -459.95 | 5420.36 | 215276.95 | -2427.97 |
+| -9.66 | 13.34 | 80.09 | -2427.97 | 832.14 |
+
+===== Page 23 =====
+
+23-01-2026
+
+[Diagram: image placeholder]
+
+===== Page 24 =====
+
+23.89 94.54 1009.27 735.75 3.76 22.51 99.00 1009.80 607.50 4.03 22.90 98.00 1009.90 717.75 3.83 21.72 99.00 996.29 513.00 3.04 23.18 98.97 800.00 195.75 3.00 21.24 99.00 1009.21 474.75 3.05 21.63 99.00 1008.89 409.50 3.00 20.91 99.00 1008.89 1161.00 3.20 23.67 97.80 1009.38 0.00 2.04 24.53 92.90 1008.66 0.00 1.80
+
+Illustration: PCA for Dimension Reduction
+
+[Table]
+| Temperature | Humidity | Pressure | Rain | Moisture |
+|-------------|----------|----------|------|-----------|
+| 25.47 | 82.19 | 1036.35 | 6.75 | 0.00 |
+| 26.19 | 83.15 | 1037.60 | 1761.75 | 5.69 |
+| 25.17 | 85.34 | 1037.89 | 652.50 | 6.85 |
+| 24.30 | 87.69 | 1036.86 | 963.00 | 6.04 |
+| 24.07 | 87.65 | 1027.83 | 254.25 | 31.24 |
+| 21.21 | 95.95 | 1006.92 | 339.75 | 100.00 |
+| 23.49 | 96.17 | 1006.57 | 38.25 | 93.20 |
+| 21.79 | 98.59 | 1009.42 | 29.25 | 5.77 |
+| 25.09 | 88.33 | 991.65 | 4.50 | 4.29 |
+| 25.39 | 90.43 | 1009.66 | 112.50 | 3.62 |
+| 23.89 | 94.54 | 1009.27 | 735.75 | 3.76 |
+| 22.51 | 99.00 | 1009.80 | 607.50 | 4.03 |
+| 22.90 | 98.00 | 1009.90 | 717.75 | 3.83 |
+| 21.72 | 99.00 | 996.29 | 513.00 | 3.04 |
+| 23.18 | 98.97 | 800.00 | 195.75 | 3.00 |
+| 21.24 | 99.00 | 1009.21 | 474.75 | 3.05 |
+| 21.63 | 99.00 | 1008.89 | 409.50 | 3.00 |
+| 20.91 | 99.00 | 1008.89 | 1161.00 | 3.20 |
+| 23.67 | 97.80 | 1009.38 | 0.00 | 2.04 |
+| 24.53 | 92.90 | 1008.66 | 0.00 | 1.80 |
+
+Step1: Compute covariance matrix from original data matrix Covariance Matrix
+
+[Table]
+| 2.64 | -8.21 | 14.13 | 16.98 | -9.66 |
+| -8.21 | 35.05 | -117.00 | -459.95 | 13.34 |
+| 14.13 | -117.00 | 2478.61 | 5420.36 | 80.09 |
+| 16.98 | -459.95 | 5420.36 | 215276.95 | -2427.97 |
+| -9.66 | 13.34 | 80.09 | -2427.97 | 832.14 |
+
+Illustration: PCA for Dimension Reduction Eigen Values
+
+[Table]
+| 215443.33 | 2358.36 | 792.30 | 30.88 | 0.52 |
+
+Eigen Vectors
+[Table]
+| -0.0001 | 0.0056 | -0.0137 | 0.2498 | 0.9682 |
+| 0.0021 | -0.0448 | 0.0232 | -0.9669 | 0.2501 |
+| -0.0254 | 0.9946 | -0.0892 | -0.0469 | 0.0051 |
+| -0.9996 | -0.0244 | 0.0136 | -0.0007 | 0.0004 |
+| 0.0113 | 0.0906 | 0.9956 | 0.0218 | 0.0080 |
+
+[Diagram: image placeholder]
+
+Step2: Perform Eigen analysis on correlation matrix - Get eigenvalues and eigenvectors Step3: Sort the eigenvalues in descending order Step4: Arrange the eigenvectors in the descending order of their corresponding eigenvalues
+
+===== Page 25 =====
+
+23-01-2026
+
+[Diagram: image placeholder]
+
+===== Page 26 =====
+
+1
+
+[Diagram: image placeholder]
+
+## Illustration: PCA for Dimension Reduction
+
+Handwritten Digit Image [1]: Size of each image: \(28 \times 28\) Dimension after linearizing: 784 Total number of training examples: 5000 (500 per class)
+
+===== Page 27 =====
+
+23-01-2026
+
+<center>Illustration: PCA for Dimension Reduction</center>
+
+<center>Illustration: PCA for Dimension Reduction</center>
+
+===== Page 28 =====
+
+Illustration: PCA for Dimension Reduction
+
+- Handwritten Digit Image:
+- Leading 154 Eigenvalues
+
+[Diagram: image placeholder]
+
+===== Page 29 =====
+
+23-01-2026
+
+## Summery: Dimensionality Reduction
+
+This technique encodes (transforms) the original representation of data into a reduced or compressed representation of the original data Principal component analysis (PCA) is one of the popular and effective methods used to perform lossy dimensionality reduction Note: PCA is not dimensionality reduction technique PCA can be used to obtain uncorrelated reduced dimensional representation of data OR uncorrelated transformed (encoded) representation with the number of dimension same as original data Dimension reduction using PCA is referred as unsupervised dimension reduction

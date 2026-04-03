@@ -1,0 +1,328 @@
+Here is the text extracted from the provided PDF file, converted to match the original content and formatting as closely as possible.
+
+---
+
+**[Page 1]**
+
+13-01-2026
+
+# Data Preprocessing Data Cleaning: Handling Missing Values, Noisy Data and Outliers
+
+## Data Cleaning (Data Cleansing)
+
+- Real world data are tend to be incomplete, noisy and inconsistent
+- Data cleaning routines attempt to identify missing values, fill in missing values, smooth out noise while identifying outliers and correct inconsistencies in the data
+
+> 80 percent of a data scientist's valuable time is spent simply finding, cleansing, and organizing data, leaving only 20 percent to actually perform analysis...
+>
+> *IBM Data Analytics*
+
+- One of the biggest data cleaning task is handling missing values
+
+---
+
+**[Page 2]**
+
+13-01-2026
+
+## Data Cleaning: Missing Values
+
+Many tuple (records) have no recorded value for several attributes
+
+*[image description: placeholder for image at coordinates [291, 199, 678, 354]]*
+
+## Data Cleaning: Missing Values
+
+Many tuple (records) have no recorded value for several attributes
+
+- Identifying missing values:
+    - When Pandas library for python is used, it detect the missing values as "NaN" [1]
+    - It automatically consider "blank" in the attribute value, "NaN/nan/NAN" in the attribute value, "NA" in the attribute value, "n/a" in the attribute value, "NULL/null" in the attribute value as NaN
+
+**Important note:** If any numeric attribute have the value 0 (zero), then it is not a missing value
+- If it is not correct value, then it is simply a noise
+
+---
+
+**[Page 3]**
+
+*[Page contains a long sequence of numbers, likely a formatting artifact or line numbering. Extracted as is:]*
+
+1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 3 1 1 1 1 1 1 1 1 1 1 4 1 1 1 1 1 1 1 1 1 5 1 1 1 1 1 1 1 1 1 6 1 1 1 1 1 1 1 1 1 7 1 1 1 1 1 1 1 1 1 8 1 1 1 1 1 1 1 1 1 9 1 1 1 1 1 1 1 1 1 10 1 1 1 1 1 1 1 1 1 11 1 1 1 1 1 1 1 1 12 1 1 1 1 1 1 1 1 1 13 1 1 1 1 1 1 1 1 1 14 1 1 1 1 1 1 1 1 1 15 1 1 1 1 1 1 1 1 1 16 1 1 1 1 1 1 1 1 1 17 1 1 1 1 1 1 1 1 1 18 1 1 1 1 1 1 1 1 1 19 1 1 1 1 1 1 1 1 1 20 1 1 1 1 1 1 1 1 1 21 1 1 1 1 1 1 1 1 1 22 1 1 1 1 1 1 1 1 1 23 1 1 1 1 1 1 1 1 1 24 1 1 1 1 1 1 1 1 1 25 1 1 1 1 1 1 1 1 1 26 1 1 1 1 1 1 1 1 1 27 1 1 1 1 1 1 1 1 1 28 1 1 1 1 1 1 1 1 1 29 1 1 1 1 1 1 1 1 1 30 ... *[continues similarly to 154]*
+
+---
+
+**[Page 4]**
+
+13-01-2026
+
+## Methods to Handle Missing Values
+
+**Fill in the missing values (imputing values) manually:**
+- Time consuming
+- Not feasible given a large data set with many missing values
+
+**Use a global constant to fill in missing value (Imputing global constant):**
+- Replace all missing attribute values by a same constant
+- Imputed value may not be correct
+
+## Methods to Handle Missing Values
+
+**Use attribute mean/median/mode to fill in the missing value (mean/median/mode imputation):**
+- Applicable to numeric data
+- Centre of the data won't change
+
+| Dates | Station Id | Temperature | Humidity | Rain |
+|-------|------------|-------------|----------|------|
+| 08-07-2018 | t10 | 25.46875 | 82.1875 | 6.75 |
+| 09-07-2018 | t10 | 26.19298 | NaN | 1762 |
+| 10-07-2018 | t10 | 25.170218 | 85.340436 | 52.5 |
+| 11-07-2018 | t10 | NaN | 87.68657963 | 0 |
+| 08-07-2018 | t11 | 23.53846 | 61.92308 | 3 |
+| 09-07-2018 | t11 | 26.8494 | NaN | 15 |
+| 10-07-2018 | t11 | NaN | 75.07463135 | 83 |
+| 11-07-2018 | t11 | 27.35915 | 76.02113197 | 69 |
+| 23-07-2018 | t12 | NaN | 94.4065107 | 1 |
+| 24-07-2018 | t12 | 24.16197 | 97.669014 | 38.8 |
+| 25-07-2018 | t12 | 25.29323 | 94.84211 | 1366 |
+| 26-07-2018 | t12 | 22.19718998 | 64 | ? |
+
+---
+
+**[Page 5]**
+
+*[Another page of similar numeric sequences, omitted for brevity, ending with "... 170 1 1 1"]*
+
+---
+
+**[Page 6]**
+
+13-01-2026
+
+## Methods to Handle Missing Values
+
+**Filling with local mean/median/mode:**
+- Use attribute mean/median/mode of all samples belonging to a group (class) to fill in the missing value
+- Applicable to numeric data
+- Centre of the data of a group won't change
+
+*[image description: coordinates [208, 270, 464, 446]]*
+*[image description: coordinates [481, 270, 783, 446]]*
+
+## Methods to Handle Missing Values
+
+**Filling with local mean/median/mode:**
+- Use attribute mean/median/mode of all samples belonging to a group (class) to fill in the missing value
+- Applicable to numeric data
+- Centre of the data of a group won't change
+
+*[image description: coordinates [208, 705, 464, 881]]*
+
+---
+
+**[Page 7]**
+
+13-01-2026
+
+## Methods to Handle Missing Values
+
+**Filling with local mean/median/mode:**
+- Use attribute mean/median/mode of all samples belonging to a group (class) to fill in the missing value
+- Applicable to numeric data
+- Centre of the data of a group won't change
+- However, it does not preserve the relationship with other variables
+
+| Dates | Station Id | Temperature | Humidity | Rain |
+|-------|------------|-------------|----------|------|
+| 08-07-2018 | 110 | 25.46875 | 82.1875 | 6.75 |
+| 09-07-2018 | 110 | 26.19298 | NaN | 1762 |
+| 10-07-2018 | 110 | 25.170218 | 85.340436 | 52.5 |
+| 11-07-2018 | 110 | 25.612 | 87.68657963 | 0 |
+| 06-07-2018 | 110 | 23.53846 | 61.92308 | 3 |
+| 09-07-2018 | 110 | 26.8494 | NaN | 15 |
+| 10-07-2018 | 110 | 25.916 | 75.07463135 | 83 |
+| 11-07-2018 | 110 | 27.35915 | 76.02113197 | 69 |
+| 12-07-2018 | 110 | 24.16197 | 97.669014 | 38.8 |
+| 25-07-2018 | 110 | 25.29323 | 94.84211 | 1366 |
+| 26-07-2018 | 110 | 22.19718998 | 64 | ? |
+
+*(Second table similar)*
+
+## Methods to Handle Missing Values
+
+**Use the values from the previous/next record (within a group) to fill in missing value (Padding)**
+- Useful only when the dominate understanding is good
+
+| Dates | Station Id | Temperature | Humidity | Rain |
+|-------|------------|-------------|----------|------|
+| 08-07-2018 | 110 | 25.46875 | 82.1875 | 6.75 |
+| 09-07-2018 | 110 | 26.19298 | NaN | 1762 |
+| 10-07-2018 | 110 | 25.170218 | 85.340436 | 52.5 |
+| 11-07-2018 | 110 | NaN | 87.68657963 | 0 |
+| 06-07-2018 | 110 | 23.53846 | 61.92308 | 3 |
+| 09-07-2018 | 110 | 26.8494 | NaN | 15 |
+| 10-07-2018 | 110 | 25.916 | 75.07463135 | 83 |
+| 11-07-2018 | 110 | 27.35915 | 76.02113197 | 69 |
+| 12-07-2018 | 110 | 24.16197 | 97.669014 | 38.8 |
+| 25-07-2018 | 110 | 25.29323 | 94.84211 | 1366 |
+| 26-07-2018 | 110 | 22.19718998 | 64 | ? |
+
+*(After padding table)*
+
+If the data is categorical or text, one can replace the missing values by most frequent observations
+
+---
+
+**[Page 8]**
+
+13-01-2026
+
+## Methods to Handle Missing Values
+
+**Use most probable value to fill the missing value:**
+- Use interpolation technique to predict the missing value
+- Linear interpolation is achieved by geometrically rendering a straight line between two adjacent points on a graph or plane
+- The simplest method, which connects two adjacent points with a straight line
+
+Let \([x_{1}, y_{1}]^{\mathrm{T}}\) and \([x_{2}, y_{2}]^{\mathrm{T}}\) be the two points in a 2-dimensional space
+
+Let \([x, y]^{\mathrm{T}}\) be another point in the same 2-dimensional space where the value of \(y\) is unknown (missing)
+
+The formula for a value \(y\) at \(x\) between \([x_{1}, y_{1}]^{\mathrm{T}}\) and \([x_{2}, y_{2}]^{\mathrm{T}}\) is
+
+\[y = y_{1} + (x - x_{1})\frac{y_{2} - y_{1}}{x_{2} - x_{1}}\]
+
+## Methods to Handle Missing Values
+
+**Use most probable value to fill the missing value:**
+- Use interpolation technique to predict the missing value
+- Linear interpolation is achieved by geometrically rendering a straight line between two adjacent points on a graph or plane
+- Interpolation happens column wise
+- Popular strategy
+- It may or may not preserve the relationship with other variables
+
+---
+
+**[Page 9]**
+
+13-01-2026
+
+## Methods to Handle Missing Values
+
+**Use most probable value to fill the missing value:**
+- Use regression techniques to predict the missing value (regression imputation)
+
+Let \(y_{1}, y_{2}, \ldots, y_{d}\) be a set of \(d\) attributes
+
+Regression (multivariate): The \(n^{\text{th}}\) value is predicted as
+
+\[x_{n} = f(y_{n1}, y_{n2}, \ldots, y_{nd})\]
+
+*[image description: coordinates [400, 272, 589, 328]]*
+
+Linear regression (multivariate): \(x_{n} = w_{1}y_{n1} + w_{2}y_{n2} + \ldots + w_{d}y_{nd}\)
+
+## Methods to Handle Missing Values
+
+**Use most probable value to fill the missing value:**
+- Use regression techniques to predict the missing value (regression imputation)
+
+Let \(y_{1}, y_{2}, \ldots, y_{d}\) be a set of \(d\) attributes
+
+Regression (multivariate): The \(n^{\text{th}}\) value is predicted as
+
+\[x_{n} = f(y_{n1}, y_{n2}, \ldots, y_{nd})\]
+
+| Dates | Station Id | Temperature | Humidity | Rain |
+|-------|------------|-------------|----------|------|
+| 08-07-2018 | 110 | 25.46875 | 82.1875 | 6.75 |
+| 09-07-2018 | 110 | 26.19298 | NaN | 1762 |
+| 10-07-2018 | 110 | 25.170218 | 85.340436 | 52.5 |
+| 11-07-2018 | 110 | NaN | 87.68657963 | 0 |
+| 08-07-2018 | 111 | 23.53846 | 61.92308 | 3 |
+| 09-07-2018 | 111 | 26.8494 | NaN | 15 |
+| 10-07-2018 | 111 | NaN | 75.07463135 | 83 |
+| 11-07-2018 | 111 | 27.35915 | 76.02113197 | 69 |
+| 10-07-2018 | 112 | NaN | 94.4065107 | 1 |
+| 11-07-2018 | 112 | 24.16197 | 97.669014 | 38.8 |
+| 12-07-2018 | 112 | 25.29323 | 94.84211 | 1366 |
+| 13-07-2018 | 112 | 22.19718998 | 64 | ? |
+
+Temperature \(= f\)(Humidity, Rain)
+Temperature \(= w_{T1}\) Humidity \(+ w_{T2}\) Rain
+
+Humidity \(= f\)(Temperature, Rain)
+Humidity \(= w_{H1}\) Temperature \(+ w_{H2}\) Rain
+
+---
+
+**[Page 10]**
+
+1.
+
+*(Likely a page number or list start)*
+
+---
+
+**[Page 11]**
+
+13-01-2026
+
+## Outlier Detection
+
+- Compute first quartile (Q1) and third quartile (Q3) for an attribute
+- Compute the interquartile range (IQR) as IQR = Q3 - Q1 for that attribute
+- Compute
+    \[- \text{Lower Bound} = |Q1 - (1.5 \times IQR)|\]
+    \[- \text{Upper Bound} = |Q3 + (1.5 \times IQR)|\]
+- Detect attribute value as outlier if
+    - it is less than Lower Bound OR
+    - it is larger than Upper Bound
+
+## Outlier Detection
+
+Box plots are the popular way of visualising distribution
+
+*[image description: coordinates [222, 610, 742, 789]]*
+
+Lower bound: |Q1 - (1.5 x IQR)|
+Upper bound: |Q3 + (1.5 x IQR)|
+
+Outliers: Any datapoint less than the lower bound and larger than the upper bound
+
+---
+
+**[Page 12]**
+
+13-01-2026
+
+# Outlier Detection and Replacing with Centre of Tendency
+
+- Compute first quartile (Q1) and third quartile (Q3) for an attribute
+- Compute the interquartile range (IQR) as IQR = Q3 - Q1 for that attribute
+- Compute
+    \[- \text{Lower Bound} = |Q1 - (1.5 \times IQR)|\]
+    \[- \text{Upper Bound} = |Q3 + (1.5 \times IQR)|\]
+- Detect attribute value as outlier if
+    - it is less than Lower Bound OR
+    - it is larger than Upper Bound
+- Replace these outlier values with mean/median/mode of the attribute
+
+**Important note:** If the outliers are due to noise, then it is better to replace
+
+Domain knowledge is very important
+
+## Summary of Data Cleaning
+
+- \(80\%\) of data analyst's time spent in cleaning that data
+- Data cleaning routines attempt to identify missing values, fill in missing values, smooth out noise while identifying outliers
+- One of the biggest data cleaning task is handling missing values
+- Among the different methods for filling the missing values
+    - Filling by central tendency (mean/median/mode)
+    - Filling by interpolation
+    - Filling by regression
+    - are popular methods
+- Outliers can be detected using quartiles and IQR
+- Detected outliers can be replaced by mean/median/mode
+
+---

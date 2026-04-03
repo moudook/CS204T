@@ -1,0 +1,178 @@
+===== Page 1 =====
+
+1
+
+## Data Transformation
+
+- The data are transformed or consolidated into the forms appropriate for data modelling using machine learning
+
+- Data Transformation involve- Normalization and standardization- Data reduction
+
+===== Page 2 =====
+
+3
+
+## Attribute Normalization
+
+- In the context of machine learning, it is termed as feature normalization- An attribute is normalized by scaling its value so that they fall within a small specified range (for example 0.0 to 1.0)- Normalization is particularly useful for classification algorithms involving distance measurements and clustering- For distance-based approaches, normalization helps prevent attributes with large ranges from overweighting attributes with smaller ranges
+
+===== Page 3 =====
+
+16- 01- 2026
+
+image[[104, 108, 892, 451]]
+
+
+===== Page 4 =====
+
+16- 01- 2026
+
+image[[104, 108, 890, 451]]
+
+## Attribute Normalization:
+
+Two types of attribute normalization: Min- Max normalization z- score normalization (standardization)
+
+===== Page 5 =====
+
+9
+
+## Attribute Normalization: Min-Max Normalization
+
+- It performs a linear transformation on the original data- The transformed data is the scaled version of the original data so that they fall within a small specified range- Each numeric attributes in a data are normalised separately
+
+Steps:
+
+- Compute minimum \((mn_{A})\) and maximum \((mx_{A})\) values of an attribute A- Specify the new minimum \((new\_ mn_{A})\) and new maximum range \((new\_ mx_{A})\) - Min-Max normalization maps a value, \(x\) of the attribute A to \(\hat{x}\) in the specified range by computing
+
+\[\hat{x} = \frac{x - mn_{A}}{mx_{A} - mn_{A}} (new\_ mx_{A} - new\_ mn_{A}) + new\_ mn_{A}\]
+
+===== Page 6 =====
+
+16- 01- 2026
+
+## Attribute Normalization: Min-Max Normalization
+
+When new minimum (new \(m n_{A}\) ) and new maximum range (new \(m x_{A}\) ) is 0 and 1 respectively, then the data is scaled to 0.0 to 1.0 range
+
+Min- Max normalization maps a value, \(x\) of the attribute A to \(\hat{x}\) in the 0.0 to 1.0 range by computing
+
+\[\hat{x} = \frac{x - m n_{A}}{m x_{A} - m n_{A}}\]
+
+
+===== Page 7 =====
+
+13
+
+image[[104, 108, 892, 454]]
+
+
+===== Page 8 =====
+
+15
+
+image[[104, 108, 892, 454]]
+
+
+===== Page 9 =====
+
+16- 01- 2026
+
+## Min-Max Normalization during Model Building
+
+Model building and prediction using machine learning involve two stages:
+
+Training stage: Model building Test stage: Prediction using the built model
+
+Training stage: Normalize each attribute using Min- Max normalization by using the minimum and maximum values from respective attributes
+
+Test stage: Normalize each test data vectors (samples) using the minimum and maximum values from respective attributes obtained during training stage
+
+image[[143, 333, 683, 451]]
+
+## Attribute Normalization: Min-Max Normalization
+
+Min- Max normalization preserves the relationship among the original data values
+
+It is useful when data has varying ranges among attributes It is useful when machine learning (ML) algorithms we are using does not make any assumption about distribution of data
+
+It is useful when the actual minimum and maximum values for the attribute is known
+
+Disadvantage: "out- of- bound" error if a future input case for normalization falls outside the original range of attribute A
+
+This situation arises when the actual minimum and maximum of attribute A is unknown
+
+===== Page 10 =====
+
+19
+
+## Attribute Normalization: z-score Normalization (Data Standardization)
+
+The process of rescaling one or more attributes so that the transformed data have 0 mean and unit variance i.e. standard deviation of 1
+
+Standardization assumes that data is coming from Gaussian distribution
+
+This assumption does not strictly have to be true, but this technique is more effective if your attribute distribution is Gaussian
+
+In this process, values of an attribute, A, are normalized based on the mean and standard deviation of A
+
+The value, \(x\) of the attribute A is normalised to \(\hat{x}\) by computing
+
+\[\hat{x} = \frac{x - \mu_{\mathrm{A}}}{\sigma_{\mathrm{A}}}\qquad \mu_{\mathrm{A}}:\mathrm{mean~of~attribute~A}\] \[\qquad \sigma_{\mathrm{A}}:\mathrm{standard~deviation~of~attribute~A}\]
+
+===== Page 11 =====
+
+16-01-2026
+
+
+
+<center>Illustration of z-score Normalization</center>
+
+
+===== Page 12 =====
+
+16- 01- 2026
+
+image[[104, 108, 890, 454]]
+
+
+===== Page 13 =====
+
+16- 01- 2026
+
+image[[106, 108, 890, 454]]
+
+## z-score Normalization during Model Building
+
+Model building and prediction using machine learning involve two stages:
+
+Training stage: Model building Test stage: Prediction using the built model
+
+Training stage: Normalize each attribute using z- score normalization by using the mean and standard deviation from respective attributes
+
+Test stage: Normalize each data vectors (samples) using the mean and standard deviation from respective attributes obtained during training stage
+
+
+===== Page 14 =====
+
+1
+
+## Attribute Normalization: z-score Normalization (Data Standardization)
+
+This method of normalization is useful
+
+when the actual minimum and maximum of attribute are unknown when there are outliers that dominates the Min- Max normalization when data follows Gaussian distribution (symmetric distribution)
+
+This method of normalization is useful when the ML algorithms make any assumptions of Gaussian distribution
+
+## Summary: Data Normalization
+
+Data normalization (feature or attribute normalization) is one of the data transformation technique that is useful of data modelling
+
+Normalization:
+
+Each attribute is normalised by scaling its value so that they fall within a small specified range (for example 0.0 to 1.0) Min- Max normalization It is useful when data has varying ranges among attributes
+
+Standardization (z- score normalization):
+
+The process of rescaling one or more attributes so that the transformed data have 0 mean and unit variance i.e. standard deviation of 1 Standardization assumes that data follows a Gaussian distribution It is useful when the actual minimum and maximum of attribute are unknown

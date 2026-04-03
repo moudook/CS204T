@@ -1,0 +1,283 @@
+1
+
+## Data Transformation
+
+- The data are transformed or consolidated into the forms appropriate for data modelling using machine learning
+
+- Data Transformation involve- Normalization and standardization- Data reduction
+
+===== Page 2 =====
+
+3
+
+## Data Reduction
+
+Data Reduction- Data reduction techniques are applied to obtain a reduced representation of the dataset that is much smaller in volume, yet closely maintain the integrity of the original data- The pattern mining on the reduced dataset should produce the same or almost same analytical results- Reducing dimension is a kind of data transformation- Different strategies:  - Attribute subset selection (feature selection):  - Irrelevant, weekly relevant or redundant attributes (dimensions) are detected and removed  - Dimensionality reduction:  - Encoding mechanisms are used to reduce the dataset size
+
+===== Page 3 =====
+
+5
+
+## Data Reduction: Attribute (Feature) Subset Section
+
+In the context of machine learning, it is termed as feature subset selection- It involves detecting and removing the irrelevant or redundant features
+
+===== Page 4 =====
+
+20-01-2026
+
+## Redundancy
+
+Sources of redundancy:
+
+Sources of redundancy:- An attribute may be redundant, if it can be derived from another attribute or set of attributes- Example: Attribute "Total Marks" derived from Marks from each courses- Inconsistency in the attribute naming can also cause redundancy in resulting data sets- Example: (1) registration_id and roll_num (2) customer_id and customer_num
+
+## Redundancy Between Attributes
+
+Two attributes may be related or dependent- Detected by the correlation analysis- Correlation analysis measures how strongly one attribute implies (related) to other, based on available data- Correlation analysis for numerical attributes:  - Compute correlation coefficient between two attributes A and B (e.g. Pearson's product moment coefficient i.e. Pearson's correlation coefficient)- Correlation analysis for categorical attributes:  - Correlation (relationship) between two categorical attributes A and B can be discovered by \(\chi^2\) (chi- square) test
+
+===== Page 5 =====
+
+1
+
+# Redundancy Between Attributes: Pearson's correlation coefficient
+
+Pearson's correlation coefficient \((\rho_{\mathrm{AB}})\)
+
+\[\rho_{\mathrm{AB}} = \frac{\frac{1}{N}\sum_{i = 1}^{N}(a_{i} - \mu_{\mathrm{A}})(b_{i} - \mu_{\mathrm{B}})}{\sigma_{\mathrm{A}}\sigma_{\mathrm{B}}} = \frac{\mathrm{Cov}(\mathrm{A},\mathrm{B})}{\sigma_{\mathrm{A}}\sigma_{\mathrm{B}}}\]
+
+N: number of tuples (samples)
+
+\(a_{i}\) and \(b_{i}\) : respective values of attribute A and attribute B in data vector \(i\)
+
+\(\mu_{\mathrm{A}}\) and \(\mu_{\mathrm{B}}\) : respective mean values of attribute A and attribute B
+
+\(\sigma_{\mathrm{A}}\) and \(\sigma_{\mathrm{B}}\) : respective standard deviation of A and B
+
+Cov(A,B): Covariance between A and B
+
+Note: \(- 1\leq \rho_{\mathrm{AB}}\leq +1\)
+
+| Years of experience (x) | Salary (in Rs 1000) (y) |
+|-------------------------|--------------------------|
+| 3                       | 30                       |
+| 8                       | 57                       |
+| 9                       | 64                       |
+| 13                      | 72                       |
+| 3                       | 36                       |
+| 6                       | 43                       |
+| 11                      | 59                       |
+| 2                       | 19                       |
+| 1                       | 20                       |
+| 16                      | 83                       |
+
+## Redundancy Between Attributes: Pearson's correlation coefficient
+
+If \(\rho_{\mathrm{AB}}\) is greater than 0, then attributes A and B are positively correlated
+
+The values of A increases as the values of B increases or vice versa
+
+The higher the value, the stronger the correlation
+
+If \(\rho_{\mathrm{AB}}\) is equal to 0, then attributes A and B have no correlation between them (may be independent)
+
+If \(\rho_{\mathrm{AB}}\) is less than 0, then attributes A and B are negatively correlated
+
+The values of A increases as the values of B decreases or vice versa Each attribute discourages the other The higher the value (absolute value), the stronger the correlation
+
+A higher correlation value may indicate that A (or B) may be removed as a redundancy
+
+Scatter plots can also be use to view correlation between the numerical attributes
+
+===== Page 6 =====
+
+2020-01-2026
+
+## Redundancy Between Attributes: Pearson's correlation coefficient
+
+Assumption:
+
+Both attributes (variables) should be normally distributed (normally distributed variables (normal distribution) have a bell- shaped curve) Linearity: The two attributes have linear relationship Homoscedasticity: Data is equally distributed about the regression line.
+
+Scatter plots can also be use to view correlation between the numerical attributes
+
+## Illustration of Pearson's Correlation Coefficient
+
+| Years of experience (x) | Salary (in Rs 1000) (y) |
+|-------------------------|--------------------------|
+| 3                       | 30                       |
+| 8                       | 57                       |
+| 9                       | 64                       |
+| 13                      | 72                       |
+| 3                       | 36                       |
+| 6                       | 43                       |
+| 11                      | 59                       |
+| 2                       | 19                       |
+| 1                       | 20                       |
+| 16                      | 83                       |
+
+<center>- The two attributes have linear relationship </center>
+
+Data is equally distributed about the regression line (roughly)
+
+===== Page 7 =====
+
+2010-01-2026
+
+## Illustration of Pearson's Correlation Coefficient
+
+Pima-Indians-Diabetes Dataset [1] Scatter plot between BMI (A) and Age (B)
+
+===== Page 8 =====
+
+20-01-2026
+
+## Redundancy Between Attributes: Spearman Rank Correlation
+
+Rank correlation between variables: Statistical dependence between the rankings of two variables The values the variables take should be at least ordinal The values in the attributes should be converted into ranks of the values (ordinal values), if the attribute is not ordinal Spearman rank correlation is a non- parametric measure of rank correlation between two attributes (variables) As it is non- parametric measure, it does not carry any assumptions about the distribution of the data The Spearman correlation coefficient is defined as the Pearson correlation coefficient between the rank variables
+
+## Redundancy Between Attributes: Spearman Rank Correlation
+
+Spearman correlation coefficient \((\rho_{\mathrm{R}_{\mathrm{A}},\mathrm{R}_{\mathrm{B}}})\)
+
+\[\rho_{\mathrm{R}_{\mathrm{A}},\mathrm{R}_{\mathrm{B}}} = \frac{\mathrm{Cov}(\mathrm{R}_{\mathrm{A}},\mathrm{R}_{\mathrm{B}})}{\sigma_{\mathrm{R}_{\mathrm{A}}}\sigma_{\mathrm{R}_{\mathrm{B}}}}\]
+
+\(\mathrm{R}_{\mathrm{A}}\) and \(\mathrm{R}_{\mathrm{B}}\) : ranks of attribute A and attribute B \(\sigma_{\mathrm{R}_{\mathrm{A}}}\) and \(\sigma_{\mathrm{R}_{\mathrm{B}}}\) : respective standard deviation of ranks of A and B Cov(R, R): Covariance between the ranks of A and B
+
+Only if all \(N\) ranks are distinct integers, then it can be computed using the popular formula
+
+\[\rho_{\mathrm{R}_{\mathrm{A}},\mathrm{R}_{\mathrm{B}}} = 1 - \frac{6\sum_{i = 1}^{N}d_{i}^{2}}{N(N^{2} - 1)}\] 
+
+\(N\): number of tuples  
+\(d_{i}\): difference between the rank values of A and B in tuple \(i\)  
+
+\[-1\leq \rho_{\mathrm{R}_{\mathrm{A}},\mathrm{R}_{\mathrm{B}}}\leq +1\]
+
+===== Page 9 =====
+
+20-01-2026
+
+# Redundancy Between Attributes: Spearman Rank Correlation
+
+Pearson's correlation assesses linear relationships Spearman's correlation assesses monotonic relationships (whether linear or not)
+
+# Illustration of Spearman's Correlation Coefficient
+
+| Years of experience (x) | Salary (in Rs 1000) (y) | Rx | Ry |
+|-------------------------|--------------------------|----|----|
+| 3                       | 30                       | 2  | 2  |
+| 8                       | 57                       | 8  | 5  |
+| 9                       | 64                       | 9  | 7  |
+| 13                      | 72                       | 10 | 8  |
+| 3                       | 36                       | 2  | 3  |
+| 6                       | 43                       | 6  | 4  |
+| 11                      | 59                       | 7  | 6  |
+| 2                       | 19                       | 3  | 1  |
+| 1                       | 20                       | 1  | 2  |
+| 16                      | 83                       | 9  | 10 |
+
+Convert the values of both attribute into rank values
+
+===== Page 10 =====
+
+201-01-2026
+
+Illustration of Spearman's Correlation Coefficient
+
+| Temp (x) | Humidity (y) | Rx | Ry |
+|----------|--------------|----|----|
+| 25.4     | 78.2         | 19 | 14 |
+| 26.1     | 83.1         | 21 | 15 |
+| 25.1     | 85.3         | 17 | 12 |
+| 24.3     | 87.6         | 9  | 10 |
+| 24.0     | 87.6         | 5  | 9  |
+| 21.2     | 95.9         | 1  | 19 |
+| 23.4     | 96.1         | 7  | 10 |
+| 21.7     | 98.5         | 3  | 12 |
+| 25.0     | 88.3         | 16 | 11 |
+| 25.3     | 90.4         | 18 | 13 |
+| 23.8     | 94.5         | 8  | 8  |
+| 22.5     | 99.0         | 4  | 14 |
+| 22.9     | 98.0         | 5  | 11 |
+| 21.7     | 99.0         | 2  | 14 |
+| 23.1     | 98.9         | 6  | 13 |
+
+# Summary: Correlation Between Numerical Attributes
+
+- Pearson's correlation coefficient is applied on the two continuous valued attributes- Spearman's correlation coefficient is applied on the two ranked valued (ordinal) discrete attributes
+
+| ρ range in positive correlation | ρ range in negative correlation | Correlation between A and B |
+|--------------------------------|--------------------------------|------------------------------|
+| 0.0                            | 0.0                            | None                         |
+| (0.0 - 0.1)                    | (-0.0 - -0.1)                  | Weak                         |
+| (0.1 - 0.3)                    | (-0.1 - -0.3)                  | Moderate                     |
+| (0.3 - 0.5)                    | (-0.3 - -0.5)                  | Strong                       |
+| (0.5 - 1.0)                    | (-0.5 - -1.0)                  | Very Strong                  |
+| 1.0                            | -1.0                           | Perfect                      |
+
+NOTE: Correlation between the attributes does not imply the causality Granger Causality
+
+Reading Assignment
+
+===== Page 11 =====
+
+21
+
+## Data Reduction: Attribute (Feature) Subset Section
+
+In the context of machine learning, it is termed as feature subset selection
+
+Irrelevant or redundant features are detected using correlation analysis
+
+Attribute subset section for supervised learning:
+
+Perform the correlation analysis between each attribute and target attribute Classification: Target attribute is class label attribute Regression: Target attribute is attribute corresponding to output variable Drop the attributes that are less correlated with target attribute.
+
+## Data Reduction: Attribute (Feature) Subset Section
+
+| Temperature | Humidity | Pressure | Rain |
+|-------------|----------|----------|------|
+| 25.4        | 78.2     | 1036.35  | 6.75 |
+| 26.1        | 83.1     | 1037.60  | 1761.75 |
+| 25.1        | 85.3     | 1037.89  | 652.50 |
+| 24.3        | 87.6     | 1036.86  | 963.00 |
+| 24.0        | 87.6     | 1027.83  | 254.25 |
+| 21.2        | 95.9     | 1006.92  | 339.75 |
+| 23.4        | 96.1     | 1006.57  | 38.25 |
+| 21.7        | 98.5     | 1009.42  | 29.25 |
+| 25.0        | 88.3     | 991.65   | 4.50 |
+| 25.3        | 90.4     | 1009.66  | 112.50 |
+| 23.8        | 94.5     | 1009.27  | 735.75 |
+| 22.5        | 99.0     | 1009.80  | 607.50 |
+| 22.9        | 98.0     | 1009.90  | 717.75 |
+| 21.7        | 99.0     | 996.29   | 513.00 |
+| 23.1        | 98.9     | 800.00   | 195.75 |
+| 21.2        | 99.0     | 1009.21  | 474.75 |
+| 21.6        | 99.0     | 1008.89  | 409.50 |
+| 20.9        | 99.0     | 1008.89  | 1161.00 |
+| 23.6        | 97.8     | 1009.38  | 0.00 |
+| 24.5        | 92.9     | 1008.66  | 0.00 |
+
+Perform the correlation analysis between each attribute and target attribute
+
+Drop the attributes that are less correlated with target attribute
+
+Example:
+
+Predicting Rain (target attribute) based on Temperature, Humidity and Pressure Rain dependent on Temperature, Humidity and Pressure Correlation analysis of Temperature, Humidity and Pressure with Rain:
+
+\[\rho_{\mathrm{Temperature, Rain}} = -0.109 \text{ Moderate}\]
+
+\[\rho_{\mathrm{Humidity, Rain}} = 0.435 \text{ Strong}\]
+
+\[\rho_{\mathrm{Pressure, Rain}} = 0.071 \text{ Weak}\]
+
+Attribute Pressure may be dropped
+
+===== Page 12 =====
+
+20-01-2026
+
+## Data Reduction
+
+Data Reduction- Data reduction techniques are applied to obtain a reduced representation of the dataset that is much smaller in volume, yet closely maintain the integrity of the original data- The pattern mining on the reduced dataset should produce the same or almost same analytical results- Reducing dimension is a kind of data transformation- Different strategies:  - Attribute subset selection (feature selection):  - Irrelevant, weekly relevant or redundant attributes (dimensions) are detected and removed- Dimensionality reduction:  - Encoding mechanisms are used to reduce the dataset size

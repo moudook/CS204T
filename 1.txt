@@ -1,0 +1,58 @@
+---
+
+**Page 1**
+
+```
+1
+
+Artificial Intelligence
+
+Artificial Intelligence
+
+Intelligence:
+
+- Ability to acquire knowledge & skill and apply it to perform certain task
+
+Artificial intelligence (AI), in its broadest sense, is intelligence exhibited by machines, particularly computer systems [1]
+
+Artificial intelligence is a field of science concerned with
+
+- building computers and machines that can reason, learn, and act in such a way that would normally require human intelligence or
+- that involves data whose scale exceeds what humans can analyze [2]
+```
+
+---
+
+**Page 2**
+
+```
+3
+
+Artificial Intelligence
+
+Various subfields of AI research are centered around particular goals and the use of particular tools [1]
+
+The traditional goals of AI research include
+
+Reasoning and problem solving, knowledge representation, Planning and decision-making, learning, natural language processing, perception, and support for robotics
+```
+
+---
+
+**Page 3**
+
+```
+6-01-2026
+
+image[[202, 108, 793, 451]]
+```
+
+---
+
+**Page 4**
+
+```
+6-01-2026
+
+image[[202, 106, 792, 451]]
+```
