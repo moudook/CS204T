@@ -1,0 +1,260 @@
+[
+  {
+    "topic": "Introduction to Artificial Intelligence",
+    "sub_topics": [
+      {
+        "title": "Subfields and Goals of AI",
+        "sub_sub_topics": [
+          "The traditional goals of Artificial Intelligence research include reasoning, problem solving, and knowledge representation.",
+          "Other core focuses are planning, decision-making, learning, natural language processing, perception, and support for robotics."
+        ]
+      },
+      {
+        "title": "Interdisciplinary Nature and Applications",
+        "sub_sub_topics": [
+          "AI encompasses diverse disciplines such as computer science, data analytics, statistics, hardware and software engineering, linguistics, neuroscience, philosophy, and psychology.",
+          "Operational business applications heavily rely on machine learning and deep learning for predictions, forecasting, object categorization, recommendations, and intelligent data retrieval."
+        ]
+      },
+      {
+        "title": "AI Taxonomy",
+        "sub_sub_topics": [
+          "Artificial Intelligence serves as the broader umbrella encompassing Machine Learning, which in turn encompasses Deep Learning.",
+          "Data Science represents an intersecting domain that utilizes tools from AI, Machine Learning, and Deep Learning for data processing and analysis.",
+          "Foundational problem-solving techniques in AI include algorithmic searching strategies."
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "Data Preprocessing and Descriptive Analytics",
+    "sub_topics": [
+      {
+        "title": "The Need for Data Preprocessing",
+        "sub_sub_topics": [
+          "Real-world data tends to be incomplete, noisy, and inconsistent due to its huge size and origins from multiple heterogeneous sources.",
+          "Low quality data directly leads to low quality analytics, confusing machine learning algorithms and producing unreliable outputs."
+        ]
+      },
+      {
+        "title": "Descriptive Analytics (Data Summarization)",
+        "sub_sub_topics": [
+          "Descriptive analytics acts as the foundation for data preprocessing by studying general data characteristics and identifying outliers.",
+          "Central tendency metrics measure the center of the data using mean, median, and mode.",
+          "Dispersion metrics measure the spread of numerical data using range, quartiles, interquartile range (IQR), and standard deviation.",
+          "Shape metrics evaluate the data distribution using skewness and kurtosis."
+        ]
+      },
+      {
+        "title": "Data Preprocessing Techniques",
+        "sub_sub_topics": [
+          "Data cleaning identifies and fills in missing values, removes noise, and corrects inconsistencies in the data.",
+          "Data integration merges data from multiple heterogeneous sources into a coherent data source.",
+          "Data transformation consolidates data into forms appropriate for machine learning algorithms.",
+          "Data normalization and standardization transform attribute values into a specified small range, such as 0.0 to 1.0, which is critical for preventing features with large ranges from dominating distance-based classifications,."
+        ]
+      },
+      {
+        "title": "Data Reduction and Feature Selection",
+        "sub_sub_topics": [
+          "Data reduction obtains a much smaller volume representation of the dataset while producing almost identical analytical results.",
+          "Attribute subset selection, or feature selection, reduces size by detecting and removing irrelevant, weakly relevant, or redundant features using correlation analysis,.",
+          "Feature selection strategies include Filter methods (using statistical relationships like Chi-Square), Wrapper methods (using models like Recursive Feature Elimination), and Embedded methods (using algorithms like LASSO Regularization).",
+          "Dimensionality reduction uses encoding mechanisms to compress dataset size."
+        ]
+      },
+      {
+        "title": "Principal Component Analysis (PCA)",
+        "sub_sub_topics": [
+          "PCA is an unsupervised, lossy dimensionality reduction and data transformation technique,,.",
+          "It searches for orthogonal unit vectors (principal components) that point in the direction of maximum variation to create an uncorrelated reduced dimensional representation of the original data,,.",
+          "PCA dimension reduction is performed solely on input variables, explicitly ignoring the target class labels,."
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "Introduction to Machine Learning",
+    "sub_topics": [
+      {
+        "title": "Foundations of Machine Learning",
+        "sub_sub_topics": [
+          "The ultimate target of machine learning techniques is achieving good generalization ability on unseen data.",
+          "The learning process is fundamentally based on the estimation of mathematical model parameters."
+        ]
+      },
+      {
+        "title": "Machine Learning Paradigms",
+        "sub_sub_topics": [
+          "Supervised learning involves learning a mapping function from input vectors to desired output target values using labeled training data.",
+          "Unsupervised learning does not rely on predefined class labels, instead learning by observation to identify natural patterns based on data similarity,,.",
+          "Reinforcement learning involves an agent learning optimal actions purely through experience rather than through supervised examples or unsupervised similarity."
+        ]
+      },
+      {
+        "title": "Pattern Analysis Tasks",
+        "sub_sub_topics": [
+          "Pattern classification is a supervised learning task mapping data to discrete class labels.",
+          "Regression, or function approximation, is a supervised learning task mapping data to continuous numerical outputs.",
+          "Clustering is an unsupervised learning task mapping data into cohesive groups without predefined labels,."
+        ]
+      },
+      {
+        "title": "Generative vs. Discriminative Models",
+        "sub_sub_topics": [
+          "Generative approaches model the joint probability and class-conditional distributions to establish a decision boundary via Bayes' Theorem.",
+          "Discriminative approaches explicitly learn a direct mapping function or conditional probability that discriminates between classes."
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "Supervised Learning: Pattern Classification",
+    "sub_topics": [
+      {
+        "title": "K-Nearest Neighbors (KNN) Classifier",
+        "sub_sub_topics": [
+          "KNN uses distance metrics, such as Euclidean or Manhattan distances, to classify training examples,.",
+          "Feature scaling is strictly mandatory for KNN to prevent dominance by features with larger scales.",
+          "KNN suffers from the curse of dimensionality in high-dimensional spaces and has high computational prediction costs since it must compute distances to all stored training points."
+        ]
+      },
+      {
+        "title": "Bayes Classifier",
+        "sub_sub_topics": [
+          "Classifies patterns by computing the posterior probability of a class using the prior probability, likelihood, and total probability.",
+          "Bayes classifiers using unimodal Gaussian density distribution can implicitly learn complex nonlinear discriminant functions,."
+        ]
+      },
+      {
+        "title": "Discriminant Functions",
+        "sub_sub_topics": [
+          "Discriminant functions are mapping functions learned during the training phase to separate class regions.",
+          "Non-discriminative methods estimate parameters or store examples directly, whereas discriminative methods explicitly learn a function mapping input data to output classes,."
+        ]
+      },
+      {
+        "title": "Logistic Regression",
+        "sub_sub_topics": [
+          "Logistic regression models linear discriminant functions to estimate the probability of binary success,.",
+          "The algorithm utilizes the Sigmoid function to map inputs to a probabilistic class output.",
+          "Multiclass classification is achieved using One-against-rest strategies (building models for each class against all others) or One-against-one strategies (building models for every unique pair of classes),."
+        ]
+      },
+      {
+        "title": "Discriminative Learning: Perceptron",
+        "sub_sub_topics": [
+          "The Perceptron is a two-class model that utilizes a linear discriminant function to map input data directly to outputs,.",
+          "The Perceptron convergence theorem states that the learning law converges to a finite set of weights if and only if the classes are linearly separable.",
+          "Limitations include the inability to handle non-linearly separable data and the failure to guarantee an optimal margin of separation."
+        ]
+      },
+      {
+        "title": "Discriminative Learning: Support Vector Machines (SVM)",
+        "sub_sub_topics": [
+          "SVM directly addresses perceptron limitations by finding the optimal hyperplane that separates classes with the maximum margin,.",
+          "It transforms original data into a higher dimension and relies on essential training tuples known as support vectors.",
+          "SVM effectively models non-linear boundaries by applying the kernel trick,.",
+          "SVM expands to multiclass problems using combinations of binary classifiers via One-against-the-rest or One-against-one strategies."
+        ]
+      },
+      {
+        "title": "Discriminative Learning: Neural Networks",
+        "sub_sub_topics": [
+          "Artificial Neural Networks are inspired by biological networks consisting of dendrites, cell bodies, synapses, and axons.",
+          "They rely on accumulating post-synaptic potentials to reach an action potential that crosses a threshold to fire an output.",
+          "Single neuron models utilize sigmoidal activation functions to handle linearly non-separable classes by minimizing error.",
+          "They approximate complex, highly nonlinear discriminant functions using error correction learning."
+        ]
+      },
+      {
+        "title": "Other Classification Techniques and Metrics",
+        "sub_sub_topics": [
+          "Decision Trees classify data using hierarchical rules.",
+          "Reference Template methods perform classification using stored reference models.",
+          "Classification models are statistically evaluated using performance metrics such as the F-measure and Weighted F-measure."
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "Supervised Learning: Regression",
+    "sub_topics": [
+      {
+        "title": "Foundations of Regression",
+        "sub_sub_topics": [
+          "Regression analysis predicts continuous or ordered dependent response variables by modeling their relationships with independent predictor variables.",
+          "Simple linear regression models the response as a straight line, where the polynomial degree is one,."
+        ]
+      },
+      {
+        "title": "Polynomial Curve and Surface Fitting",
+        "sub_sub_topics": [
+          "Polynomial curve fitting addresses nonlinear regression by approximating responses using a polynomial function of degree M for a single input variable,.",
+          "Polynomial hyper-surface fitting expands this regression to accommodate two or more independent variables mapped to a single dependent variable,."
+        ]
+      },
+      {
+        "title": "Regularization (Ridge Regression)",
+        "sub_sub_topics": [
+          "Regularization is a mathematical approach to prevent models from overfitting training data.",
+          "Ridge regression applies L2-regularization by adding a quadratic penalty term to the error function, scaled by a regularization coefficient lambda,."
+        ]
+      },
+      {
+        "title": "Nonlinear Regression via Neural Networks",
+        "sub_sub_topics": [
+          "When single neuron models are insufficient for hard nonlinear problems, a complete neural network is applied.",
+          "The neural network approximates a complex continuous nonlinear surface by stitching together localized surfaces from each individual neuron."
+        ]
+      },
+      {
+        "title": "Time Series Prediction: Autoregression (AR)",
+        "sub_sub_topics": [
+          "Autoregression models use observations from previous time steps as inputs to a linear regression equation to predict the value at the next sequential time step.",
+          "Autocorrelation statistics are calculated to identify which previous time lags maintain a strong statistical relationship with the output.",
+          "The AR(p) model utilizes p previous time lags and trains regression coefficients by minimizing the squared error using the least square method,,."
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "Unsupervised Learning: Clustering",
+    "sub_topics": [
+      {
+        "title": "Clustering Fundamentals",
+        "sub_sub_topics": [
+          "Clustering generates partitions of cohesive groups from unlabelled examples without predefined classes, representing learning by observation."
+        ]
+      },
+      {
+        "title": "Partitioning Methods",
+        "sub_sub_topics": [
+          "K-means algorithm employs a hard clustering method that represents the cluster center by calculating the mean of the examples within that cluster.",
+          "K-medoids algorithm is a representative object-based technique that relies on one actual example to define and represent the entire cluster."
+        ]
+      },
+      {
+        "title": "Hierarchical Methods",
+        "sub_sub_topics": [
+          "Agglomerative approach forms clusters by progressively merging individual examples in a bottom-up direction.",
+          "Divisive approach forms clusters by progressively splitting the complete dataset in a top-down direction."
+        ]
+      },
+      {
+        "title": "Density-based and Grid-based Methods",
+        "sub_sub_topics": [
+          "Density-based algorithms like DBSCAN continually grow clusters as long as the neighborhood density exceeds a specific threshold.",
+          "Density clustering is exceptionally effective at isolating noise and producing clusters of completely arbitrary shapes,.",
+          "Grid-based methods constitute another spatial clustering classification."
+        ]
+      },
+      {
+        "title": "Clustering Evaluation Metrics",
+        "sub_sub_topics": [
+          "The effectiveness of a clustering structure is analyzed mathematically using metrics like the Cluster Purity Score, Normalized Mutual Information (NMI), and Silhouette Score."
+        ]
+      }
+    ]
+  }
+]
